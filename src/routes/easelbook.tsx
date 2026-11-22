@@ -40,14 +40,15 @@ const STORES: { play: string | null; appStore: string | null } = {
   appStore: null,
 };
 
-const RELEASES =
-  "https://github.com/Millar-Dev/Easelbook-releases/releases/download";
+// Every button goes through easelbookapp.com/get/..., which counts the
+// download for the Easelbook stats page and goes straight on to the latest
+// file on the Easelbook release page.
+const GET = "https://www.easelbookapp.com/get";
 const FILES = {
-  android: `${RELEASES}/android-app/Easelbook.apk`,
-  windows: `${RELEASES}/desktop/Easelbook-Setup.exe`,
-  mac: `${RELEASES}/desktop/Easelbook-mac.dmg`,
+  android: `${GET}/android?from=millerartz`,
+  windows: `${GET}/windows?from=millerartz`,
+  mac: `${GET}/mac?from=millerartz`,
 };
-const WEB_APP = "https://www.easelbookapp.com";
 const A = "/easelbook";
 
 type Device = "android" | "ios" | "windows" | "mac" | "other";
@@ -373,7 +374,7 @@ function useOptions(): Option[] {
           icon: <Apple className="h-6 w-6" />,
           name: t("iPhone and iPad"),
           detail: t("Installs from Safari — no App Store needed"),
-          href: `${WEB_APP}/signup`,
+          href: `${GET}/iphone?from=millerartz`,
           cta: t("Open in Safari"),
           steps: [
             t("Open this page in Safari and tap Open in Safari."),
@@ -416,7 +417,7 @@ function useOptions(): Option[] {
       icon: <Globe className="h-6 w-6" />,
       name: t("Any browser"),
       detail: t("Chrome, Edge, Safari, Firefox — nothing to install"),
-      href: `${WEB_APP}/signup`,
+      href: `${GET}/web?from=millerartz`,
       cta: t("Open the web app"),
       steps: [
         t("Open the web app and sign up."),
