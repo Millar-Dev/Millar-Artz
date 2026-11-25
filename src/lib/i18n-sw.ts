@@ -755,4 +755,11 @@ export const sw: Record<string, string> = {
   "Run your studio like a business.": "Endesha studio yako kama biashara.",
   "Free for every artist. Install it in a minute.":
     "Bure kwa kila msanii. Isakinishe kwa dakika moja.",
+  // Launch offer
+  "Until 1 February 2027 Pro is free for everyone - there's nothing to pay. After that:": "Hadi 1 Februari 2027 Pro ni bure kwa kila mtu - hakuna cha kulipa. Baada ya hapo:",
+  "Choose Monthly or Yearly. Founding artists (joined before 1 February 2027) pay TZS 10,000 a month or 100,000 a year; everyone else TZS 20,000 or 200,000.": "Chagua Kila mwezi au Kila mwaka. Wasanii waanzilishi (waliojiunga kabla ya 1 Februari 2027) wanalipa TZS 10,000 kwa mwezi au 100,000 kwa mwaka; wengine TZS 20,000 au 200,000.",
+  "per month · or TZS 200,000 per year · founding artists pay half": "kwa mwezi · au TZS 200,000 kwa mwaka · wasanii waanzilishi wanalipa nusu",
+  "Launch offer: every Pro feature is free until 1 February 2027.": "Ofa ya uzinduzi: huduma zote za Pro ni bure hadi 1 Februari 2027.",
+  "Join before then and you're a founding artist: Pro stays half price for you, for good - TZS 10,000 a month or 100,000 a year.": "Jiunge kabla ya hapo uwe msanii mwanzilishi: Pro itabaki nusu bei kwako daima - TZS 10,000 kwa mwezi au 100,000 kwa mwaka.",
+  "Right now, completely: every Pro feature is free for everyone until 1 February 2027, and everyone who joins before then keeps Pro at half price for good - TZS 10,000 a month. After the launch the free plan stays free: it covers pricing, clients, income and expenses, up to 10 projects and up to 10 community posts and comments. Pro adds invoices, mural quotes, email, a portfolio page and unlimited projects and community.": "Kwa sasa, kabisa: huduma zote za Pro ni bure kwa kila mtu hadi 1 Februari 2027, na kila anayejiunga kabla ya hapo anabaki na Pro kwa nusu bei daima - TZS 10,000 kwa mwezi. Baada ya uzinduzi mpango wa bure unabaki bure: unajumuisha upangaji bei, wateja, mapato na matumizi, hadi miradi 10 na hadi machapisho na maoni 10 kwenye jumuiya. Pro inaongeza ankara, nukuu za mural, barua pepe, ukurasa wa portfolio na miradi na jumuiya bila kikomo.",
 };

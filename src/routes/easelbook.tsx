@@ -216,9 +216,14 @@ const steps = [
   },
 ];
 
+// Launch offer (keep in step with the app, migration 041): every Pro feature
+// free until the end of 1 February 2027; artists who join before then pay
+// half afterwards, for good.
+const LAUNCH_OPEN = Date.now() <= Date.parse("2027-02-01T23:59:59+03:00");
+
 const proSteps = [
   "Open the menu and tap Pro.",
-  "Choose Monthly (TZS 20,000) or Yearly (TZS 200,000 — two months free).",
+  "Choose Monthly or Yearly. Founding artists (joined before 1 February 2027) pay TZS 10,000 a month or 100,000 a year; everyone else TZS 20,000 or 200,000.",
   "Pay to Equity Lipa Namba 80025069 (MILLER S. K.) from M-Pesa, Mixx by Yas, Airtel Money, HaloPesa or your bank app.",
   "Type the transaction reference from your payment SMS and tap I've paid. Pro turns on once the payment is checked — usually within a few hours.",
 ];
@@ -238,7 +243,7 @@ const plans = [
   {
     name: "Pro",
     price: "TZS 20,000",
-    note: "per month · or TZS 200,000 per year",
+    note: "per month · or TZS 200,000 per year · founding artists pay half",
     items: [
       "Everything in Free",
       "Invoices and mural quotes",
@@ -253,7 +258,7 @@ const plans = [
 const faqs = [
   {
     q: "Is Easelbook free?",
-    a: "Yes. The free plan covers pricing, clients, income and expenses, up to 10 projects and up to 10 community posts and comments. Pro adds invoices, mural quotes, email, a portfolio page and unlimited projects and community.",
+    a: "Right now, completely: every Pro feature is free for everyone until 1 February 2027, and everyone who joins before then keeps Pro at half price for good - TZS 10,000 a month. After the launch the free plan stays free: it covers pricing, clients, income and expenses, up to 10 projects and up to 10 community posts and comments. Pro adds invoices, mural quotes, email, a portfolio page and unlimited projects and community.",
   },
   {
     q: "Does it work without internet?",
@@ -746,6 +751,20 @@ function EaselbookPage() {
             <h2 className="mt-4 font-display text-3xl font-bold text-white md:text-5xl">
               {t("Free to start. Pro when you're ready.")}
             </h2>
+            {LAUNCH_OPEN && (
+              <div className="mt-8 rounded-2xl border border-[#d9b05e] bg-[#d9b05e]/10 p-6">
+                <p className="font-display text-xl font-bold text-white md:text-2xl">
+                  {t(
+                    "Launch offer: every Pro feature is free until 1 February 2027.",
+                  )}
+                </p>
+                <p className="mt-2 text-[#efe4d0]/80">
+                  {t(
+                    "Join before then and you're a founding artist: Pro stays half price for you, for good - TZS 10,000 a month or 100,000 a year.",
+                  )}
+                </p>
+              </div>
+            )}
             <div className="mt-10 grid gap-6 md:grid-cols-2">
               {plans.map((p) => (
                 <div
@@ -775,6 +794,13 @@ function EaselbookPage() {
                 <h3 className="font-display text-2xl font-bold text-white">
                   {t("How to upgrade to Pro")}
                 </h3>
+                {LAUNCH_OPEN && (
+                  <p className="mt-3 text-[#efe4d0]/75">
+                    {t(
+                      "Until 1 February 2027 Pro is free for everyone - there's nothing to pay. After that:",
+                    )}
+                  </p>
+                )}
                 <ol className="mt-5 space-y-4">
                   {proSteps.map((s, i) => (
                     <li key={s} className="flex gap-4 text-[#efe4d0]/85">
