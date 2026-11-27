@@ -19,11 +19,16 @@ import { useT } from "@/lib/i18n";
 export function Layout({
   children,
   dept,
+  splashes = true,
 }: {
   children: ReactNode;
   /** Accent for marks and buttons, and the OKLCH hue the page ground is
    *  built from. */
   dept?: { accent: string; hue: number };
+  /** The drifting paint blobs. The home page turns them off: it opens on a
+   *  single charcoal piece, and colour floating past it would compete with
+   *  the work rather than frame it. */
+  splashes?: boolean;
 }) {
   const t = useT();
   return (
@@ -54,7 +59,7 @@ export function Layout({
       <main id="main">{children}</main>
       <Footer />
       <BackToTop />
-      <PaintSplashes />
+      {splashes && <PaintSplashes />}
     </div>
   );
 }

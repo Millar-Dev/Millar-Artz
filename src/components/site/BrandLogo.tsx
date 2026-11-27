@@ -18,7 +18,7 @@
  * traced, and always matches the loaded webfont.
  */
 
-import type { ReactNode } from "react";
+import { useId, type ReactNode } from "react";
 import { useT } from "@/lib/i18n";
 
 /** Outer silhouette with the doorway as an evenodd hole. */
@@ -63,6 +63,67 @@ export function BrandMark({
     >
       <path fillRule="evenodd" d={ARCH_BODY} />
       {children}
+      <rect
+        x={KEYSTONE.x}
+        y={0}
+        width={KEYSTONE.w}
+        height={KEYSTONE.h}
+        rx={KEYSTONE.r}
+        fill="currentColor"
+      />
+      <circle cx={50} cy={KEYSTONE.dotY} r={KEYSTONE.ringR} fill={ground} />
+      <circle cx={50} cy={KEYSTONE.dotY} r={KEYSTONE.dotR} fill={accent} />
+    </svg>
+  );
+}
+
+/** The open doorway alone — the second subpath of the arch body. */
+const ARCH_DOORWAY = ARCH_BODY.slice(ARCH_BODY.indexOf("M23 50"));
+
+/**
+ * The arch with a piece of real work standing in its doorway instead of an
+ * icon. The image fills the doorway box (x 23-77, y 15-121.9, roughly 1:2),
+ * so pass a crop already cut to that shape: what is inside the door is
+ * exactly what was chosen, never a guess made by `object-fit`.
+ */
+export function ArchWindow({
+  src,
+  alt,
+  className,
+  accent = "var(--brand-accent, #8A3350)",
+  ground = "var(--brand-ground, #F7F3EA)",
+}: {
+  src: string;
+  alt: string;
+  className?: string;
+  accent?: string;
+  ground?: string;
+}) {
+  // useId can carry characters that url(#…) does not accept.
+  const clip = `arch-${useId().replace(/[^a-zA-Z0-9_-]/g, "")}`;
+  return (
+    <svg
+      viewBox="0 0 100 130"
+      role="img"
+      aria-label={alt}
+      className={className}
+      fill="currentColor"
+    >
+      <defs>
+        <clipPath id={clip}>
+          <path d={ARCH_DOORWAY} />
+        </clipPath>
+      </defs>
+      <image
+        href={src}
+        x={23}
+        y={15}
+        width={54}
+        height={106.9}
+        preserveAspectRatio="xMidYMid slice"
+        clipPath={`url(#${clip})`}
+      />
+      <path fillRule="evenodd" d={ARCH_BODY} />
       <rect
         x={KEYSTONE.x}
         y={0}

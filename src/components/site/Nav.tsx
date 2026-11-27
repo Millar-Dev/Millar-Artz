@@ -84,23 +84,24 @@ export function Nav() {
   }, [open]);
 
   return (
-    <header className="sticky top-0 z-50">
-      {/* Opaque scrim that fades downward, so page content disappears behind
-          the bar instead of bleeding through the gap around the pill. */}
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-[180%] bg-gradient-to-b from-band via-band/85 to-transparent" />
-      <div className="relative flex justify-center px-3 pt-3 pb-3 md:px-6 md:pt-5">
-        <nav className="flex w-full max-w-6xl items-center justify-between rounded-full border border-white/10 bg-band px-4 py-2.5 shadow-2xl shadow-black/30 md:px-6">
+    // A straight bar fixed to the top edge, like the rail a studio wall hangs
+    // from — not a floating pill. It sits flush with the page so the first
+    // thing under it is the work, with no scrim or shadow between them.
+    <header className="sticky top-0 z-50 border-b border-white/10 bg-band">
+      <div className="relative">
+        <nav className="mx-auto flex h-14 w-full max-w-[90rem] items-center justify-between px-4 md:h-16 md:px-8">
           <Link
             to="/"
-            className="shrink-0 text-band-foreground"
+            className="min-w-0 shrink text-band-foreground"
             aria-label={t("MillerArtz — home")}
           >
             {/* The band scopes --brand-accent to the light rose itself, so the
                 mark and the ARTZ lettering both inherit the right one here. */}
             <BrandLockup
-              className="text-[13px] md:text-[15px]"
+              className="text-[12px] min-[380px]:text-[13px] md:text-[15px]"
               markClassName="h-7 w-auto md:h-8"
               accentClassName="text-brand-accent"
+              showTagline={false}
             />
           </Link>
 
@@ -109,7 +110,9 @@ export function Nav() {
               l.to === "/paintings" ? (
                 <div
                   key={l.to}
-                  className="relative"
+                  // Full bar height, so the menu opens flush under the bar
+                  // and the pointer never crosses a gap that closes it.
+                  className="relative flex h-16 items-center"
                   onMouseEnter={() => setPaintingMenuOpen(true)}
                   onMouseLeave={() => setPaintingMenuOpen(false)}
                 >
@@ -125,7 +128,7 @@ export function Nav() {
                     />
                   </Link>
                   {paintingMenuOpen && (
-                    <div className="animate-fade absolute left-1/2 top-full mt-4 w-72 -translate-x-1/2 rounded-2xl border border-white/10 bg-band p-4 shadow-2xl">
+                    <div className="animate-fade absolute left-1/2 top-full w-72 -translate-x-1/2 border border-t-0 border-white/10 bg-band p-4 pt-6">
                       <div className="grid grid-cols-2 gap-x-4 gap-y-3">
                         {paintingCategories.map((c) => (
                           <Link
@@ -167,16 +170,24 @@ export function Nav() {
             )}
           </div>
 
-          <div className="flex items-center gap-2 md:gap-3">
+          <div className="flex items-center gap-1.5 sm:gap-2 md:gap-3">
             <Link
               to="/contact"
               search={{ type: "commission" }}
-              className="hidden rounded-full bg-gold px-4 py-2 text-[11px] font-bold uppercase tracking-[0.15em] text-band transition-colors hover:bg-gold-soft sm:inline-block"
+              className="bg-gold px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.12em] text-band transition-colors hover:bg-gold-soft sm:px-4 sm:py-2 sm:text-[11px] sm:tracking-[0.15em]"
             >
               {t("Commission")}
             </Link>
-            <LanguageSwitch className="text-band-foreground" />
-            <ThemeToggle className="text-band-foreground/70 hover:text-gold" />
+            {/* On phones the switch lives in the menu, so the bar has room
+                for the commission button beside the name. */}
+            <span className="hidden sm:flex">
+              <LanguageSwitch className="text-band-foreground" />
+            </span>
+            {/* `!` because the toggle's own default is ink, which is plum —
+                invisible on this plum bar. */}
+            <span className="hidden sm:flex">
+              <ThemeToggle className="!text-band-foreground/70 hover:!text-gold" />
+            </span>
             <button
               className="text-band-foreground lg:hidden"
               onClick={() => setOpen((v) => !v)}
@@ -200,8 +211,9 @@ export function Nav() {
           {/* Fixed, not absolute: an absolute child of a sticky header is
               placed against the header's position at the top of the document,
               so from the foot of a long page the menu opened thousands of
-              pixels above the screen. */}
-          <div className="animate-fade fixed inset-x-3 top-[4.5rem] z-50 max-h-[calc(100svh-6rem)] overflow-y-auto rounded-3xl border border-white/10 bg-band p-6 shadow-2xl md:top-[5.5rem] lg:hidden">
+              pixels above the screen. It drops straight down from the bar,
+              full width, rather than floating as a card. */}
+          <div className="animate-fade fixed inset-x-0 top-14 z-50 max-h-[calc(100svh-3.5rem)] overflow-y-auto border-b border-white/10 bg-band px-6 pb-8 pt-2 md:top-16 md:max-h-[calc(100svh-4rem)] lg:hidden">
             <div className="flex flex-col">
               {primaryLinks.map((l) => (
                 <Link
@@ -254,12 +266,15 @@ export function Nav() {
                 to="/contact"
                 search={{ type: "commission" }}
                 onClick={() => setOpen(false)}
-                className="mt-6 inline-flex items-center justify-center rounded-full bg-gold px-6 py-3 text-xs font-semibold uppercase tracking-[0.2em] text-band"
+                className="mt-6 inline-flex items-center justify-center bg-gold px-6 py-3 text-xs font-semibold uppercase tracking-[0.2em] text-band"
               >
                 {t("Start a Commission")}
               </Link>
 
-              <LanguageSwitch className="mt-6 justify-center text-sm text-band-foreground" />
+              <div className="mt-6 flex items-center justify-center gap-4">
+                <LanguageSwitch className="text-sm text-band-foreground" />
+                <ThemeToggle className="!text-band-foreground/70 hover:!text-gold" />
+              </div>
             </div>
           </div>
         </>
