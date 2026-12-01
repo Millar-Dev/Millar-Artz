@@ -56,7 +56,7 @@ export function LearnPanel({ initial }: { initial: LearnPostRow[] }) {
           onClick={() =>
             setEditing({ discipline: "painting", published: false, sortOrder: posts.length + 1 })
           }
-          className="inline-flex items-center gap-2 rounded-sm bg-gold px-5 py-2.5 text-xs font-bold uppercase tracking-[0.2em] text-band hover:bg-gold-soft"
+          className="inline-flex items-center gap-2 rounded-sm bg-gold px-5 py-2.5 text-xs font-bold uppercase tracking-[0.2em] text-on-gold hover:bg-gold-soft"
         >
           <Plus size={14} /> New lesson
         </button>
@@ -332,7 +332,7 @@ function LearnEditor({
         <button
           type="submit"
           disabled={busy}
-          className="mt-8 rounded-sm bg-gold px-8 py-3 text-xs font-bold uppercase tracking-[0.2em] text-band disabled:opacity-50"
+          className="mt-8 rounded-sm bg-gold px-8 py-3 text-xs font-bold uppercase tracking-[0.2em] text-on-gold disabled:opacity-50"
         >
           {busy ? "Saving…" : "Save"}
         </button>

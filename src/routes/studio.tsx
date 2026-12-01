@@ -197,7 +197,7 @@ function LoginScreen({ onSuccess }: { onSuccess: () => void }) {
         <button
           type="submit"
           disabled={busy}
-          className="mt-8 w-full rounded-sm bg-gold px-6 py-3 text-xs font-bold uppercase tracking-[0.2em] text-band disabled:opacity-50"
+          className="mt-8 w-full rounded-sm bg-gold px-6 py-3 text-xs font-bold uppercase tracking-[0.2em] text-on-gold disabled:opacity-50"
         >
           {busy ? "Checking…" : "Enter"}
         </button>
@@ -283,7 +283,7 @@ function Dashboard({
         <div className="flex gap-3">
           <button
             onClick={() => setEditing(emptyDraft())}
-            className="inline-flex items-center gap-2 rounded-sm bg-gold px-4 py-2 text-xs font-bold uppercase tracking-[0.15em] text-band"
+            className="inline-flex items-center gap-2 rounded-sm bg-gold px-4 py-2 text-xs font-bold uppercase tracking-[0.15em] text-on-gold"
           >
             <Plus size={14} /> New artwork
           </button>
@@ -549,7 +549,7 @@ function HeroPicker({
         <button
           onClick={save}
           disabled={busy}
-          className="inline-flex items-center gap-2 rounded-sm bg-gold px-6 py-2.5 text-xs font-bold uppercase tracking-[0.2em] text-band disabled:opacity-50"
+          className="inline-flex items-center gap-2 rounded-sm bg-gold px-6 py-2.5 text-xs font-bold uppercase tracking-[0.2em] text-on-gold disabled:opacity-50"
         >
           {busy && <Loader2 size={14} className="animate-spin" />} {saveLabel}
         </button>
@@ -643,7 +643,7 @@ function InquiriesPanel({ initial }: { initial: InquiryRow[] }) {
         <h2 className="font-display font-bold text-2xl text-ink">
           Enquiries{" "}
           {openCount > 0 && (
-            <span className="ml-1 rounded-full bg-gold px-2 py-0.5 align-middle font-sans text-[11px] font-bold not- text-band">
+            <span className="ml-1 rounded-full bg-gold px-2 py-0.5 align-middle font-sans text-[11px] font-bold not- text-on-gold">
               {openCount} new
             </span>
           )}
@@ -866,7 +866,7 @@ function SettingsPanel({ initial }: { initial: SiteSettings }) {
         <button
           onClick={save}
           disabled={busy}
-          className="inline-flex items-center gap-2 rounded-sm bg-gold px-6 py-2.5 text-xs font-bold uppercase tracking-[0.2em] text-band disabled:opacity-50"
+          className="inline-flex items-center gap-2 rounded-sm bg-gold px-6 py-2.5 text-xs font-bold uppercase tracking-[0.2em] text-on-gold disabled:opacity-50"
         >
           {busy && <Loader2 size={14} className="animate-spin" />} Save details
         </button>
@@ -1274,7 +1274,7 @@ function ArtworkEditor({
         <button
           type="submit"
           disabled={busy}
-          className="mt-8 rounded-sm bg-gold px-8 py-3 text-xs font-bold uppercase tracking-[0.2em] text-band disabled:opacity-50"
+          className="mt-8 rounded-sm bg-gold px-8 py-3 text-xs font-bold uppercase tracking-[0.2em] text-on-gold disabled:opacity-50"
         >
           {busy ? "Saving…" : "Save"}
         </button>

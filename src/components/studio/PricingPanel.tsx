@@ -217,7 +217,7 @@ export function PricingPanel({ initial }: { initial: SiteSettings }) {
         <button
           onClick={save}
           disabled={busy}
-          className="inline-flex items-center gap-2 rounded-sm bg-gold px-6 py-2.5 text-xs font-bold uppercase tracking-[0.2em] text-band disabled:opacity-50"
+          className="inline-flex items-center gap-2 rounded-sm bg-gold px-6 py-2.5 text-xs font-bold uppercase tracking-[0.2em] text-on-gold disabled:opacity-50"
         >
           {busy && <Loader2 size={14} className="animate-spin" />} Save prices &amp; rates
         </button>
