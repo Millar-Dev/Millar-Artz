@@ -1,6 +1,6 @@
 import { Link, useLoaderData } from "@tanstack/react-router";
 import { disciplines } from "@/lib/gallery-data";
-import { MessageCircle, Mail } from "lucide-react";
+import { MessageCircle, Mail, ArrowRight } from "lucide-react";
 import { savedProfiles } from "@/lib/social";
 import { SocialIcon } from "./SocialIcon";
 import { BrandLockup } from "./BrandLogo";
@@ -8,6 +8,12 @@ import { ReviewLink } from "./ReviewLink";
 import { SETTING_DEFAULTS } from "@/lib/data/site-settings";
 import { useT } from "@/lib/i18n";
 
+/**
+ * The footer is the site map. The bar carries five words; everything else a
+ * visitor might be looking for — FAQ, training, the app, the newsletter, a
+ * review — is here, grouped by what it is for, with the studio's contact
+ * details first because that is what most people scroll down for.
+ */
 export function Footer() {
   const t = useT();
   // Contact details and social links come from the root loader so they're
@@ -16,28 +22,41 @@ export function Footer() {
     useLoaderData({ from: "__root__", structuralSharing: false }) ??
     SETTING_DEFAULTS;
 
+  const heading = "mb-4 font-sans text-sm text-band-foreground/60";
+  const link = "block py-1 text-[15px] text-band-foreground/90 hover:text-gold";
+
   return (
-    <footer className="grain relative border-t border-white/5 bg-band py-20 text-band-foreground">
-      <div className="relative mx-auto max-w-7xl px-6">
-        <div className="mb-16 grid gap-12 sm:grid-cols-2 lg:grid-cols-5">
+    <footer className="border-t border-ink/15 bg-band text-band-foreground">
+      <div className="mx-auto max-w-[90rem] px-4 md:px-8">
+        {/* The one thing worth repeating at the foot of every page. */}
+        <Link
+          to="/contact"
+          search={{ type: "commission" }}
+          className="group flex items-center justify-between gap-6 border-b border-band-foreground/15 py-10 md:py-14"
+        >
+          <span className="font-display text-3xl leading-tight md:text-5xl">
+            {t("Commission a Piece")}
+          </span>
+          <ArrowRight
+            size={32}
+            className="shrink-0 text-gold transition-transform group-hover:translate-x-1"
+          />
+        </Link>
+
+        <div className="grid gap-10 py-12 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
           <div>
-            <BrandLockup
-              className="mb-6 text-[15px] text-band-foreground"
-              markClassName="h-10 w-auto"
-            />
-            <p className="text-sm leading-relaxed text-band-foreground/50">
-              {t("One threshold, five disciplines — painting, music, dance, sculpture and acrobatics, under one roof in Arusha, Tanzania.")}
+            <BrandLockup className="text-[15px]" markClassName="h-9 w-auto" />
+            <p className="mt-5 max-w-xs text-sm leading-relaxed text-band-foreground/70">
+              {t(
+                "One threshold, five disciplines — painting, music, dance, sculpture and acrobatics, under one roof in Arusha, Tanzania.",
+              )}
             </p>
-          </div>
-          <div>
-            <h4 className="mb-6 text-[10px] font-bold uppercase tracking-[0.2em] text-band-foreground">
-              {t("Connect")}
-            </h4>
-            <div className="space-y-3 text-sm text-band-foreground/70">
+            <h4 className={`mt-8 ${heading}`}>{t("Connect")}</h4>
+            <div className="text-[15px] text-band-foreground/90">
               {settings.phone_primary && (
                 <a
                   href={`tel:${settings.phone_primary.replace(/\s/g, "")}`}
-                  className="block hover:text-gold"
+                  className={link}
                 >
                   {settings.phone_primary}
                 </a>
@@ -45,88 +64,19 @@ export function Footer() {
               {settings.phone_secondary && (
                 <a
                   href={`tel:${settings.phone_secondary.replace(/\s/g, "")}`}
-                  className="block hover:text-gold"
+                  className={link}
                 >
                   {settings.phone_secondary}
                 </a>
               )}
               {settings.email && (
-                <a
-                  href={`mailto:${settings.email}`}
-                  className="block hover:text-gold"
-                >
+                <a href={`mailto:${settings.email}`} className={link}>
                   {settings.email}
                 </a>
               )}
-              <p>Arusha, Tanzania</p>
+              <p className="py-1">Arusha, Tanzania</p>
             </div>
-          </div>
-          <div>
-            <h4 className="mb-6 text-[10px] font-bold uppercase tracking-[0.2em] text-band-foreground">
-              {t("Departments")}
-            </h4>
-            <div className="space-y-3 text-sm text-band-foreground/70">
-              {disciplines.map((d) => (
-                <Link key={d.id} to={d.slug} className="block hover:text-gold">
-                  {t(d.label)}
-                </Link>
-              ))}
-            </div>
-          </div>
-          <div>
-            <h4 className="mb-6 text-[10px] font-bold uppercase tracking-[0.2em] text-band-foreground">
-              {t("Explore")}
-            </h4>
-            <div className="space-y-3 text-sm text-band-foreground/70">
-              <Link to="/gallery" className="block hover:text-gold">
-                {t("Full archive")}
-              </Link>
-              <Link to="/murals" className="block hover:text-gold">
-                {t("Murals")}
-              </Link>
-              <Link to="/about" className="block hover:text-gold">
-                {t("About Us")}
-              </Link>
-              <Link
-                to="/contact"
-                search={{ type: "commission" }}
-                className="block hover:text-gold"
-              >
-                {t("Commission a Piece")}
-              </Link>
-              <Link to="/learn" className="block hover:text-gold">
-                {t("Learn")}
-              </Link>
-              <Link to="/learn/training" className="block hover:text-gold">
-                {t("Training & coaching")}
-              </Link>
-              <Link to="/faq" className="block hover:text-gold">
-                {t("FAQ")}
-              </Link>
-              <Link to="/easelbook" className="block hover:text-gold">
-                {t("Easelbook app")}
-              </Link>
-              <Link to="/subscription" className="block hover:text-gold">
-                {t("Subscription")}
-              </Link>
-              <ReviewLink
-                settings={settings}
-                variant="link"
-                className="block hover:text-gold"
-              />
-            </div>
-          </div>
-          <div>
-            <h4 className="mb-6 text-[10px] font-bold uppercase tracking-[0.2em] text-band-foreground">
-              {t("Newsletter")}
-            </h4>
-            <Link
-              to="/subscription"
-              className="inline-flex items-center gap-2 border-b border-band-foreground/20 pb-2 text-sm text-band-foreground transition-colors hover:border-gold hover:text-gold"
-            >
-              {t("Join the Collector's Circle →")}
-            </Link>
-            <div className="mt-6 flex gap-4">
+            <div className="mt-4 flex gap-5">
               {/* Only rendered once a real profile URL is saved in the Studio —
                   an icon linking to instagram.com's homepage is worse than none. */}
               {savedProfiles(settings).map((p) => (
@@ -136,7 +86,7 @@ export function Footer() {
                   target="_blank"
                   rel="noopener"
                   aria-label={p.label}
-                  className="text-band-foreground/60 hover:text-gold"
+                  className="text-band-foreground/70 hover:text-gold"
                 >
                   <SocialIcon platform={p.key} size={18} />
                 </a>
@@ -147,7 +97,7 @@ export function Footer() {
                   target="_blank"
                   rel="noopener"
                   aria-label="WhatsApp"
-                  className="text-band-foreground/60 hover:text-gold"
+                  className="text-band-foreground/70 hover:text-gold"
                 >
                   <MessageCircle size={18} />
                 </a>
@@ -156,17 +106,78 @@ export function Footer() {
                 <a
                   href={`mailto:${settings.email}`}
                   aria-label="Email"
-                  className="text-band-foreground/60 hover:text-gold"
+                  className="text-band-foreground/70 hover:text-gold"
                 >
                   <Mail size={18} />
                 </a>
               )}
             </div>
           </div>
+
+          <div>
+            <h4 className={heading}>{t("Explore")}</h4>
+            <Link to="/gallery" className={link}>
+              {t("Full archive")}
+            </Link>
+            <Link to="/murals" className={link}>
+              {t("Murals")}
+            </Link>
+            <Link to="/about" className={link}>
+              {t("About Us")}
+            </Link>
+            <Link to="/faq" className={link}>
+              {t("FAQ")}
+            </Link>
+            <ReviewLink settings={settings} variant="link" className={link} />
+          </div>
+
+          <div>
+            <h4 className={heading}>{t("Departments")}</h4>
+            {disciplines.map((d) => (
+              <Link
+                key={d.id}
+                to={d.slug}
+                className={`${link} flex items-center gap-2.5`}
+              >
+                <span
+                  aria-hidden="true"
+                  className="h-2 w-2 shrink-0"
+                  style={{ backgroundColor: d.accent }}
+                />
+                {t(d.label)}
+              </Link>
+            ))}
+          </div>
+
+          <div>
+            <h4 className={heading}>{t("More")}</h4>
+            <Link to="/learn" className={link}>
+              {t("Learn")}
+            </Link>
+            <Link to="/learn/training" className={link}>
+              {t("Training & coaching")}
+            </Link>
+            <Link to="/easelbook" className={link}>
+              {t("Easelbook app")}
+            </Link>
+            <Link to="/subscription" className={link}>
+              {t("Subscription")}
+            </Link>
+            <h4 className={`mt-8 ${heading}`}>{t("Newsletter")}</h4>
+            <Link
+              to="/subscription"
+              className={`${link} underline decoration-band-foreground/30 underline-offset-4`}
+            >
+              {t("Join the Collector's Circle →")}
+            </Link>
+          </div>
         </div>
-        <div className="flex flex-col items-start justify-between gap-4 border-t border-band-foreground/5 pt-8 text-[10px] font-semibold uppercase tracking-[0.2em] text-band-foreground/30 sm:flex-row sm:items-center">
+
+        <div className="flex flex-col gap-2 border-t border-band-foreground/15 py-6 text-sm text-band-foreground/60 sm:flex-row sm:items-center sm:justify-between">
           <p>
-            {t("© {year} MillerArtz Studio. All rights reserved.", { year: new Date().getFullYear() })}
+            {t("© {year} MillerArtz Studio. All rights reserved.", {
+              year: new Date().getFullYear(),
+            })}
           </p>
           <p>{t("Where imagination meets creativity.")}</p>
         </div>

@@ -57,7 +57,7 @@ function LearnPost() {
       <article className="mx-auto max-w-3xl px-6 pb-16 pt-10 md:pb-24 md:pt-14">
         <nav
           aria-label="Breadcrumb"
-          className="text-[11px] font-semibold uppercase tracking-[0.2em] text-ink/50"
+          className="text-sm font-semibold text-ink/60"
         >
           <Link to="/learn" className="hover:text-ink">
             {t("Learn")}
@@ -76,15 +76,15 @@ function LearnPost() {
           )}
         </nav>
 
-        <h1 className="mt-6 font-display text-4xl font-bold leading-tight text-ink md:text-5xl">
+        <h1 className="mt-6 font-display text-4xl leading-tight text-ink md:text-5xl">
           {p.title}
         </h1>
-        <p className="mt-3 text-sm text-ink/55">
+        <p className="mt-3 text-sm text-ink/60">
           {t("by Miller S.K., Arusha, Tanzania")}
           {p.publishedAt && ` · ${new Date(p.publishedAt).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}`}
         </p>
         {p.excerpt && (
-          <p className="mt-6 text-lg font-light leading-relaxed text-ink/75">{p.excerpt}</p>
+          <p className="mt-6 text-lg leading-relaxed text-ink/75">{p.excerpt}</p>
         )}
 
         {p.cover && (
@@ -93,12 +93,12 @@ function LearnPost() {
             srcSet={srcSetFor(p.cover, [480, 720, 960, 1280])}
             sizes="(min-width: 768px) 70vw, 100vw"
             alt=""
-            className="mt-8 w-full rounded-sm bg-paper object-cover ring-1 ring-ink/10"
+            className="mt-8 w-full bg-paper object-cover"
           />
         )}
 
         {video && (
-          <div className="mt-8 aspect-video w-full overflow-hidden rounded-sm bg-ink/5 ring-1 ring-ink/10">
+          <div className="mt-8 aspect-video w-full overflow-hidden bg-ink/5">
             <iframe
               src={youtubeEmbedUrl(video)}
               title={p.title}
@@ -113,24 +113,24 @@ function LearnPost() {
 
         <Prose body={p.body} className="mt-10" />
 
-        <div className="mt-14 border-t border-ink/10 pt-8">
-          <h2 className="font-display text-2xl font-bold text-ink">
+        <div className="mt-14 border-t border-ink/15 pt-8">
+          <h2 className="font-display text-2xl text-ink">
             {t("Thinking about a commission?")}
           </h2>
-          <p className="mt-2 text-sm font-light text-ink/65">
+          <p className="mt-2 text-sm text-ink/65">
             {t("Bring what you have — a photo, a wall, an idea — and you'll get an honest answer on whether it can be done and what it costs.")}
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
             <Link
               to="/contact"
               search={{ type: "commission" }}
-              className="rounded-sm bg-gold px-6 py-3.5 text-xs font-bold uppercase tracking-[0.2em] text-band hover:bg-gold-soft"
+              className="bg-gold px-6 py-3.5 text-[15px] font-medium text-on-gold hover:bg-gold-soft"
             >
               {t("Start a commission")}
             </Link>
             <Link
               to="/gallery"
-              className="rounded-sm border border-ink/15 px-5 py-3.5 text-xs font-bold uppercase tracking-[0.2em] text-ink/70 hover:text-ink"
+              className="border border-ink/15 px-5 py-3.5 text-[15px] font-medium text-ink/70 hover:text-ink"
             >
               {t("See the work")}
             </Link>
@@ -138,7 +138,7 @@ function LearnPost() {
         </div>
 
         {(previous || next) && (
-          <div className="mt-12 flex items-center justify-between gap-4 border-t border-ink/10 pt-6">
+          <div className="mt-12 flex items-center justify-between gap-4 border-t border-ink/15 pt-6">
             {previous ? (
               <Link
                 to="/learn/$slug"

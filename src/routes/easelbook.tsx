@@ -299,7 +299,7 @@ function Phone({
 }) {
   return (
     <div
-      className={`rounded-[2.2rem] bg-black p-2 shadow-[0_30px_80px_rgba(0,0,0,.55)] ring-1 ring-white/10 ${className}`}
+      className={`bg-black p-2 ${className}`}
     >
       <img
         src={`${A}/${img}.webp`}
@@ -307,7 +307,7 @@ function Phone({
         width={585}
         height={1266}
         loading="lazy"
-        className="block w-full rounded-[1.8rem]"
+        className="block w-full"
       />
     </div>
   );
@@ -315,7 +315,7 @@ function Phone({
 
 function Eyebrow({ children }: { children: ReactNode }) {
   return (
-    <span className="text-[11px] font-semibold uppercase tracking-[0.3em] text-[#d9b05e]">
+    <span className="text-sm font-semibold text-[#d9b05e]">
       {children}
     </span>
   );
@@ -440,23 +440,23 @@ function OptionCard({ o, primary }: { o: Option; primary: boolean }) {
   useEffect(() => setOpen(primary), [primary]);
   return (
     <div
-      className={`rounded-2xl border p-5 transition ${
+      className={`border p-5 transition ${
         primary
           ? "border-[#d9b05e] bg-[#d9b05e]/10"
           : "border-white/10 bg-white/[0.03]"
       }`}
     >
       <div className="flex items-start gap-4">
-        <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-white/[0.06] text-[#d9b05e]">
+        <span className="grid h-12 w-12 shrink-0 place-items-center bg-white/[0.06] text-[#d9b05e]">
           {o.icon}
         </span>
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-2">
-            <h3 className="font-display text-lg font-bold text-white">
+            <h3 className="font-display text-lg text-white">
               {o.name}
             </h3>
             {primary && (
-              <span className="rounded-full bg-[#d9b05e] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#16171f]">
+              <span className="bg-[#d9b05e] px-2 py-0.5 text-sm font-medium text-[#16171f]">
                 {t("Your device")}
               </span>
             )}
@@ -469,7 +469,7 @@ function OptionCard({ o, primary }: { o: Option; primary: boolean }) {
         {...(o.download
           ? { download: "" }
           : { target: "_blank", rel: "noopener" })}
-        className={`mt-4 flex items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-semibold transition ${
+        className={`mt-4 flex items-center justify-center gap-2 px-4 py-3 text-sm font-semibold transition ${
           primary
             ? "bg-[#d9b05e] text-[#16171f] hover:bg-[#e6c27a]"
             : "bg-white/10 text-white hover:bg-white/15"
@@ -481,7 +481,7 @@ function OptionCard({ o, primary }: { o: Option; primary: boolean }) {
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
-        className="mt-3 flex w-full items-center justify-between text-left text-xs font-semibold uppercase tracking-[0.18em] text-[#efe4d0]/60 hover:text-[#efe4d0]"
+        className="mt-3 flex w-full items-center justify-between text-left text-xs font-semibold text-[#efe4d0]/60 hover:text-[#efe4d0]"
         aria-expanded={open}
       >
         {t("How to install")}
@@ -493,7 +493,7 @@ function OptionCard({ o, primary }: { o: Option; primary: boolean }) {
         <ol className="mt-3 space-y-2 text-sm text-[#efe4d0]/80">
           {o.steps.map((s, i) => (
             <li key={s} className="flex gap-3">
-              <span className="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-white/10 text-[11px] font-bold text-[#d9b05e]">
+              <span className="grid h-5 w-5 shrink-0 place-items-center bg-white/10 text-sm font-medium text-[#d9b05e]">
                 {i + 1}
               </span>
               <span>{s}</span>
@@ -513,7 +513,7 @@ function Faq({ q, a }: { q: string; a: string }) {
         type="button"
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
-        className="flex w-full items-center justify-between gap-4 py-5 text-left font-display text-lg font-bold text-white"
+        className="flex w-full items-center justify-between gap-4 py-5 text-left font-display text-lg text-white"
       >
         {q}
         <ChevronDown
@@ -542,7 +542,7 @@ function EaselbookPage() {
       <div className="bg-[#0e0f15] text-[#efe4d0]">
         {/* Hero */}
         <section className="relative overflow-hidden">
-          <div className="pointer-events-none absolute -right-40 top-0 h-[640px] w-[640px] rounded-full bg-[radial-gradient(circle,rgba(217,176,94,.22),transparent_65%)]" />
+          <div className="pointer-events-none absolute -right-40 top-0 h-[640px] w-[640px] bg-[radial-gradient(circle,rgba(217,176,94,.22),transparent_65%)]" />
           <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-6 pb-16 pt-14 md:grid-cols-[1.1fr_.9fr] md:pb-24 md:pt-20">
             <div>
               <div className="flex items-center gap-3">
@@ -551,14 +551,14 @@ function EaselbookPage() {
                   alt=""
                   width={56}
                   height={56}
-                  className="h-14 w-14 rounded-2xl"
+                  className="h-14 w-14"
                 />
                 <Eyebrow>{t("A MillerArtz app")}</Eyebrow>
               </div>
-              <h1 className="mt-7 font-display text-5xl font-bold leading-[1.02] text-white md:text-7xl">
+              <h1 className="mt-7 font-display text-5xl leading-[1.02] text-white md:text-7xl">
                 Easelbook
               </h1>
-              <p className="mt-5 max-w-xl text-xl font-light text-[#efe4d0]/80 md:text-2xl">
+              <p className="mt-5 max-w-xl text-xl text-[#efe4d0]/80 md:text-2xl">
                 {t(
                   "Price commissions, track payments, and build your art portfolio.",
                 )}
@@ -574,14 +574,14 @@ function EaselbookPage() {
                   {...(mine.download
                     ? { download: "" }
                     : { target: "_blank", rel: "noopener" })}
-                  className="inline-flex items-center gap-2 rounded-xl bg-[#d9b05e] px-6 py-3.5 font-semibold text-[#16171f] transition hover:bg-[#e6c27a]"
+                  className="inline-flex items-center gap-2 bg-[#d9b05e] px-6 py-3.5 font-semibold text-[#16171f] transition hover:bg-[#e6c27a]"
                 >
                   <Download className="h-5 w-5" />
                   {mine.cta}
                 </a>
                 <a
                   href="#download"
-                  className="inline-flex items-center gap-2 rounded-xl border border-white/15 px-6 py-3.5 font-semibold text-white transition hover:bg-white/5"
+                  className="inline-flex items-center gap-2 border border-white/15 px-6 py-3.5 font-semibold text-white transition hover:bg-white/5"
                 >
                   {t("Other devices")}
                   <ArrowDown className="h-4 w-4" />
@@ -612,12 +612,12 @@ function EaselbookPage() {
 
         {/* Video */}
         <section
-          className="border-y border-white/5 bg-[#13151d] py-16 md:py-24"
+          className="border-y border-white/15 bg-[#13151d] py-16 md:py-24"
           id="video"
         >
           <div className="mx-auto max-w-5xl px-6 text-center">
             <Eyebrow>{t("Watch")}</Eyebrow>
-            <h2 className="mt-4 font-display text-3xl font-bold text-white md:text-5xl">
+            <h2 className="mt-4 font-display text-3xl text-white md:text-5xl">
               {t("Easelbook in one minute")}
             </h2>
             <p className="mx-auto mt-4 max-w-2xl text-[#efe4d0]/70">
@@ -625,7 +625,7 @@ function EaselbookPage() {
                 "How to open the app, sign up, upgrade to Pro, price a job, send an invoice, record payments and use the Community.",
               )}
             </p>
-            <div className="mt-10 overflow-hidden rounded-2xl ring-1 ring-white/10 shadow-[0_30px_90px_rgba(0,0,0,.5)]">
+            <div className="mt-10 overflow-hidden">
               <video
                 controls
                 playsInline
@@ -646,14 +646,14 @@ function EaselbookPage() {
         <section className="py-16 md:py-24">
           <div className="mx-auto max-w-6xl px-6">
             <Eyebrow>{t("What it does")}</Eyebrow>
-            <h2 className="mt-4 max-w-2xl font-display text-3xl font-bold text-white md:text-5xl">
+            <h2 className="mt-4 max-w-2xl font-display text-3xl text-white md:text-5xl">
               {t("Everything between the brush and the bank.")}
             </h2>
             <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {features.map((f) => (
                 <article
                   key={f.title}
-                  className="overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03]"
+                  className="overflow-hidden border border-white/10 bg-white/[0.03]"
                 >
                   <div className="h-56 overflow-hidden bg-gradient-to-b from-[#1c1f2a] to-[#0e0f15] px-10 pt-6">
                     <img
@@ -662,11 +662,11 @@ function EaselbookPage() {
                       loading="lazy"
                       width={585}
                       height={1266}
-                      className="w-full rounded-t-2xl shadow-2xl"
+                      className="w-full rounded-t-2xl"
                     />
                   </div>
                   <div className="p-6">
-                    <h3 className="font-display text-xl font-bold text-white">
+                    <h3 className="font-display text-xl text-white">
                       {t(f.title)}
                     </h3>
                     <p className="mt-2 text-sm leading-relaxed text-[#efe4d0]/70">
@@ -688,11 +688,11 @@ function EaselbookPage() {
         {/* Download */}
         <section
           id="download"
-          className="scroll-mt-24 border-y border-white/5 bg-[#13151d] py-16 md:py-24"
+          className="scroll-mt-24 border-y border-white/15 bg-[#13151d] py-16 md:py-24"
         >
           <div className="mx-auto max-w-6xl px-6">
             <Eyebrow>{t("Download")}</Eyebrow>
-            <h2 className="mt-4 font-display text-3xl font-bold text-white md:text-5xl">
+            <h2 className="mt-4 font-display text-3xl text-white md:text-5xl">
               {t("Get Easelbook on any device")}
             </h2>
             <p className="mt-4 max-w-2xl text-[#efe4d0]/70">
@@ -712,7 +712,7 @@ function EaselbookPage() {
         <section className="py-16 md:py-24">
           <div className="mx-auto max-w-6xl px-6">
             <Eyebrow>{t("How to use it")}</Eyebrow>
-            <h2 className="mt-4 font-display text-3xl font-bold text-white md:text-5xl">
+            <h2 className="mt-4 font-display text-3xl text-white md:text-5xl">
               {t("From first tap to first payment")}
             </h2>
             <ol className="mt-14 space-y-16 md:space-y-24">
@@ -725,10 +725,10 @@ function EaselbookPage() {
                     <Phone img={s.img} alt={t(s.title)} />
                   </div>
                   <div>
-                    <span className="font-display text-6xl font-bold text-[#d9b05e]/30">
+                    <span className="font-display text-6xl text-[#d9b05e]/30">
                       {String(i + 1).padStart(2, "0")}
                     </span>
-                    <h3 className="mt-2 font-display text-2xl font-bold text-white md:text-3xl">
+                    <h3 className="mt-2 font-display text-2xl text-white md:text-3xl">
                       {t(s.title)}
                     </h3>
                     <p className="mt-3 max-w-md text-lg text-[#efe4d0]/75">
@@ -743,17 +743,17 @@ function EaselbookPage() {
 
         {/* Plans and upgrading */}
         <section
-          className="border-y border-white/5 bg-[#13151d] py-16 md:py-24"
+          className="border-y border-white/15 bg-[#13151d] py-16 md:py-24"
           id="pro"
         >
           <div className="mx-auto max-w-6xl px-6">
             <Eyebrow>{t("Plans")}</Eyebrow>
-            <h2 className="mt-4 font-display text-3xl font-bold text-white md:text-5xl">
+            <h2 className="mt-4 font-display text-3xl text-white md:text-5xl">
               {t("Free to start. Pro when you're ready.")}
             </h2>
             {LAUNCH_OPEN && (
-              <div className="mt-8 rounded-2xl border border-[#d9b05e] bg-[#d9b05e]/10 p-6">
-                <p className="font-display text-xl font-bold text-white md:text-2xl">
+              <div className="mt-8 border border-[#d9b05e] bg-[#d9b05e]/10 p-6">
+                <p className="font-display text-xl text-white md:text-2xl">
                   {t(
                     "Launch offer: every Pro feature is free until 1 February 2027.",
                   )}
@@ -769,12 +769,12 @@ function EaselbookPage() {
               {plans.map((p) => (
                 <div
                   key={p.name}
-                  className={`rounded-2xl border p-7 ${p.name === "Pro" ? "border-[#d9b05e] bg-[#d9b05e]/[0.07]" : "border-white/10 bg-white/[0.03]"}`}
+                  className={`border p-7 ${p.name === "Pro" ? "border-[#d9b05e] bg-[#d9b05e]/[0.07]" : "border-white/10 bg-white/[0.03]"}`}
                 >
-                  <h3 className="font-display text-2xl font-bold text-white">
+                  <h3 className="font-display text-2xl text-white">
                     {t(p.name)}
                   </h3>
-                  <p className="mt-3 font-display text-4xl font-bold text-[#d9b05e]">
+                  <p className="mt-3 font-display text-4xl text-[#d9b05e]">
                     {p.price}
                   </p>
                   <p className="mt-1 text-sm text-[#efe4d0]/60">{t(p.note)}</p>
@@ -791,7 +791,7 @@ function EaselbookPage() {
             </div>
             <div className="mt-12 grid items-center gap-10 md:grid-cols-[1fr_260px]">
               <div>
-                <h3 className="font-display text-2xl font-bold text-white">
+                <h3 className="font-display text-2xl text-white">
                   {t("How to upgrade to Pro")}
                 </h3>
                 {LAUNCH_OPEN && (
@@ -804,7 +804,7 @@ function EaselbookPage() {
                 <ol className="mt-5 space-y-4">
                   {proSteps.map((s, i) => (
                     <li key={s} className="flex gap-4 text-[#efe4d0]/85">
-                      <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-[#d9b05e] font-bold text-[#16171f]">
+                      <span className="grid h-8 w-8 shrink-0 place-items-center bg-[#d9b05e] font-medium text-[#16171f]">
                         {i + 1}
                       </span>
                       <span className="pt-1">{t(s)}</span>
@@ -823,7 +823,7 @@ function EaselbookPage() {
         <section className="py-16 md:py-24">
           <div className="mx-auto max-w-3xl px-6">
             <Eyebrow>{t("Questions")}</Eyebrow>
-            <h2 className="mt-4 font-display text-3xl font-bold text-white md:text-5xl">
+            <h2 className="mt-4 font-display text-3xl text-white md:text-5xl">
               {t("Good to know")}
             </h2>
             <div className="mt-8 border-t border-white/10">
@@ -837,15 +837,15 @@ function EaselbookPage() {
         {/* Closing call */}
         <section className="pb-20">
           <div className="mx-auto max-w-4xl px-6">
-            <div className="rounded-3xl bg-gradient-to-br from-[#1c1f2a] to-[#0e0f15] p-10 text-center ring-1 ring-white/10 md:p-14">
+            <div className="bg-gradient-to-br from-[#1c1f2a] to-[#0e0f15] p-10 text-center md:p-14">
               <img
                 src={`${A}/icon.svg`}
                 alt=""
                 width={72}
                 height={72}
-                className="mx-auto h-18 w-18 rounded-2xl"
+                className="mx-auto h-18 w-18"
               />
-              <h2 className="mt-6 font-display text-3xl font-bold text-white md:text-4xl">
+              <h2 className="mt-6 font-display text-3xl text-white md:text-4xl">
                 {t("Run your studio like a business.")}
               </h2>
               <p className="mx-auto mt-3 max-w-xl text-[#efe4d0]/70">
@@ -856,7 +856,7 @@ function EaselbookPage() {
                 {...(mine.download
                   ? { download: "" }
                   : { target: "_blank", rel: "noopener" })}
-                className="mt-8 inline-flex items-center gap-2 rounded-xl bg-[#d9b05e] px-7 py-3.5 font-semibold text-[#16171f] transition hover:bg-[#e6c27a]"
+                className="mt-8 inline-flex items-center gap-2 bg-[#d9b05e] px-7 py-3.5 font-semibold text-[#16171f] transition hover:bg-[#e6c27a]"
               >
                 <Download className="h-5 w-5" />
                 {mine.cta}

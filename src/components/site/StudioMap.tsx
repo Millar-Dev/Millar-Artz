@@ -30,7 +30,7 @@ export function StudioMap({
         href={directionsUrl(coords)}
         target="_blank"
         rel="noopener"
-        className="inline-flex items-center gap-2 rounded-sm bg-gold px-4 py-2.5 text-[10px] font-bold uppercase tracking-[0.2em] text-band hover:bg-gold-soft"
+        className="inline-flex items-center gap-2 bg-gold px-4 py-2.5 text-[15px] font-medium text-on-gold hover:bg-gold-soft"
       >
         <Navigation size={13} /> {t("Get directions")}
       </a>
@@ -38,7 +38,7 @@ export function StudioMap({
         href={openHref}
         target="_blank"
         rel="noopener"
-        className="inline-flex items-center gap-2 rounded-sm border border-ink/15 px-4 py-2.5 text-[10px] font-bold uppercase tracking-[0.2em] text-ink/75 hover:text-ink"
+        className="inline-flex items-center gap-2 border border-ink/15 px-4 py-2.5 text-sm font-medium text-ink/75 hover:text-ink"
       >
         <ExternalLink size={13} /> {t("Open in Google Maps")}
       </a>
@@ -48,9 +48,10 @@ export function StudioMap({
   if (compact) return <div className={className}>{actions}</div>;
 
   return (
-    // Raised above the decorative paint splashes, which are drawn after the
-    // page content and would otherwise wash colour over the map itself.
-    <div id="map" className={`relative z-10 overflow-hidden border border-ink/10 bg-paper ${className}`}>
+    <div
+      id="map"
+      className={`relative z-10 overflow-hidden border border-ink/15 bg-paper ${className}`}
+    >
       <div className="relative aspect-[4/3] w-full bg-ink/5">
         <iframe
           src={mapEmbedUrl(coords)}
@@ -63,7 +64,7 @@ export function StudioMap({
       </div>
       <div className="space-y-3 p-5">
         <div>
-          <p className="font-display font-bold text-sm text-ink">{t("The studio")}</p>
+          <p className="font-display text-sm text-ink">{t("The studio")}</p>
           {settings.location && (
             <p className="mt-1 text-xs text-ink/60">{settings.location}</p>
           )}

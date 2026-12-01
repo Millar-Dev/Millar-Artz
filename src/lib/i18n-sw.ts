@@ -155,6 +155,10 @@ export const sw: Record<string, string> = {
   "Start a commission": "Agiza kazi",
   "About the studio": "Kuhusu studio",
 
+  // ── Navigation (2026-12 redesign) ───────────────────────────────────────────
+  "Work": "Kazi",
+  "Menu": "Menyu",
+
   // ── Home (front door, 2026-11) ──────────────────────────────────────────────
   "Silenced by Miller S.K. — a charcoal drawing of a young face in tears, two hands pressed over the mouth": "Silenced ya Miller S.K. — mchoro wa mkaa wa uso wa kijana unaotoa machozi, mikono miwili ikiwa imeziba mdomo",
   "About this piece": "Kuhusu kazi hii",

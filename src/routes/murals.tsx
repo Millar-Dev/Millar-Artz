@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, MapPin, Ruler } from "lucide-react";
 import { Layout } from "@/components/site/Layout";
+import { StepsList } from "@/components/site/Editorial";
 import { BeforeAfter } from "@/components/site/BeforeAfter";
 import { disciplines, fromArtworkRow, type Artwork } from "@/lib/gallery-data";
 import { listArtworks } from "@/lib/data/artworks";
@@ -88,24 +89,24 @@ function Murals() {
   return (
     <Layout dept={{ accent: painting.accent, hue: painting.hue }}>
       <section className="grain relative pt-16 pb-10">
-        <div className="relative mx-auto max-w-7xl px-6">
+        <div className="relative mx-auto w-full max-w-[90rem] px-4 md:px-8">
           <Link
             to="/paintings"
-            className="text-[11px] font-semibold uppercase tracking-[0.2em] text-ink/50 hover:text-ink"
+            className="text-sm font-semibold text-ink/60 hover:text-ink"
           >
             {t("Paintings")}
           </Link>
-          <h1 className="mt-6 max-w-3xl font-display text-5xl font-bold leading-[1.05] text-ink md:text-6xl">
+          <h1 className="mt-6 max-w-3xl font-display text-5xl leading-[1.05] text-ink md:text-6xl">
             {t("Walls, painted by hand.")}
           </h1>
-          <p className="mt-6 max-w-2xl text-lg font-light text-ink/70">
+          <p className="mt-6 max-w-2xl text-lg text-ink/70">
             {t("Murals are painted where they live — a shop front, a stairwell, a child's room, a compound wall. The work is quoted per wall, painted on site, and sealed to survive the weather it will stand in.")}
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link
               to="/contact"
               search={{ type: "Mural" }}
-              className="inline-flex items-center gap-2 rounded-sm bg-gold px-7 py-3.5 text-xs font-bold uppercase tracking-[0.2em] text-band hover:bg-gold-soft"
+              className="inline-flex items-center gap-2 bg-gold px-7 py-3.5 text-[15px] font-medium text-on-gold hover:bg-gold-soft"
             >
               {t("Commission a mural")}
               <ArrowRight size={15} />
@@ -113,7 +114,7 @@ function Murals() {
             <Link
               to="/faq"
               hash="payment"
-              className="rounded-sm border border-ink/15 px-6 py-3.5 text-xs font-bold uppercase tracking-[0.2em] text-ink/70 hover:text-ink"
+              className="border border-ink/15 px-6 py-3.5 text-[15px] font-medium text-ink/70 hover:text-ink"
             >
               {t("How commissions work")}
             </Link>
@@ -121,17 +122,22 @@ function Murals() {
         </div>
       </section>
 
-      <section className="bg-gallery py-10 md:py-16">
-        <div className="mx-auto max-w-5xl space-y-16 px-6 md:space-y-24">
+      {/* One wall per row: the photograph at its own proportions, never
+          taller than the screen, with its label beside it on wide screens. */}
+      <section className="border-t border-ink/15 py-10 md:py-16">
+        <div className="mx-auto w-full max-w-[90rem] space-y-16 px-4 md:space-y-24 md:px-8">
           {murals.length === 0 ? (
-            <p className="py-16 text-center font-display text-2xl text-ink/60">
+            <p className="py-16 font-display text-2xl text-ink/60">
               {t("Photographs of the walls are on their way.")}
             </p>
           ) : (
             murals.map((m: Artwork) => {
               const ratio = m.widthCm && m.heightCm ? m.widthCm / m.heightCm : undefined;
               return (
-                <article key={m.id}>
+                <article key={m.id} className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-end lg:gap-12">
+                  {/* Never taller than the screen: a portrait wall gets
+                      narrower instead of running on for three screens. */}
+                  <div className="w-full" style={{ maxWidth: ratio ? `calc(78svh * ${ratio})` : undefined }}>
                   {m.beforeImage ? (
                     <BeforeAfter
                       before={m.beforeImage}
@@ -141,7 +147,7 @@ function Murals() {
                     />
                   ) : (
                     <div
-                      className="overflow-hidden rounded-sm bg-paper ring-1 ring-ink/10"
+                      className="overflow-hidden bg-paper"
                       style={{ aspectRatio: ratio ?? 3 / 2 }}
                     >
                       <img
@@ -154,35 +160,35 @@ function Murals() {
                       />
                     </div>
                   )}
+                  </div>
 
-                  <div className="mt-6 flex flex-wrap items-start justify-between gap-4">
+                  <div className="border-t border-ink/15 pt-4 lg:pb-1">
+                  <div className="flex flex-wrap items-start justify-between gap-4">
                     <div className="min-w-0">
-                      <h2 className="font-display text-3xl font-bold text-ink">
+                      <h2 className="font-display text-3xl italic text-ink">
                         <Link to="/gallery/$id" params={{ id: m.id }} className="hover:text-gold">
                           {m.title}
                         </Link>
                       </h2>
                       <p className="mt-2 flex flex-wrap items-center gap-x-5 gap-y-1 text-sm text-ink/60">
                         <span className="inline-flex items-center gap-2">
-                          <MapPin size={14} className="text-gold" />
+                          <MapPin size={14} className="text-ink/60" />
                           {t(m.medium)}
                         </span>
                         {wallSize(m, t) && (
                           <span className="inline-flex items-center gap-2">
-                            <Ruler size={14} className="text-gold" />
+                            <Ruler size={14} className="text-ink/60" />
                             {wallSize(m, t)}
                           </span>
                         )}
                         <span>{m.year}</span>
                       </p>
                     </div>
-                    <span className="shrink-0 rounded-full border border-ink/15 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-ink/60">
-                      {t("Past commission")}
-                    </span>
+                    <span className="shrink-0 text-sm text-ink/60">{t("Past commission")}</span>
                   </div>
 
                   {m.description && (
-                    <p className="mt-4 max-w-2xl text-base font-light leading-relaxed text-ink/75">
+                    <p className="mt-4 max-w-2xl text-base leading-relaxed text-ink/75">
                       {m.description}
                     </p>
                   )}
@@ -191,17 +197,18 @@ function Murals() {
                     <Link
                       to="/contact"
                       search={{ type: "Mural", piece: m.title }}
-                      className="rounded-sm bg-gold px-6 py-3 text-xs font-bold uppercase tracking-[0.2em] text-band hover:bg-gold-soft"
+                      className="bg-gold px-6 py-3 text-[15px] font-medium text-on-gold hover:bg-gold-soft"
                     >
                       {t("Commission a wall like this")}
                     </Link>
                     <Link
                       to="/gallery/$id"
                       params={{ id: m.id }}
-                      className="rounded-sm border border-ink/15 px-5 py-3 text-xs font-bold uppercase tracking-[0.2em] text-ink/70 hover:text-ink"
+                      className="border border-ink px-5 py-3 text-[15px] font-medium text-ink hover:bg-ink hover:text-canvas"
                     >
                       {t("Details")}
                     </Link>
+                  </div>
                   </div>
                 </article>
               );
@@ -211,29 +218,25 @@ function Murals() {
       </section>
 
       {/* What a client actually wants to know before they ask. */}
-      <section className="py-14 md:py-20">
-        <div className="mx-auto max-w-5xl px-6">
-          <h2 className="font-display text-3xl italic text-ink">{t("How a mural happens")}</h2>
-          <ol className="mt-8 grid gap-8 md:grid-cols-3">
-            {[
-              ["01", "We look at the wall", "Together, in person where that's possible: the surface, the size, the light it gets, and whose permission is needed."],
-              ["02", "A design, then a quotation", "Sketches for the wall as it is, agreed before anything is bought. The price covers paint, preparation, days on site and sealing."],
-              ["03", "Painted on site", "Prepared, primed and painted where it stands, then sealed for the weather it will live in."],
-            ].map(([step, title, body]) => (
-              <li key={step}>
-                <p className="text-[10px] font-bold uppercase tracking-[0.25em] text-gold">{step}</p>
-                <h3 className="mt-3 font-display text-xl font-bold text-ink">{t(title)}</h3>
-                <p className="mt-2 text-sm font-light leading-relaxed text-ink/65">{t(body)}</p>
-              </li>
-            ))}
-          </ol>
+      <section className="border-t border-ink/15 bg-paper py-14 md:py-20">
+        <div className="mx-auto grid w-full max-w-[90rem] gap-10 px-4 md:px-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] lg:gap-20">
+          <div>
+          <h2 className="font-display text-3xl text-ink md:text-[2.5rem]">{t("How a mural happens")}</h2>
           <Link
             to="/contact"
             search={{ type: "Mural" }}
-            className="mt-10 inline-block rounded-sm bg-gold px-8 py-3.5 text-xs font-bold uppercase tracking-[0.2em] text-band hover:bg-gold-soft"
+            className="mt-8 inline-block bg-gold px-8 py-3.5 text-[15px] font-medium text-on-gold hover:bg-gold-soft"
           >
             {t("Tell us about your wall")}
           </Link>
+          </div>
+          <StepsList
+            steps={[
+              { step: "1", title: "We look at the wall", body: "Together, in person where that's possible: the surface, the size, the light it gets, and whose permission is needed." },
+              { step: "2", title: "A design, then a quotation", body: "Sketches for the wall as it is, agreed before anything is bought. The price covers paint, preparation, days on site and sealing." },
+              { step: "3", title: "Painted on site", body: "Prepared, primed and painted where it stands, then sealed for the weather it will live in." },
+            ]}
+          />
         </div>
       </section>
     </Layout>

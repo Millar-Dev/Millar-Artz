@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { Check, Loader2 } from "lucide-react";
 import { Layout } from "@/components/site/Layout";
+import { btnPrimary, btnSecondary, container, PageHeader } from "@/components/site/Editorial";
 import { subscribe } from "@/lib/data/subscribers";
 import { canonical, seoMeta } from "@/lib/seo";
 import { translator, useT, langOf } from "@/lib/i18n";
@@ -77,49 +78,35 @@ function Subscription() {
 
   return (
     <Layout>
-      <section className="pt-16 pb-8">
-        <div className="mx-auto max-w-7xl px-6 text-center">
-          <span className="text-[10px] font-semibold uppercase tracking-[0.3em] text-gold">
-            {t("The Collector's Circle")}
-          </span>
-          <h1 className="mx-auto mt-6 max-w-3xl font-display font-bold text-5xl leading-[1.05] text-ink md:text-7xl">
-            {t("Be the first to see what's next.")}
-          </h1>
-          <p className="mx-auto mt-6 max-w-2xl text-lg font-light text-ink/70">
-            {t("Subscribe to receive newsletters, artwork drops, and previews from MillerArtz. Two ways to follow the work — pick the one that suits you.")}
-          </p>
-        </div>
-      </section>
+      <PageHeader
+        trail={t("The Collector's Circle")}
+        title={t("Be the first to see what's next.")}
+        intro={t("Subscribe to receive newsletters, artwork drops, and previews from MillerArtz. Two ways to follow the work — pick the one that suits you.")}
+      />
 
       {/* Plans */}
-      <section className="py-10 md:py-16">
-        <div className="mx-auto grid max-w-6xl gap-8 px-6 md:grid-cols-2">
+      <section className={`${container} pb-14 md:pb-20`}>
+        <div className="grid border-t border-ink/15 md:grid-cols-2 md:divide-x md:divide-ink/15">
           {plans.map((p) => (
             <div
               key={p.name}
-              className={`flex flex-col p-10 transition-colors ${
-                p.highlight
-                  ? "bg-band text-band-foreground"
-                  : "border border-ink/10 bg-paper text-ink"
-              }`}
+              className="flex flex-col border-b border-ink/15 py-8 text-ink md:px-8 md:first:pl-0"
             >
-              <span className="text-[10px] font-bold uppercase tracking-[0.3em] text-gold">
+              <span className="text-sm text-ink/60">
                 {t(p.tag)}
               </span>
-              <h2 className="mt-6 font-display font-bold text-3xl md:text-4xl">
+              <h2 className="mt-3 font-display text-3xl md:text-4xl">
                 {t(p.name)}
               </h2>
               <p
-                className={`mt-4 font-display text-2xl font-bold ${
-                  p.highlight ? "text-band-foreground/80" : "text-ink/60"
-                }`}
+                className="mt-2 text-lg text-ink/70"
               >
                 {t(p.price)}
               </p>
-              <ul className="mt-8 space-y-3 text-sm font-light">
+              <ul className="mt-6 space-y-2.5 text-[15px] text-ink/80">
                 {p.features.map((f) => (
                   <li key={f} className="flex items-start gap-3">
-                    <Check size={16} className="mt-0.5 shrink-0 text-gold" />
+                    <Check size={16} className="mt-0.5 shrink-0 text-ink/60" />
                     <span>{t(f)}</span>
                   </li>
                 ))}
@@ -131,7 +118,7 @@ function Subscription() {
                     .getElementById("subscribe-form")
                     ?.scrollIntoView({ behavior: "smooth" });
                 }}
-                className="mt-10 rounded-sm bg-gold px-8 py-3 text-xs font-bold uppercase tracking-[0.2em] text-band hover:bg-gold-soft"
+                className={`mt-8 self-start ${p.highlight ? btnPrimary : `${btnSecondary} text-ink`}`}
               >
                 {t(p.cta)}
               </button>
@@ -143,11 +130,11 @@ function Subscription() {
       {/* Form */}
       <section
         id="subscribe-form"
-        className="border-t border-ink/5 bg-paper py-24"
+        className="border-t border-ink/15 bg-paper py-14 md:py-20"
       >
-        <div className="mx-auto max-w-2xl px-6">
-          <div className="text-center">
-            <h2 className="font-display font-bold text-4xl text-ink md:text-5xl">
+        <div className={`${container} grid gap-10 lg:grid-cols-2 lg:gap-20`}>
+          <div>
+            <h2 className="font-display text-4xl text-ink md:text-5xl">
               {t("Join the list")}
             </h2>
             <p className="mt-4 text-ink/60">
@@ -155,17 +142,17 @@ function Subscription() {
             </p>
           </div>
 
-          <form onSubmit={onSubmit} className="mt-12 space-y-6">
-            <div className="flex gap-2 rounded-sm border border-ink/10 bg-canvas p-2">
+          <form onSubmit={onSubmit} className="max-w-xl space-y-6">
+            <div className="flex border border-ink/25">
               {(["free", "premium"] as const).map((v) => (
                 <button
                   type="button"
                   key={v}
                   onClick={() => setTier(v)}
-                  className={`flex-1 rounded-sm px-4 py-2 text-[10px] font-bold uppercase tracking-[0.2em] transition-colors ${
+                  className={`flex-1 px-4 py-2 text-sm font-medium transition-colors ${
                     tier === v
-                      ? "bg-gold text-band"
-                      : "text-ink/60 hover:text-ink"
+                      ? "bg-ink text-canvas"
+                      : "text-ink/70 hover:text-ink"
                   }`}
                 >
                   {t(v === "free" ? "Free" : "Premium")}
@@ -174,7 +161,7 @@ function Subscription() {
             </div>
 
             <label className="block">
-              <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-ink/60">
+              <span className="text-sm font-medium text-ink/60">
                 {t("Email")}
               </span>
               <input
@@ -184,23 +171,23 @@ function Subscription() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder={t("you@example.com")}
-                className="mt-2 w-full border-b border-ink/20 bg-transparent py-3 text-ink placeholder:text-ink/30 focus:border-gold focus:outline-none"
+                className="mt-2 w-full border-b border-ink/40 bg-transparent py-3 text-ink placeholder:text-ink/45 focus:border-ink focus:outline-none"
               />
             </label>
 
             <button
               type="submit"
               disabled={status === "sending"}
-              className="inline-flex w-full items-center justify-center gap-2 rounded-sm bg-gold px-8 py-4 text-xs font-bold uppercase tracking-[0.2em] text-band hover:bg-gold-soft disabled:opacity-60"
+              className={`${btnPrimary} w-full justify-center disabled:opacity-60`}
             >
               {status === "sending" && <Loader2 size={14} className="animate-spin" />}
               {t(tier === "free" ? "Subscribe for free" : "Request an invitation")}
             </button>
 
-            {error && <p className="text-center text-sm text-red-400">{error}</p>}
+            {error && <p className="text-sm text-gold">{error}</p>}
 
             {status === "sent" && (
-              <p className="text-center text-sm text-gold">
+              <p className="text-sm text-ink">
                 {t(
                   tier === "free"
                     ? "You're on the list — thank you."

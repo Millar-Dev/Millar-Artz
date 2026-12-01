@@ -173,15 +173,15 @@ function Contact() {
   return (
     <Layout>
       <section className="grain relative pt-16 pb-10">
-        <div className="glow-teal pointer-events-none absolute -right-40 top-0 h-[420px] w-[420px] rounded-full opacity-[0.12] blur-3xl" />
-        <div className="relative mx-auto max-w-7xl px-6">
-          <span className="text-[10px] font-semibold uppercase tracking-[0.3em] text-gold">
+        <div className="glow-teal pointer-events-none absolute -right-40 top-0 h-[420px] w-[420px] opacity-[0.12]" />
+        <div className="relative mx-auto w-full max-w-[90rem] px-4 md:px-8">
+          <span className="text-sm opacity-70">
             {t("Contact")}
           </span>
-          <h1 className="mt-6 max-w-3xl font-display font-bold text-5xl leading-[1.05] text-ink md:text-7xl">
+          <h1 className="mt-6 max-w-3xl font-display text-5xl leading-[1.05] text-ink md:text-7xl">
             {t("Let's talk.")}
           </h1>
-          <p className="mt-6 max-w-2xl text-lg font-light text-ink/70">
+          <p className="mt-6 max-w-2xl text-lg text-ink/70">
             {t("Whether it's a commission, a question about a piece, or an idea for a discipline that isn't in the gallery yet — share the details below and a quotation follows within days.")}
           </p>
         </div>
@@ -191,12 +191,12 @@ function Contact() {
         <div className="mx-auto grid max-w-7xl gap-16 px-6 md:grid-cols-12">
           {/* Info column */}
           <aside className="md:col-span-4">
-            <h2 className="font-display font-bold text-2xl text-ink">{t("Studio")}</h2>
+            <h2 className="font-display text-2xl text-ink">{t("Studio")}</h2>
             <div className="mt-8 space-y-6 text-sm text-ink/70">
               <div className="flex items-start gap-3">
                 <Phone size={16} className="mt-0.5 shrink-0 text-gold" />
                 <div>
-                  <p className="text-[10px] font-bold uppercase tracking-widest text-ink">
+                  <p className="text-sm font-medium text-ink">
                     {t("Phone")}
                   </p>
                   {settings.phone_primary && (
@@ -220,7 +220,7 @@ function Contact() {
               <div className="flex items-start gap-3">
                 <Mail size={16} className="mt-0.5 shrink-0 text-gold" />
                 <div>
-                  <p className="text-[10px] font-bold uppercase tracking-widest text-ink">
+                  <p className="text-sm font-medium text-ink">
                     {t("Email")}
                   </p>
                   <a
@@ -234,7 +234,7 @@ function Contact() {
               <div className="flex items-start gap-3">
                 <MapPin size={16} className="mt-0.5 shrink-0 text-gold" />
                 <div>
-                  <p className="text-[10px] font-bold uppercase tracking-widest text-ink">
+                  <p className="text-sm font-medium text-ink">
                     {t("Location")}
                   </p>
                   <p className="mt-1">{settings.location}</p>
@@ -248,7 +248,7 @@ function Contact() {
                   href={`https://wa.me/${settings.whatsapp_number}`}
                   target="_blank"
                   rel="noopener"
-                  className="inline-flex items-center gap-2 rounded-sm bg-gold px-4 py-3 text-[10px] font-bold uppercase tracking-[0.2em] text-band hover:bg-gold-soft"
+                  className="inline-flex items-center gap-2 bg-gold px-4 py-3 text-[15px] font-medium text-on-gold hover:bg-gold-soft"
                 >
                   <MessageCircle size={14} /> WhatsApp
                 </a>
@@ -262,7 +262,7 @@ function Contact() {
                   target="_blank"
                   rel="noopener"
                   aria-label={p.label}
-                  className="rounded-sm border border-ink/10 p-3 text-ink hover:text-gold"
+                  className="border border-ink/15 p-3 text-ink hover:text-gold"
                 >
                   <SocialIcon platform={p.key} size={16} />
                 </a>
@@ -277,7 +277,7 @@ function Contact() {
           <div className="md:col-span-8">
             <form
               onSubmit={onSubmit}
-              className="space-y-6 border border-ink/10 bg-paper p-8 md:p-12"
+              className="space-y-6 border border-ink/15 bg-paper p-8 md:p-12"
             >
               <div className="grid gap-6 md:grid-cols-2">
                 <Field label={t("Full Name")} required>
@@ -335,7 +335,7 @@ function Contact() {
                     ))}
                   </select>
                   <CurrencySelect className="mt-3" />
-                  <RateNote className="mt-2 text-ink/50" />
+                  <RateNote className="mt-2 text-ink/60" />
                 </Field>
                 <Field label={t("Timeline")}>
                   <select
@@ -369,7 +369,7 @@ function Contact() {
                   onChange={(e) => update("message", e.target.value)}
                   maxLength={2000}
                   placeholder={t("Describe the piece you're imagining, or attach reference photos when you follow up by email or WhatsApp.")}
-                  className="w-full resize-none border-b border-ink/20 bg-transparent py-2 text-ink placeholder:text-ink/30 focus:border-gold focus:outline-none"
+                  className="w-full resize-none border-b border-ink/20 bg-transparent py-2 text-ink placeholder:text-ink/55 focus:border-gold focus:outline-none"
                 />
               </Field>
 
@@ -377,7 +377,7 @@ function Contact() {
                 <button
                   type="submit"
                   disabled={status === "sending"}
-                  className="inline-flex items-center gap-2 rounded-sm bg-gold px-8 py-3 text-xs font-bold uppercase tracking-[0.2em] text-band hover:bg-gold-soft disabled:opacity-60"
+                  className="inline-flex items-center gap-2 bg-gold px-8 py-3 text-[15px] font-medium text-on-gold hover:bg-gold-soft disabled:opacity-60"
                 >
                   {status === "sending" && (
                     <Loader2 size={14} className="animate-spin" />
@@ -387,7 +387,7 @@ function Contact() {
                 <button
                   type="button"
                   onClick={openWhatsApp}
-                  className="rounded-sm border border-ink/20 px-8 py-3 text-xs font-bold uppercase tracking-[0.2em] text-ink hover:border-gold hover:text-gold"
+                  className="border border-ink/20 px-8 py-3 text-[15px] font-medium text-ink hover:border-gold hover:text-gold"
                 >
                   {t("Send via WhatsApp")}
                 </button>
@@ -425,7 +425,7 @@ function Field({
 }) {
   return (
     <label className="block">
-      <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-ink/60">
+      <span className="text-sm font-medium text-ink/60">
         {label}
         {required && <span className="text-gold"> *</span>}
       </span>

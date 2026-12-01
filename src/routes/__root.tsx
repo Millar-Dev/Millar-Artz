@@ -22,24 +22,21 @@ import { CurrencyProvider } from "@/components/site/CurrencyProvider";
 function NotFoundComponent() {
   const t = useT();
   return (
-    <div className="flex min-h-screen items-center justify-center bg-canvas px-4">
+    <div className="flex min-h-screen items-center bg-canvas px-4 md:px-8">
       {/* Without this the browser tab is blank on any mistyped link. */}
       <title>{t("Page not found — MillerArtz")}</title>
-      <div className="max-w-md text-center">
-        <p className="text-[10px] font-semibold uppercase tracking-[0.3em] text-gold">
-          MillerArtz
-        </p>
-        <h1 className="mt-6 font-display font-bold text-7xl text-ink">404</h1>
-        <h2 className="mt-4 font-display font-bold text-2xl text-ink">
+      <div className="max-w-md">
+        <p className="text-sm text-ink/60">MillerArtz / 404</p>
+        <h1 className="mt-3 font-display text-5xl text-ink">
           {t("Page not found")}
-        </h2>
-        <p className="mt-3 text-sm text-ink/60">
+        </h1>
+        <p className="mt-4 text-[17px] leading-relaxed text-ink/75">
           {t("This canvas is blank. The page you're looking for isn't part of the collection.")}
         </p>
         <div className="mt-8">
           <Link
             to="/"
-            className="inline-flex items-center justify-center rounded-sm bg-gold px-6 py-3 text-xs font-semibold uppercase tracking-[0.2em] text-band transition-colors hover:bg-gold-soft"
+            className="inline-flex items-center justify-center bg-gold px-6 py-3.5 text-[15px] font-medium text-on-gold transition-colors hover:bg-gold-soft"
           >
             {t("Return home")}
           </Link>
@@ -58,27 +55,27 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
   const t = useT();
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-canvas px-4">
-      <div className="max-w-md text-center">
-        <h1 className="font-display font-bold text-2xl text-ink">
+    <div className="flex min-h-screen items-center bg-canvas px-4 md:px-8">
+      <div className="max-w-md">
+        <h1 className="font-display text-4xl text-ink">
           {t("This page didn't load")}
         </h1>
-        <p className="mt-2 text-sm text-ink/60">
+        <p className="mt-3 text-[17px] text-ink/75">
           {t("Something went wrong. You can try again or return to the studio.")}
         </p>
-        <div className="mt-6 flex flex-wrap justify-center gap-3">
+        <div className="mt-8 flex flex-wrap gap-3">
           <button
             onClick={() => {
               router.invalidate();
               reset();
             }}
-            className="inline-flex items-center justify-center rounded-sm bg-gold px-6 py-3 text-xs font-semibold uppercase tracking-[0.2em] text-band transition-colors hover:bg-gold-soft"
+            className="inline-flex items-center justify-center bg-gold px-6 py-3.5 text-[15px] font-medium text-on-gold transition-colors hover:bg-gold-soft"
           >
             {t("Try again")}
           </button>
           <a
             href={localizePath("/", lang)}
-            className="inline-flex items-center justify-center rounded-sm border border-ink/20 bg-canvas px-6 py-3 text-xs font-semibold uppercase tracking-[0.2em] text-ink transition-colors hover:bg-ink/5"
+            className="inline-flex items-center justify-center border border-ink px-6 py-3.5 text-[15px] font-medium text-ink transition-colors hover:bg-ink hover:text-canvas"
           >
             {t("Go home")}
           </a>
@@ -95,7 +92,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         { charSet: "utf-8" },
         { name: "viewport", content: "width=device-width, initial-scale=1" },
         { name: "author", content: "Miller S.K." },
-        { name: "theme-color", content: "#2E1620" },
+        { name: "theme-color", content: "#ffffff" },
         // Explicitly allow large image previews — the work is the point, and
         // Google otherwise defaults to a small thumbnail in results.
         {
@@ -140,7 +137,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         },
         {
           rel: "stylesheet",
-          href: "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Manrope:wght@300;400;500;600;700;800&display=swap",
+          href: "https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Space+Grotesk:wght@700&display=swap",
         },
       ],
     }),
@@ -171,7 +168,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 );
 
 // Warm ivory is the brand's primary background, so light is the default state
-// and the plum-ink night mode is opt-in. This runs before first paint so a
+// and the charcoal night mode is opt-in. This runs before first paint so a
 // saved "dark" preference never flashes the light theme first.
 const themeBootScript = `try{if(localStorage.getItem("theme")==="dark")document.documentElement.classList.add("dark")}catch(e){}`;
 

@@ -94,12 +94,12 @@ function About() {
   return (
     <Layout>
       <section className="grain relative pt-16 pb-8">
-        <div className="glow-coral pointer-events-none absolute -left-40 top-0 h-[420px] w-[420px] rounded-full opacity-[0.12] blur-3xl" />
-        <div className="relative mx-auto max-w-7xl px-6">
-          <span className="text-[10px] font-semibold uppercase tracking-[0.3em] text-gold">
+        <div className="glow-coral pointer-events-none absolute -left-40 top-0 h-[420px] w-[420px] opacity-[0.12]" />
+        <div className="relative mx-auto w-full max-w-[90rem] px-4 md:px-8">
+          <span className="text-sm opacity-70">
             {t("About")}
           </span>
-          <h1 className="mt-6 max-w-4xl font-display font-bold text-5xl leading-[1.05] text-ink md:text-7xl">
+          <h1 className="mt-6 max-w-4xl font-display text-5xl leading-[1.05] text-ink md:text-7xl">
             {t("About MillerArtz")}
           </h1>
         </div>
@@ -107,7 +107,7 @@ function About() {
 
       <section className="py-10 md:py-16">
         <div className="mx-auto grid max-w-7xl gap-16 px-6 md:grid-cols-12">
-          <div className="md:col-span-7 space-y-6 text-lg font-light leading-relaxed text-ink/75">
+          <div className="md:col-span-7 space-y-6 text-lg leading-relaxed text-ink/75">
             <p>
               {t("MillerArtz is the Arusha studio of Tanzanian artist Miller Sunday Kitumi — Miller S.K. — built around one artist's hand: hyperrealistic graphite and charcoal work developed over hundreds of hours of observation, acrylic and oil wildlife painting rooted in East Africa, and commissioned portraits and cultural scenes for clients and community organisations.")}
             </p>
@@ -120,7 +120,7 @@ function About() {
             <p>
               {t("Drawing and painting remain the foundation, but MillerArtz is designed with a wider horizon in mind — the studio is already opening conversations around music, dance and performance, digital art, and sculpture, for collectors and collaborators who want to build something new together.")}
             </p>
-            <p className="font-display font-bold text-2xl text-ink">
+            <p className="font-display text-2xl text-ink">
               {t("At MillerArtz, every masterpiece begins with imagination.")}
             </p>
           </div>
@@ -131,29 +131,29 @@ function About() {
               sizes="(min-width: 768px) 40vw, 100vw"
               alt={t("Miller S.K., founding artist of MillerArtz")}
               loading="lazy"
-              className="aspect-[4/5] w-full rounded-sm object-cover shadow-2xl"
+              className="aspect-[4/5] w-full object-cover"
             />
             <div className="mt-4 flex items-center justify-between">
-              <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-ink/50">
+              <p className="text-sm font-semibold text-ink/60">
                 {t(portrait.caption ?? "")}
               </p>
-              <BrandMark className="h-8 w-auto shrink-0 text-ink/45" title="" />
+              <BrandMark className="h-8 w-auto shrink-0 text-ink/60" title="" />
             </div>
           </div>
         </div>
       </section>
 
       {/* Disciplines */}
-      <section className="border-y border-ink/5 bg-paper py-10 md:py-16">
-        <div className="mx-auto max-w-7xl px-6">
-          <span className="text-[10px] font-semibold uppercase tracking-[0.3em] text-gold">
+      <section className="border-y border-ink/15 bg-paper py-10 md:py-16">
+        <div className="mx-auto w-full max-w-[90rem] px-4 md:px-8">
+          <span className="text-sm opacity-70">
             {t("Disciplines")}
           </span>
-          <div className="mt-6 flex flex-wrap gap-3">
+          <div className="mt-4 flex flex-wrap gap-y-1">
             {disciplinesWorked.map((d) => (
               <span
                 key={d}
-                className="rounded-full border border-ink/10 bg-canvas px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.15em] text-ink/70"
+                className="font-display text-2xl text-ink md:text-3xl after:px-3 after:text-ink/25 after:content-['/'] last:after:content-none"
               >
                 {t(d)}
               </span>
@@ -164,16 +164,16 @@ function About() {
 
       {/* The studio itself — where the work actually gets made */}
       <section className="grain relative overflow-hidden py-14 md:py-24">
-        <div className="relative mx-auto max-w-7xl px-6">
+        <div className="relative mx-auto w-full max-w-[90rem] px-4 md:px-8">
           <div className="grid items-center gap-14 lg:grid-cols-12">
             <div className="min-w-0 lg:col-span-6">
-              <span className="text-[10px] font-semibold uppercase tracking-[0.3em] text-gold">
+              <span className="text-sm opacity-70">
                 {t("The Studio")}
               </span>
-              <h2 className="mt-5 font-display font-bold text-4xl text-ink md:text-5xl">
+              <h2 className="mt-5 font-display text-4xl text-ink md:text-5xl">
                 {t("Where the work happens.")}
               </h2>
-              <div className="mt-6 space-y-4 text-base font-light leading-relaxed text-ink/70">
+              <div className="mt-6 space-y-4 text-base leading-relaxed text-ink/70">
                 <p>
                   {t("Every piece on this site is made by hand in one room in Arusha, Tanzania — no assistants, no print reproductions passed off as originals. Graphite and charcoal work happens at the desk; canvases go up on the easel; murals leave the studio entirely and get painted on site.")}
                 </p>
@@ -186,7 +186,7 @@ function About() {
                 <div className="flex items-start gap-3">
                   <MapPin size={17} className="mt-0.5 shrink-0 text-gold" />
                   <div>
-                    <dt className="text-[10px] font-bold uppercase tracking-widest text-ink">
+                    <dt className="text-sm font-medium text-ink">
                       {t("Location")}
                     </dt>
                     <dd className="mt-1 text-sm text-ink/65">
@@ -198,7 +198,7 @@ function About() {
                 <div className="flex items-start gap-3">
                   <Clock size={17} className="mt-0.5 shrink-0 text-gold" />
                   <div>
-                    <dt className="text-[10px] font-bold uppercase tracking-widest text-ink">
+                    <dt className="text-sm font-medium text-ink">
                       {t("Visits")}
                     </dt>
                     <dd className="mt-1 text-sm text-ink/65">
@@ -209,7 +209,7 @@ function About() {
                 <div className="flex items-start gap-3">
                   <Palette size={17} className="mt-0.5 shrink-0 text-gold" />
                   <div>
-                    <dt className="text-[10px] font-bold uppercase tracking-widest text-ink">
+                    <dt className="text-sm font-medium text-ink">
                       {t("Made here")}
                     </dt>
                     <dd className="mt-1 text-sm text-ink/65">
@@ -220,7 +220,7 @@ function About() {
                 <div className="flex items-start gap-3">
                   <Mail size={17} className="mt-0.5 shrink-0 text-gold" />
                   <div>
-                    <dt className="text-[10px] font-bold uppercase tracking-widest text-ink">
+                    <dt className="text-sm font-medium text-ink">
                       {t("Arrange a visit")}
                     </dt>
                     <dd className="mt-1 text-sm text-ink/65">
@@ -240,25 +240,25 @@ function About() {
             <div className="min-w-0 lg:col-span-6">
               {studio ? (
                 <figure>
-                  <div className="gradient-stroke overflow-hidden rounded-lg p-px shadow-2xl">
+                  <div className="gradient-stroke overflow-hidden p-px">
                     <img
                       src={sized(studio.image_path, 960)}
                       srcSet={srcSetFor(studio.image_path, [480, 720, 960, 1280])}
                       sizes="(min-width: 1024px) 50vw, 100vw"
                       alt={studio.caption || t("Inside the MillerArtz studio")}
                       loading="lazy"
-                      className="aspect-[4/3] w-full rounded-lg object-cover"
+                      className="aspect-[4/3] w-full object-cover"
                     />
                   </div>
                   {studio.caption && (
-                    <figcaption className="mt-3 text-xs uppercase tracking-[0.15em] text-ink/50">
+                    <figcaption className="mt-3 text-xs text-ink/60">
                       {studio.caption}
                     </figcaption>
                   )}
                 </figure>
               ) : (
-                <div className="flex aspect-[4/3] items-center justify-center rounded-lg border border-dashed border-ink/20 bg-paper/50 p-8 text-center">
-                  <p className="max-w-xs text-sm text-ink/45">
+                <div className="flex aspect-[4/3] items-center justify-center border border-dashed border-ink/20 bg-paper/50 p-8 text-center">
+                  <p className="max-w-xs text-sm text-ink/60">
                     {t("A photograph of the studio goes here — upload one in the Studio under “Studio photo”.")}
                   </p>
                 </div>
@@ -272,10 +272,10 @@ function About() {
       <section className="bg-paper py-14 md:py-24">
         <div className="mx-auto grid max-w-7xl gap-16 px-6 md:grid-cols-2">
           <div>
-            <span className="text-[10px] font-semibold uppercase tracking-[0.3em] text-gold">
+            <span className="text-sm opacity-70">
               {t("Mission")}
             </span>
-            <h2 className="mt-6 font-display font-bold text-3xl text-ink md:text-4xl">
+            <h2 className="mt-6 font-display text-3xl text-ink md:text-4xl">
               {t("To translate feeling into form.")}
             </h2>
             <p className="mt-6 text-ink/70">
@@ -283,10 +283,10 @@ function About() {
             </p>
           </div>
           <div>
-            <span className="text-[10px] font-semibold uppercase tracking-[0.3em] text-gold">
+            <span className="text-sm opacity-70">
               {t("Vision")}
             </span>
-            <h2 className="mt-6 font-display font-bold text-3xl text-ink md:text-4xl">
+            <h2 className="mt-6 font-display text-3xl text-ink md:text-4xl">
               {t("An African art house with a global voice.")}
             </h2>
             <p className="mt-6 text-ink/70">
@@ -298,20 +298,17 @@ function About() {
 
       {/* Values */}
       <section className="py-14 md:py-24">
-        <div className="mx-auto max-w-7xl px-6">
-          <span className="text-[10px] font-semibold uppercase tracking-[0.3em] text-gold">
+        <div className="mx-auto w-full max-w-[90rem] px-4 md:px-8">
+          <span className="text-sm opacity-70">
             {t("Core Values")}
           </span>
-          <h2 className="mt-6 font-display font-bold text-4xl text-ink md:text-5xl">
+          <h2 className="mt-6 font-display text-4xl text-ink md:text-5xl">
             {t("What guides the work.")}
           </h2>
           <div className="mt-16 grid gap-10 md:grid-cols-2 lg:grid-cols-4">
-            {values.map((v, i) => (
-              <div key={v.title} className="border-t border-ink/10 pt-6">
-                <p className="text-[10px] font-bold uppercase tracking-[0.25em] text-gold">
-                  0{i + 1}
-                </p>
-                <h3 className="mt-4 font-display font-bold text-2xl text-ink">
+            {values.map((v) => (
+              <div key={v.title} className="border-t border-ink/15 pt-6">
+                <h3 className="mt-4 font-display text-2xl text-ink">
                   {t(v.title)}
                 </h3>
                 <p className="mt-3 text-sm leading-relaxed text-ink/60">
@@ -327,42 +324,42 @@ function About() {
       <section className="grain relative bg-band py-14 md:py-24 text-band-foreground">
         <div className="relative mx-auto grid max-w-7xl gap-16 px-6 md:grid-cols-2">
           <div>
-            <span className="text-[10px] font-semibold uppercase tracking-[0.3em] text-gold">
+            <span className="text-sm opacity-70">
               {t("Future Projects")}
             </span>
-            <h2 className="mt-6 font-display font-bold text-4xl md:text-5xl">
+            <h2 className="mt-6 font-display text-4xl md:text-5xl">
               {t("The years ahead.")}
             </h2>
             <ul className="mt-10 space-y-6 text-band-foreground/80">
               <li>
-                <p className="font-display font-bold text-xl">
+                <p className="font-display text-xl">
                   {t("Wildlife Series II")}
                 </p>
-                <p className="mt-1 text-sm font-light">
+                <p className="mt-1 text-sm">
                   {t("A follow-up painted series on the birds and great cats of East Africa.")}
                 </p>
               </li>
               <li>
-                <p className="font-display font-bold text-xl">
+                <p className="font-display text-xl">
                   {t("The Portrait Archive")}
                 </p>
-                <p className="mt-1 text-sm font-light">
+                <p className="mt-1 text-sm">
                   {t("An open commission window for community portraiture across Tanzania.")}
                 </p>
               </li>
               <li>
-                <p className="font-display font-bold text-xl">{t("Beyond the Canvas")}</p>
-                <p className="mt-1 text-sm font-light">
+                <p className="font-display text-xl">{t("Beyond the Canvas")}</p>
+                <p className="mt-1 text-sm">
                   {t("First collaborations in music, dance and sculpture — early conversations welcome.")}
                 </p>
               </li>
             </ul>
           </div>
           <div>
-            <span className="text-[10px] font-semibold uppercase tracking-[0.3em] text-gold">
+            <span className="text-sm opacity-70">
               {t("Community & Commissions")}
             </span>
-            <h2 className="mt-6 font-display font-bold text-4xl md:text-5xl">
+            <h2 className="mt-6 font-display text-4xl md:text-5xl">
               {t("A quiet record, growing.")}
             </h2>
             <p className="mt-8 text-band-foreground/70">
@@ -406,18 +403,18 @@ function About() {
           and absent entirely until there's something true to show. */}
       {(testimonials.length > 0 || collectors.length > 0) && (
         <section className="py-14 md:py-24">
-          <div className="mx-auto max-w-7xl px-6">
+          <div className="mx-auto w-full max-w-[90rem] px-4 md:px-8">
             {testimonials.length > 0 && (
               <>
-                <span className="text-[10px] font-semibold uppercase tracking-[0.3em] text-gold">
+                <span className="text-sm opacity-70">
                   {t("Testimonials")}
                 </span>
-                <h2 className="mt-6 font-display font-bold text-4xl text-ink md:text-5xl">
+                <h2 className="mt-6 font-display text-4xl text-ink md:text-5xl">
                   {t("In their words.")}
                 </h2>
                 <div className="mt-12 grid gap-10 md:grid-cols-2 lg:grid-cols-3">
                   {testimonials.map((q: AboutEntryRow) => (
-                    <figure key={q.id} className="border-t border-ink/10 pt-6">
+                    <figure key={q.id} className="border-t border-ink/15 pt-6">
                       <blockquote className="font-display text-xl italic leading-snug text-ink">
                         “{q.quote.trim()}”
                       </blockquote>
@@ -440,14 +437,14 @@ function About() {
             )}
             {collectors.length > 0 && (
               <div className={testimonials.length > 0 ? "mt-16" : ""}>
-                <span className="text-[10px] font-semibold uppercase tracking-[0.3em] text-gold">
+                <span className="text-sm opacity-70">
                   {t("In collections")}
                 </span>
                 <ul className="mt-6 flex flex-wrap gap-x-8 gap-y-3 text-ink/75">
                   {collectors.map((c: AboutEntryRow) => (
                     <li key={c.id}>
                       {c.name}
-                      {c.place && <span className="text-ink/45"> · {c.place}</span>}
+                      {c.place && <span className="text-ink/60"> · {c.place}</span>}
                     </li>
                   ))}
                 </ul>
@@ -458,21 +455,21 @@ function About() {
       )}
 
       <section className="py-12 md:py-20">
-        <div className="mx-auto max-w-3xl px-6 text-center">
-          <h2 className="font-display font-bold text-3xl text-ink md:text-4xl">
+        <div className="mx-auto flex w-full max-w-[90rem] flex-wrap items-end justify-between gap-6 px-4 md:px-8">
+          <h2 className="font-display text-3xl text-ink md:text-4xl">
             {t("Interested in a piece — or a commission?")}
           </h2>
-          <div className="mt-8 flex flex-wrap justify-center gap-4">
+          <div className="flex flex-wrap gap-4">
             <Link
               to="/gallery"
-              className="rounded-sm bg-gold px-8 py-4 text-xs font-bold uppercase tracking-[0.2em] text-band hover:bg-gold-soft"
+              className="bg-gold px-8 py-4 text-[15px] font-medium text-on-gold hover:bg-gold-soft"
             >
               {t("Browse gallery")}
             </Link>
             <Link
               to="/contact"
               search={{ type: "commission" }}
-              className="rounded-sm border border-ink/20 px-8 py-4 text-xs font-bold uppercase tracking-[0.2em] text-ink hover:border-gold hover:text-gold"
+              className="border border-ink px-8 py-4 text-[15px] font-medium text-ink hover:bg-ink hover:text-canvas"
             >
               {t("Start a commission")}
             </Link>
@@ -493,11 +490,11 @@ function RecordList({
 }) {
   return (
     <div>
-      <p className="text-[10px] font-bold uppercase tracking-[0.25em] text-gold">{heading}</p>
+      <p className="text-sm opacity-70">{heading}</p>
       <ul className="mt-4 space-y-3">
         {items.map((it) => (
           <li key={it.title + it.detail}>
-            <p className="font-display font-bold text-lg text-band-foreground">
+            <p className="font-display text-lg text-band-foreground">
               {it.url ? (
                 <a href={it.url} target="_blank" rel="noopener" className="hover:text-gold">
                   {it.title}

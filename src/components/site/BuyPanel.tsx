@@ -45,7 +45,7 @@ export function BuyButton({ artwork: a, className = "" }: { artwork: Artwork; cl
       target="_blank"
       rel="noopener"
       data-track="buy_click"
-      className={`inline-flex items-center gap-2 rounded-sm bg-gold px-6 py-3.5 text-xs font-bold uppercase tracking-[0.2em] text-band hover:bg-gold-soft ${className}`}
+      className={`inline-flex items-center gap-2 bg-gold px-6 py-3.5 text-[15px] font-medium text-on-gold hover:bg-gold-soft ${className}`}
     >
       <MessageCircle size={14} /> {t("Buy this piece")}
     </a>
@@ -88,12 +88,12 @@ export function PaymentNote({ className = "" }: { className?: string }) {
     ]);
 
   return (
-    <div className={`border-t border-ink/10 pt-4 text-xs leading-relaxed text-ink/65 ${className}`}>
+    <div className={`border-t border-ink/15 pt-4 text-xs leading-relaxed text-ink/65 ${className}`}>
       {rows.length > 0 && (
         <dl className="space-y-1.5">
           {rows.map(([label, value]) => (
             <div key={label} className="flex flex-wrap justify-between gap-x-4">
-              <dt className="text-[10px] uppercase tracking-widest text-ink/50">{label}</dt>
+              <dt className="text-sm text-ink/60">{label}</dt>
               <dd className="font-medium text-ink/80">{value}</dd>
             </div>
           ))}

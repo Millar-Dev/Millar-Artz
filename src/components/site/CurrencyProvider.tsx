@@ -109,7 +109,7 @@ export function CurrencySelect({ className = "" }: { className?: string }) {
       <select
         value={currency}
         onChange={(e) => isCurrency(e.target.value) && setCurrency(e.target.value)}
-        className="rounded-sm border border-ink/15 bg-paper px-2 py-1.5 text-xs font-medium text-ink focus:border-gold focus:outline-none"
+        className="border border-ink/15 bg-paper px-2 py-1.5 text-xs font-medium text-ink focus:border-gold focus:outline-none"
       >
         {REGIONS.map((region) => (
           <optgroup key={region} label={t(region)}>
@@ -126,7 +126,7 @@ export function CurrencySelect({ className = "" }: { className?: string }) {
 }
 
 /** "1 USD = TSh 2,646 (set 17 Sep 2026)" — or per 1,000 for small units. */
-export function RateNote({ className = "text-ink/50" }: { className?: string }) {
+export function RateNote({ className = "text-ink/60" }: { className?: string }) {
   const { currency, rates, ratesUpdated } = useCurrency();
   const lang = useLang();
   const t = translator(lang);
@@ -139,7 +139,7 @@ export function RateNote({ className = "text-ink/50" }: { className?: string }) 
       })
     : "";
   return (
-    <p className={`text-[11px] leading-snug ${className}`}>
+    <p className={`text-sm leading-snug ${className}`}>
       {t(
         "Converted at the studio's rate of {rate}{when}. Converted figures are a guide — the listed price, or your quotation for a commission, is what applies.",
         { rate: describeRate(currency, rates), when: when ? t(" (set {date})", { date: when }) : "" },

@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useRef } from "react";
 import { ChevronDown } from "lucide-react";
 import { Layout } from "@/components/site/Layout";
+import { btnPrimary, container, PageHeader } from "@/components/site/Editorial";
 import { canonical, faqGraph, jsonLd, seoMeta } from "@/lib/seo";
 import { translator, useT, langOf } from "@/lib/i18n";
 
@@ -97,28 +98,31 @@ function Faq() {
   const t = useT();
   return (
     <Layout>
-      <section className="pt-16 pb-10">
-        <div className="mx-auto max-w-3xl px-6">
-          <span className="text-[10px] font-semibold uppercase tracking-[0.3em] text-gold">
-            {t("Questions")}
-          </span>
-          <h1 className="mt-6 font-display font-bold text-5xl leading-[1.05] text-ink md:text-6xl">
-            {t("Before you commission.")}
-          </h1>
-          <p className="mt-6 text-lg font-light text-ink/70">
-            {t("The things most people ask before ordering a piece. If your question isn't here, just ask — it's a short reply either way.")}
-          </p>
-        </div>
-      </section>
+      <PageHeader
+        trail={t("Questions")}
+        title={t("Before you commission.")}
+        intro={t("The things most people ask before ordering a piece. If your question isn't here, just ask — it's a short reply either way.")}
+      />
 
-      <section className="bg-gallery py-10 md:py-16">
-        <div className="mx-auto max-w-3xl space-y-14 px-6">
+      {/* Groups listed on the left (and kept in view on wide screens), the
+          questions on the right. */}
+      <section className={`${container} grid gap-10 border-t border-ink/15 py-10 md:py-14 lg:grid-cols-[16rem_minmax(0,1fr)] lg:gap-16`}>
+        <nav aria-label={t("Questions")} className="lg:sticky lg:top-24 lg:self-start">
+          <ul className="flex flex-wrap gap-x-5 gap-y-2 text-[15px] lg:block lg:space-y-2">
+            {groups.map((group) => (
+              <li key={group.heading}>
+                <a href={`#${slugifyHeading(group.heading)}`} className="text-ink/70 underline decoration-ink/25 underline-offset-4 hover:text-ink">
+                  {t(group.heading)}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+        <div className="max-w-3xl space-y-14">
           {groups.map((group) => (
-            <div key={group.heading}>
-              <h2 className="font-display font-bold text-2xl text-ink">
-                {t(group.heading)}
-              </h2>
-              <div className="mt-5 divide-y divide-ink/10 border-y border-ink/10">
+            <div key={group.heading} id={slugifyHeading(group.heading)} className="scroll-mt-24">
+              <h2 className="font-display text-3xl text-ink">{t(group.heading)}</h2>
+              <div className="mt-5 divide-y divide-ink/15 border-y border-ink/15">
                 {group.items.map((item) => (
                   <FaqItem key={item.q} id={item.id} question={t(item.q)} answer={t(item.a)} />
                 ))}
@@ -128,19 +132,15 @@ function Faq() {
         </div>
       </section>
 
-      <section className="bg-band py-12 md:py-20 text-band-foreground">
-        <div className="mx-auto max-w-2xl px-6 text-center">
-          <h2 className="font-display font-bold text-3xl md:text-4xl">
-            {t("Still have a question?")}
-          </h2>
-          <p className="mt-4 text-band-foreground/70">
-            {t("Ask directly — no obligation, and no pressure to commit to anything.")}
-          </p>
-          <Link
-            to="/contact"
-            search={{ type: "commission" }}
-            className="mt-8 inline-block rounded-sm bg-gold px-10 py-4 text-xs font-bold uppercase tracking-[0.2em] text-band hover:bg-gold-soft"
-          >
+      <section className="bg-paper text-ink">
+        <div className={`${container} grid gap-6 py-12 md:grid-cols-[minmax(0,1fr)_auto] md:items-end md:py-16`}>
+          <div className="max-w-2xl">
+            <h2 className="font-display text-3xl md:text-4xl">{t("Still have a question?")}</h2>
+            <p className="mt-3 text-ink/80">
+              {t("Ask directly — no obligation, and no pressure to commit to anything.")}
+            </p>
+          </div>
+          <Link to="/contact" search={{ type: "commission" }} className={btnPrimary}>
             {t("Get in touch")}
           </Link>
         </div>
@@ -163,13 +163,18 @@ function FaqItem({ question, answer, id }: { question: string; answer: string; i
   return (
     <details ref={ref} id={id} className="group scroll-mt-32">
       <summary className="flex w-full cursor-pointer list-none items-center justify-between gap-4 py-5 text-left [&::-webkit-details-marker]:hidden">
-        <span className="text-base font-medium text-ink">{question}</span>
+        <span className="text-[17px] text-ink">{question}</span>
         <ChevronDown
           size={18}
-          className="shrink-0 text-gold transition-transform group-open:rotate-180"
+          className="shrink-0 text-ink/60 transition-transform group-open:rotate-180"
         />
       </summary>
-      <p className="animate-fade pb-5 text-sm leading-relaxed text-ink/70">{answer}</p>
+      <p className="max-w-2xl pb-6 text-[15px] leading-relaxed text-ink/75">{answer}</p>
     </details>
   );
+}
+
+/** "Pricing & payment" → "pricing-payment", for the jump list. */
+function slugifyHeading(h: string) {
+  return h.toLowerCase().replace(/&/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 }

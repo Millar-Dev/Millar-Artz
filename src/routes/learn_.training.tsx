@@ -50,17 +50,17 @@ function Training() {
   return (
     <Layout>
       <section className="grain relative pt-16 pb-10">
-        <div className="mx-auto max-w-7xl px-6">
+        <div className="mx-auto w-full max-w-[90rem] px-4 md:px-8">
           <Link
             to="/learn"
-            className="text-[11px] font-semibold uppercase tracking-[0.2em] text-ink/50 hover:text-ink"
+            className="text-sm font-semibold text-ink/60 hover:text-ink"
           >
             {t("Learn")}
           </Link>
-          <h1 className="mt-6 max-w-3xl font-display text-5xl font-bold leading-[1.05] text-ink md:text-6xl">
+          <h1 className="mt-6 max-w-3xl font-display text-5xl leading-[1.05] text-ink md:text-6xl">
             {t("Training & coaching")}
           </h1>
-          <p className="mt-6 max-w-2xl text-lg font-light text-ink/70">
+          <p className="mt-6 max-w-2xl text-lg text-ink/70">
             {t("Dance and acrobatics are taught as well as performed — floor work, balance, partner work and routines, for people who want to learn properly and safely.")}
           </p>
         </div>
@@ -73,16 +73,16 @@ function Training() {
               {offers.map((o: TrainingOfferRow) => {
                 const d = disciplines.find((x) => x.id === (o.discipline === "dance" ? "dance" : "acrobatics"));
                 return (
-                  <div key={o.id} className="border border-ink/10 bg-paper/60 p-6">
+                  <div key={o.id} className="border border-ink/15 bg-paper/60 p-6">
                     {d && (
                       <p
-                        className="text-[10px] font-bold uppercase tracking-[0.25em]"
+                        className="text-sm font-medium"
                         style={{ color: d.accent }}
                       >
                         {t(d.label)}
                       </p>
                     )}
-                    <h2 className="mt-3 font-display text-2xl font-bold text-ink">{o.name}</h2>
+                    <h2 className="mt-3 font-display text-2xl text-ink">{o.name}</h2>
                     <dl className="mt-5 space-y-2 text-sm">
                       {[
                         [t("Who it's for"), o.level],
@@ -92,17 +92,17 @@ function Training() {
                       ]
                         .filter(([, v]) => v)
                         .map(([label, value]) => (
-                          <div key={label} className="flex flex-wrap justify-between gap-x-4 border-t border-ink/10 pt-2">
-                            <dt className="text-[10px] uppercase tracking-widest text-ink/50">{label}</dt>
+                          <div key={label} className="flex flex-wrap justify-between gap-x-4 border-t border-ink/15 pt-2">
+                            <dt className="text-sm text-ink/60">{label}</dt>
                             <dd className="text-right text-ink/80">{value}</dd>
                           </div>
                         ))}
                     </dl>
-                    {o.notes && <p className="mt-4 text-sm font-light text-ink/65">{o.notes}</p>}
+                    {o.notes && <p className="mt-4 text-sm text-ink/65">{o.notes}</p>}
                     <Link
                       to="/contact"
                       search={{ type: d?.label ?? "commission" }}
-                      className="mt-6 inline-block rounded-sm bg-gold px-6 py-3 text-xs font-bold uppercase tracking-[0.2em] text-band hover:bg-gold-soft"
+                      className="mt-6 inline-block bg-gold px-6 py-3 text-[15px] font-medium text-on-gold hover:bg-gold-soft"
                     >
                       {t("Ask about joining")}
                     </Link>
@@ -114,7 +114,7 @@ function Training() {
             /* Nothing is published until the artist fills in real schedules
                and prices — an empty timetable is worse than none. */
             <div className="mx-auto max-w-2xl text-center">
-              <p className="font-display text-2xl font-bold text-ink/75">
+              <p className="font-display text-2xl text-ink/75">
                 {t("Classes are arranged directly for now.")}
               </p>
               <p className="mt-3 text-sm leading-relaxed text-ink/60">
@@ -126,7 +126,7 @@ function Training() {
                     key={d.id}
                     to="/contact"
                     search={{ type: d.label }}
-                    className="rounded-sm px-6 py-3 text-xs font-bold uppercase tracking-[0.2em] text-white hover:opacity-90"
+                    className="px-6 py-3 text-[15px] font-medium text-white hover:opacity-90"
                     style={{ backgroundColor: d.accent }}
                   >
                     {t("Ask about {name} training", { name: t(d.label).toLowerCase() })}

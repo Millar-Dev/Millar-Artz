@@ -127,12 +127,12 @@ function Home() {
     )[0];
 
   return (
-    <Layout splashes={false}>
+    <Layout>
       {/* ── The opening: one piece on the wall ──────────────────────────
           Phone and tablet: the drawing first, its label, then the words.
           Desktop: words on the left, the drawing at full height, its label
           to the right of it at the foot — where a gallery puts one. */}
-      <section className="bg-band text-band-foreground">
+      <section className="bg-canvas text-ink">
         <div className="mx-auto grid max-w-[90rem] gap-x-10 px-4 pb-14 pt-4 md:px-8 md:pt-8 lg:min-h-[calc(100svh-4rem)] lg:grid-cols-[minmax(0,1fr)_auto_minmax(10rem,14rem)] lg:items-end lg:pb-10 lg:pt-10 xl:gap-x-14">
           <figure className="contents">
             <Link
@@ -150,20 +150,21 @@ function Home() {
                 alt={t(
                   "Silenced by Miller S.K. — a charcoal drawing of a young face in tears, two hands pressed over the mouth",
                 )}
-                className="mx-auto h-auto max-h-[78svh] w-auto max-w-full outline outline-1 -outline-offset-1 outline-white/10 md:max-h-[72svh] lg:max-h-[calc(100svh-9rem)]"
+                className="mx-auto h-auto max-h-[78svh] w-auto max-w-full md:max-h-[72svh] lg:max-h-[calc(100svh-9rem)]"
               />
             </Link>
             {/* The wall label. */}
-            <figcaption className="mt-4 text-sm leading-relaxed text-band-foreground/75 md:text-center lg:col-start-3 lg:row-start-1 lg:mt-0 lg:self-end lg:text-left">
-              <span className="block font-display text-lg font-semibold text-band-foreground">
-                {t(lead.title)}, {lead.year}
+            <figcaption className="mt-4 text-sm leading-relaxed text-ink/75 md:text-center lg:col-start-3 lg:row-start-1 lg:mt-0 lg:self-end lg:text-left">
+              <span className="block text-ink">
+                <span className="font-display text-lg italic">
+                  {t(lead.title)}
+                </span>
+                , {lead.year}
               </span>
               <span className="block">{t(lead.medium)}</span>
               {leadSize && <span className="block">{leadSize}</span>}
               {leadStatus && (
-                <span className="mt-2 block text-band-foreground/90">
-                  {leadStatus}
-                </span>
+                <span className="mt-2 block text-ink/90">{leadStatus}</span>
               )}
               {leadRecord && (
                 <Link
@@ -179,13 +180,13 @@ function Home() {
           </figure>
 
           <div className="mt-12 max-w-xl lg:col-start-1 lg:row-start-1 lg:mt-0 lg:pb-1">
-            <p className="text-sm text-band-foreground/65">
+            <p className="text-sm text-ink/65">
               {t("MillerArtz — Arusha, Tanzania")}
             </p>
-            <h1 className="mt-4 font-display text-[2.15rem] font-semibold leading-[1.08] tracking-[-0.015em] md:text-5xl xl:text-[3.5rem]">
+            <h1 className="mt-4 font-display text-[2.15rem] leading-[1.08] tracking-[-0.015em] md:text-5xl xl:text-[3.5rem]">
               {t("Drawn and painted by hand in Arusha.")}
             </h1>
-            <p className="mt-6 max-w-md text-base leading-relaxed text-band-foreground/80 md:text-lg">
+            <p className="mt-6 max-w-md text-base leading-relaxed text-ink/80 md:text-lg">
               {t(
                 "I'm Miller S.K. Most of my work is charcoal and acrylic: faces close enough to show every tear, East African wildlife, and murals painted straight onto the wall.",
               )}
@@ -194,13 +195,13 @@ function Home() {
               <Link
                 to="/contact"
                 search={{ type: "commission" }}
-                className="bg-gold px-6 py-3.5 text-sm font-semibold text-band transition-colors hover:bg-gold-soft"
+                className="bg-gold px-6 py-3.5 text-sm font-semibold text-on-gold transition-colors hover:bg-gold-soft"
               >
                 {t("Commission a piece")}
               </Link>
               <Link
                 to="/gallery"
-                className="inline-flex items-center gap-2 border-b border-band-foreground/30 pb-0.5 text-sm font-medium text-band-foreground transition-colors hover:border-band-foreground"
+                className="inline-flex items-center gap-2 border-b border-ink/30 pb-0.5 text-sm font-medium text-ink transition-colors hover:border-ink"
               >
                 {t("See all the work")}
                 <ArrowRight size={15} />
@@ -215,7 +216,7 @@ function Home() {
           the same drawing standing in it, magnified to the eye and the tear.
           Cut from the full photo at close to one pixel per pixel, so the weave
           of the canvas shows through the charcoal. */}
-      <section className="bg-canvas py-16 md:py-24">
+      <section className="border-t border-ink/15 bg-paper py-16 md:py-24">
         <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 md:grid-cols-[auto_minmax(0,1fr)] md:gap-16 md:px-8">
           <ArchWindow
             src={silencedDetail}
@@ -225,7 +226,7 @@ function Home() {
             className="mx-auto h-auto w-[min(70vw,17rem)] text-ink md:w-[19rem] lg:w-[23rem]"
           />
           <div className="max-w-lg">
-            <h2 className="font-display text-3xl font-semibold leading-tight tracking-[-0.01em] text-ink md:text-[2.6rem]">
+            <h2 className="font-display text-3xl leading-tight tracking-[-0.01em] text-ink md:text-[2.75rem]">
               {t("The tear is charcoal.")}
             </h2>
             <p className="mt-5 text-base leading-relaxed text-ink/75 md:text-lg">
@@ -257,11 +258,11 @@ function Home() {
           panther, which a grid of identical squares hides. Phones pan along
           the wall; wider screens hang it in rows. */}
       {hang.length > 0 && (
-        <section className="border-t border-ink/10 bg-canvas py-16 md:py-24">
+        <section className="border-t border-ink/15 bg-canvas py-16 md:py-24">
           <div className="mx-auto max-w-[90rem] px-4 md:px-8">
             <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-4">
               <div className="max-w-xl">
-                <h2 className="font-display text-3xl font-semibold tracking-[-0.01em] text-ink md:text-[2.6rem]">
+                <h2 className="font-display text-3xl tracking-[-0.01em] text-ink md:text-[2.75rem]">
                   {t("On the wall now")}
                 </h2>
                 <p className="mt-4 text-base leading-relaxed text-ink/70">
@@ -306,7 +307,7 @@ function Home() {
                           sizes="(min-width: 1280px) 360px, (min-width: 768px) 300px, 230px"
                           alt={t(a.title)}
                           loading="lazy"
-                          className="block object-cover shadow-[0_10px_24px_-14px_rgba(46,22,32,0.55)] transition-transform duration-300 group-hover:-translate-y-1"
+                          className="block object-cover transition-transform duration-300"
                           style={{
                             width: `calc(var(--cm) * ${a.widthCm})`,
                             height: `calc(var(--cm) * ${a.heightCm})`,
@@ -314,7 +315,7 @@ function Home() {
                         />
                       </span>
                       <span className="mt-4 block max-w-[14rem] text-[13px] leading-snug text-ink/70">
-                        <span className="block font-semibold text-ink group-hover:text-gold">
+                        <span className="block font-display text-[17px] italic text-ink group-hover:text-gold">
                           {t(a.title)}
                         </span>
                         <span className="block">{t(a.medium)}</span>
@@ -366,7 +367,7 @@ function Home() {
               </Link>
               <figcaption className="mt-6 grid gap-6 md:grid-cols-[minmax(0,1fr)_auto] md:items-end">
                 <div className="max-w-xl">
-                  <h2 className="font-display text-3xl font-semibold tracking-[-0.01em] text-ink md:text-[2.6rem]">
+                  <h2 className="font-display text-3xl tracking-[-0.01em] text-ink md:text-[2.75rem]">
                     {t("Murals, painted on site")}
                   </h2>
                   <p className="mt-3 text-sm leading-relaxed text-ink/70">
@@ -416,7 +417,7 @@ function Home() {
       <section className="bg-canvas py-16 md:py-24">
         <div className="mx-auto grid max-w-6xl gap-10 px-4 md:px-8 lg:grid-cols-[minmax(0,20rem)_minmax(0,1fr)] lg:gap-16">
           <div>
-            <h2 className="font-display text-3xl font-semibold tracking-[-0.01em] text-ink md:text-[2.6rem]">
+            <h2 className="font-display text-3xl tracking-[-0.01em] text-ink md:text-[2.75rem]">
               {t("Not only paint")}
             </h2>
             <p className="mt-4 text-base leading-relaxed text-ink/70">
@@ -444,7 +445,7 @@ function Home() {
                       className="row-span-2 h-11 w-auto text-ink/85 md:row-span-1 md:h-14"
                       title=""
                     />
-                    <span className="font-display text-xl font-semibold text-ink transition-colors group-hover:text-[var(--dept-on)] md:text-2xl">
+                    <span className="font-display text-xl text-ink transition-colors group-hover:text-[var(--dept-on)] md:text-2xl">
                       {t(d.label)}
                     </span>
                     <span className="col-start-2 row-start-2 mt-1 text-sm leading-snug text-ink/65 md:col-start-3 md:row-start-1 md:mt-0">
@@ -459,7 +460,7 @@ function Home() {
                     </span>
                     <ArrowRight
                       size={18}
-                      className="col-start-3 row-span-2 row-start-1 text-ink/40 transition-transform group-hover:translate-x-1 group-hover:text-[var(--dept-on)] md:col-start-4 md:row-span-1"
+                      className="col-start-3 row-span-2 row-start-1 text-ink/60 transition-transform group-hover:translate-x-1 group-hover:text-[var(--dept-on)] md:col-start-4 md:row-span-1"
                     />
                   </Link>
                 </li>
@@ -470,14 +471,14 @@ function Home() {
       </section>
 
       {/* ── Commission ────────────────────────────────────────────────
-          Back to the plum wall the page opened on. */}
-      <section className="bg-band py-16 text-band-foreground md:py-24">
+          On the pale wall, so it stays distinct from the black footer below. */}
+      <section className="border-t border-ink/15 bg-paper py-16 text-ink md:py-24">
         <div className="mx-auto grid max-w-6xl gap-12 px-4 md:px-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-20">
           <div>
-            <h2 className="font-display text-3xl font-semibold tracking-[-0.01em] md:text-[2.6rem]">
+            <h2 className="font-display text-3xl tracking-[-0.01em] md:text-[2.6rem]">
               {t("Commission a piece")}
             </h2>
-            <p className="mt-5 max-w-md text-base leading-relaxed text-band-foreground/80 md:text-lg">
+            <p className="mt-5 max-w-md text-base leading-relaxed text-ink/80 md:text-lg">
               {t(
                 "Tell me what it's for, where it will hang and roughly how big. A quote and a timeline follow within a few days.",
               )}
@@ -486,28 +487,26 @@ function Home() {
               <Link
                 to="/contact"
                 search={{ type: "commission" }}
-                className="bg-gold px-6 py-3.5 text-sm font-semibold text-band transition-colors hover:bg-gold-soft"
+                className="bg-gold px-6 py-3.5 text-sm font-semibold text-on-gold transition-colors hover:bg-gold-soft"
               >
                 {t("Start a commission")}
               </Link>
               <Link
                 to="/faq"
-                className="inline-flex items-center gap-2 border-b border-band-foreground/30 pb-0.5 text-sm font-medium text-band-foreground transition-colors hover:border-band-foreground"
+                className="inline-flex items-center gap-2 border-b border-ink/30 pb-0.5 text-sm font-medium text-ink transition-colors hover:border-ink"
               >
                 {t("Questions first? Read the FAQ")}
               </Link>
             </div>
           </div>
-          <ol className="border-t border-band-foreground/15">
+          <ol className="border-t border-ink/15">
             {commissionSteps.map((s) => (
               <li
                 key={s.step}
-                className="grid grid-cols-[6rem_minmax(0,1fr)] gap-x-4 border-b border-band-foreground/15 py-5"
+                className="grid grid-cols-[6rem_minmax(0,1fr)] gap-x-4 border-b border-ink/15 py-5"
               >
-                <span className="font-display text-lg font-semibold">
-                  {t(s.title)}
-                </span>
-                <span className="text-sm leading-relaxed text-band-foreground/75">
+                <span className="font-display text-lg">{t(s.title)}</span>
+                <span className="text-sm leading-relaxed text-ink/75">
                   {t(s.body)}
                 </span>
               </li>

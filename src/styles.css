@@ -10,16 +10,26 @@
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
 
-  /* Display carries the wordmark, headlines, and anywhere the brand needs
-     presence. Supporting carries taglines, labels, navigation and small
-     body copy, always with wide tracking. */
-  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
-  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  /* Display is a book serif: headings, and artwork titles set in italic the
+     way an exhibition catalogue sets them. Sans is a plain grotesque for
+     reading and for the interface — sentence case, normal tracking. Brand
+     is only for the MILLERARTZ wordmark, so the logo stays as it was. */
+  --font-display: "Libre Caslon Text", Georgia, "Times New Roman", serif;
+  --font-sans: "Archivo", ui-sans-serif, system-ui, sans-serif;
+  --font-brand: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+
+  /* Square corners everywhere: the work is rectangular, and so is the page. */
+  --radius-xs: 0px;
+  --radius-2xl: 0px;
+  --radius-3xl: 0px;
 
   --color-canvas: var(--canvas);
   --color-ink: var(--ink);
   --color-gold: var(--gold);
   --color-gold-soft: var(--gold-soft);
+  /* Text on a red fill: white on the light page, near-black where the red
+     is lightened for a dark ground (night mode, the black band). */
+  --color-on-gold: var(--on-gold);
   --color-paper: var(--paper);
   --color-teal: var(--teal);
   --color-coral: var(--coral);
@@ -48,8 +58,8 @@
   /* Fixed contrast band — deliberately-dark sections (footer, commission
      CTA, lightbox) that stay this color regardless of the light/dark
      toggle, so the site never loses its deepest, richest note. */
-  --color-band: #2E1620;
-  --color-band-foreground: #F7F3EA;
+  --color-band: #161616;
+  --color-band-foreground: #f3f2ef;
 
   /* Gallery surface — where actual artwork is displayed. Deliberately the
      calmest, most neutral surface on the site and nearly opaque, so the
@@ -80,7 +90,7 @@
 }
 
 :root {
-  --radius: 0.375rem;
+  --radius: 0px;
 
   /* The four brand colours, fixed regardless of the light/dark toggle —
      these are the brand's paint, not UI tokens. They drive the site-wide
@@ -92,8 +102,8 @@
 
   /* Accent. Berry holds up on warm ivory; on the plum-ink band it goes to
      the lighter rose the brand uses for ART on its own dark cover. */
-  --brand-accent: #8a3350;
-  --brand-ground: #f7f3ea;
+  --brand-accent: #b4232a;
+  --brand-ground: #ffffff;
 
   /* Department tint. Every page carries the colour of what it is about; the
      five departments override --dept, everything else keeps the house berry.
@@ -103,9 +113,9 @@
      becoming a different one. */
   /* Data marks in the Studio charts. Validated, not eyeballed: berry sits
      inside the light-mode lightness band with >= 3:1 against warm paper. */
-  --chart-mark: #8a3350;
+  --chart-mark: #b4232a;
 
-  --dept: #8a3350;
+  --dept: #b4232a;
   --dept-h: 358;
   /* Lightness and chroma of the page ground, per theme. The hue comes from
      the department; only these two move when the theme flips, which is what
@@ -122,17 +132,20 @@
   --dept-on-c: 0.13;
 
   /* Light mode — the brand's primary state: warm ivory ground, plum ink type. */
-  --canvas: #f7f3eae0;
-  --ink: #2e1620;
-  --paper: #fdfbf6eb;
-  --gallery-surface: #f7f3eaf7;
+  /* A white wall, near-black type, and one red — the red of the shuka
+     cloth worn across Arusha — for links and the commission button. */
+  --canvas: #ffffff;
+  --ink: #161616;
+  --paper: #f3f2ef;
+  --gallery-surface: #ffffff;
   /* Warm ivory is the brand's primary background, so the veil sits high: the
      berry and plum beneath are a drift of colour under the cream, not a wash
      over it. Below about 85% the ground reads mauve-grey instead of ivory. */
   --backdrop-veil: 88%;
-  --veil-ground: #f7f3ea;
-  --gold: #8a3350;
-  --gold-soft: #a8455f;
+  --veil-ground: #ffffff;
+  --gold: #b4232a;
+  --gold-soft: #8f1b21;
+  --on-gold: #ffffff;
   --teal: #2f6259;
   --coral: #a85c32;
   --violet: #3a4a66;
@@ -145,16 +158,16 @@
   --popover-foreground: var(--ink);
   --primary: var(--ink);
   --primary-foreground: var(--canvas);
-  --secondary: oklch(0.94 0.006 80);
+  --secondary: #f3f2ef;
   --secondary-foreground: var(--ink);
-  --muted: oklch(0.94 0.006 80);
-  --muted-foreground: oklch(0.5 0.01 60);
+  --muted: #f3f2ef;
+  --muted-foreground: #5f5e5a;
   --accent: var(--gold);
   --accent-foreground: var(--canvas);
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(0.19 0.005 60 / 8%);
-  --input: oklch(0.19 0.005 60 / 15%);
+  --border: rgb(22 22 22 / 12%);
+  --input: rgb(22 22 22 / 22%);
   --ring: var(--gold);
 }
 
@@ -164,19 +177,20 @@
      Berry lifts to the lighter rose the brand uses for ART on its own dark
      cover, and the discipline accents lift with it so they still carry on a
      dark ground. */
-  --canvas: #4a1a2a9e;
-  --ink: #f7f3ea;
-  --paper: #5a2334c7;
-  --gallery-surface: #2e1620f7;
+  /* Charcoal, not plum: the work supplies the colour. */
+  --canvas: #121212;
+  --ink: #edebe6;
+  --paper: #1c1c1c;
+  --gallery-surface: #121212;
   --backdrop-veil: 26%;
-  --veil-ground: #2e1620;
-  --brand-accent: #d98ba8;
-  --brand-ground: #2e1620;
+  --veil-ground: #121212;
+  --brand-accent: #e5534b;
+  --brand-ground: #121212;
 
   /* The site's night rose (#d98ba8) is too pale for a data mark — it falls
      outside the dark-mode lightness band. One step deeper on the same hue
      passes both the band and 3:1 against the plum card. */
-  --chart-mark: #c9789a;
+  --chart-mark: #e5534b;
 
   /* Same hue, the light taken out of it rather than swapped for plum.
      Chroma stays modest so deep values don't clip out of sRGB and skew. */
@@ -187,8 +201,9 @@
   --dept-on-l: 80%;
   --dept-on-c: 0.1;
 
-  --gold: #d98ba8;
-  --gold-soft: #e9b3c4;
+  --gold: #e5534b;
+  --gold-soft: #f07a72;
+  --on-gold: #121212;
   --teal: #6aa79a;
   --coral: #d08b5e;
   --violet: #8091b5;
@@ -201,14 +216,14 @@
   --popover-foreground: var(--ink);
   --primary: var(--ink);
   --primary-foreground: var(--canvas);
-  --secondary: oklch(0.33 0.05 42);
+  --secondary: #1c1c1c;
   --secondary-foreground: var(--ink);
-  --muted: oklch(0.33 0.05 42);
-  --muted-foreground: oklch(0.78 0.03 60);
+  --muted: #1c1c1c;
+  --muted-foreground: #a3a19b;
   --accent: var(--gold);
   --accent-foreground: var(--canvas);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
+  --border: rgb(255 255 255 / 12%);
+  --input: rgb(255 255 255 / 22%);
   --ring: var(--gold);
 }
 
@@ -440,17 +455,12 @@
   --dept-paper: oklch(var(--dept-paper-l) var(--dept-paper-c) var(--dept-h));
   /* Left a little translucent so the drifting brand backdrop still reads
      underneath rather than being replaced outright. */
-  --canvas: color-mix(in oklab, var(--dept-ground) 94%, transparent);
-  --paper: color-mix(in oklab, var(--dept-paper) 94%, transparent);
-  --gallery-surface: var(--dept-ground);
-  --veil-ground: var(--dept-ground);
+  /* The ground stays the house white (or charcoal): the department shows
+     in its mark and its accent, not as a tint over the whole page. */
 }
 
 @utility pattern-field {
-  background-image: url("/arch-pattern.svg");
-  background-repeat: repeat;
-  background-size: 168px 200px;
-  animation: pattern-drift 48s ease-in-out infinite;
+  display: none;
 }
 @utility animate-float-in {
   animation: float-in 1s cubic-bezier(0.22, 1, 0.36, 1) both;
@@ -467,33 +477,21 @@
    below the raw brand colours so it frames the work instead of competing
    with it. Pair with p-px / p-0.5 on the wrapper, never thicker. */
 @utility gradient-stroke {
-  background: linear-gradient(
-    140deg,
-    color-mix(in oklab, var(--grad-cream) 45%, var(--color-band)),
-    color-mix(in oklab, var(--grad-vermilion) 38%, var(--color-band)),
-    color-mix(in oklab, var(--grad-sienna) 42%, var(--color-band)),
-    color-mix(in oklab, var(--grad-burnt) 70%, var(--color-band))
-  );
+  /* Was a painted gradient frame; artwork now hangs without one. */
+  background: transparent;
 }
 
 /* Translucent glass surfaces — deliberately theme-independent (always a dark
    panel / always a light panel) since they sit over artwork photography,
    not over the page background. */
 @utility glass {
-  background-color: color-mix(in oklab, var(--color-band) 62%, transparent);
-  backdrop-filter: blur(20px) saturate(140%);
-  -webkit-backdrop-filter: blur(20px) saturate(140%);
-  border: 1px solid color-mix(in oklab, white 12%, transparent);
+  /* Was frosted glass; now a plain solid surface. */
+  background-color: var(--color-band);
+  border: 1px solid color-mix(in oklab, white 14%, transparent);
 }
 @utility glass-light {
-  background-color: color-mix(
-    in oklab,
-    var(--color-band-foreground) 85%,
-    transparent
-  );
-  backdrop-filter: blur(20px) saturate(140%);
-  -webkit-backdrop-filter: blur(20px) saturate(140%);
-  border: 1px solid color-mix(in oklab, black 8%, transparent);
+  background-color: var(--color-band-foreground);
+  border: 1px solid color-mix(in oklab, black 10%, transparent);
 }
 
 /* Hide scrollbar on horizontal Netflix-style rows while keeping them scrollable. */
@@ -509,16 +507,16 @@
    pulling directly from the art-derived accent tokens instead of a flat
    gradient. Keep opacity low; this is atmosphere, not a background. */
 @utility glow-gold {
-  background: radial-gradient(circle, var(--gold) 0%, transparent 70%);
+  display: none;
 }
 @utility glow-teal {
-  background: radial-gradient(circle, var(--teal) 0%, transparent 70%);
+  display: none;
 }
 @utility glow-coral {
-  background: radial-gradient(circle, var(--coral) 0%, transparent 70%);
+  display: none;
 }
 @utility glow-violet {
-  background: radial-gradient(circle, var(--violet) 0%, transparent 70%);
+  display: none;
 }
 
 /* Film-grain texture — gives the flat dark canvas some tooth, like a
@@ -528,6 +526,7 @@
   isolation: isolate;
 }
 .grain::after {
+  display: none;
   content: "";
   position: absolute;
   inset: 0;
@@ -546,6 +545,7 @@
   position: relative;
 }
 .frayed-bottom::after {
+  display: none;
   content: "";
   position: absolute;
   left: 0;
@@ -577,78 +577,21 @@
      mode. Scoped by the class that paints the band. */
   .bg-band,
   .text-band-foreground {
-    --gold: #d98ba8;
-    --gold-soft: #e9b3c4;
-    --brand-accent: #d98ba8;
-    --brand-ground: #2e1620;
+    --gold: #ef6b63;
+    --gold-soft: #f59b95;
+    --on-gold: #161616;
+    --brand-accent: #ef6b63;
+    --brand-ground: #161616;
   }
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
     font-family: var(--font-sans);
-    font-weight: 300;
+    font-weight: 400;
     -webkit-font-smoothing: antialiased;
     position: relative;
   }
-  /* Brand backdrop — a living colour field rather than a still image.
-     Four oversized radial gradients (warm ivory, berry, deep plum, plum
-     ink) drift across each other on their own offsets, so the colour
-     under the page is always slowly recombining. The field of open doorways
-     tiles underneath it all — felt more than seen.
-
-     Everything lives on ONE fixed layer: stacking several independently
-     animating fixed layers is what produced a stale gray compositing
-     glitch on scroll in testing. Grain is applied per-section via .grain
-     for the same reason. */
-  body::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    z-index: -2;
-    pointer-events: none;
-    background:
-      /* Legibility veil, always on top of the colour. Mixed against a solid
-         ground, not the translucent canvas token, or the percentage here gets
-         multiplied by the canvas alpha and the berry beneath reads through as
-         a mauve wash. */
-      linear-gradient(
-        color-mix(in oklab, var(--veil-ground) var(--backdrop-veil), transparent),
-        color-mix(in oklab, var(--veil-ground) var(--backdrop-veil), transparent)
-      ),
-      radial-gradient(
-        circle at 20% 25%,
-        color-mix(in oklab, var(--grad-cream) 40%, transparent) 0%,
-        transparent 55%
-      ),
-      radial-gradient(
-        circle at 75% 30%,
-        color-mix(in oklab, var(--grad-vermilion) 70%, transparent) 0%,
-        transparent 55%
-      ),
-      radial-gradient(
-        circle at 30% 75%,
-        color-mix(in oklab, var(--grad-sienna) 30%, transparent) 0%,
-        transparent 55%
-      ),
-      radial-gradient(
-        circle at 80% 80%,
-        color-mix(in oklab, var(--grad-burnt) 40%, transparent) 0%,
-        transparent 55%
-      ),
-      url("/arch-field.svg") 0 0 / 200px 220px repeat;
-    background-size:
-      100% 100%,
-      170% 170%,
-      190% 190%,
-      180% 180%,
-      200% 200%,
-      200px 220px;
-    background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, no-repeat,
-      repeat;
-    animation: backdrop-flow 26s ease-in-out infinite alternate;
-  }
   @media (prefers-reduced-motion: reduce) {
-    body::before,
     .pattern-field {
       animation: none;
     }
@@ -657,7 +600,7 @@
     }
   }
   ::selection {
-    background-color: color-mix(in oklab, var(--gold) 30%, transparent);
+    background-color: color-mix(in oklab, var(--gold) 22%, transparent);
   }
   h1,
   h2,
@@ -665,6 +608,6 @@
   h4 {
     font-family: var(--font-display);
     font-weight: 400;
-    letter-spacing: -0.01em;
+    letter-spacing: -0.005em;
   }
 }

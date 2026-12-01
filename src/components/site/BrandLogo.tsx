@@ -14,7 +14,7 @@
  * accent never straddles the arch's edge onto whatever the mark is placed on.
  *
  * THE WORDMARK is set type, not a logotype — Space Grotesk Bold, with ARTZ in
- * berry at the end of the word — so it is composed here in HTML rather than
+ * the accent red at the end of the word — so it is composed here in HTML rather than
  * traced, and always matches the loaded webfont.
  */
 
@@ -43,12 +43,12 @@ interface MarkProps {
 
 /**
  * The arch alone. Body takes `currentColor`, so it inverts correctly between
- * the ivory page and the plum-ink band without a second asset.
+ * the white page and the black band without a second asset.
  */
 export function BrandMark({
   className,
-  accent = "var(--brand-accent, #8A3350)",
-  ground = "var(--brand-ground, #F7F3EA)",
+  accent = "var(--brand-accent, #B4232A)",
+  ground = "var(--brand-ground, #FFFFFF)",
   title = "MillerArtz",
   children,
 }: MarkProps) {
@@ -90,8 +90,8 @@ export function ArchWindow({
   src,
   alt,
   className,
-  accent = "var(--brand-accent, #8A3350)",
-  ground = "var(--brand-ground, #F7F3EA)",
+  accent = "var(--brand-accent, #B4232A)",
+  ground = "var(--brand-ground, #FFFFFF)",
 }: {
   src: string;
   alt: string;
@@ -222,7 +222,7 @@ export function BrandLockup({
     <span className={`inline-flex items-center gap-3 ${className}`}>
       <BrandMark className={markClassName} title="" />
       <span className="flex flex-col leading-none">
-        <span className="font-display text-[1.35em] font-bold uppercase leading-none tracking-[-0.01em]">
+        <span className="font-brand text-[1.35em] font-bold uppercase leading-none tracking-[-0.01em]">
           MILLER<span className={accentClassName}>ARTZ</span>
         </span>
         {showTagline && (

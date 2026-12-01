@@ -33,8 +33,8 @@ export function ReviewLink({
   }
 
   return (
-    <div className={`border border-ink/10 bg-paper/60 p-5 ${className}`}>
-      <p className="font-display font-bold text-sm text-ink">
+    <div className={`border border-ink/15 bg-paper/60 p-5 ${className}`}>
+      <p className="font-display text-sm text-ink">
         {t("Have we worked together?")}
       </p>
       <p className="mt-1 text-xs leading-relaxed text-ink/60">
@@ -44,7 +44,7 @@ export function ReviewLink({
         href={href}
         target="_blank"
         rel="noopener"
-        className="mt-4 inline-flex items-center gap-2 rounded-sm bg-gold px-4 py-2.5 text-[10px] font-bold uppercase tracking-[0.2em] text-band hover:bg-gold-soft"
+        className="mt-4 inline-flex items-center gap-2 bg-gold px-4 py-2.5 text-[15px] font-medium text-on-gold hover:bg-gold-soft"
       >
         <Star size={13} /> {t("Leave a review")}
       </a>
