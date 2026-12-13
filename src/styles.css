@@ -106,7 +106,7 @@
 
   /* Accent. Berry holds up on warm ivory; on the plum-ink band it goes to
      the lighter rose the brand uses for ART on its own dark cover. */
-  --brand-accent: #2e7d6b;
+  --brand-accent: #8a3350; /* logo accent: brand berry, kept on the green theme */
   --brand-ground: #f1f0e8;
 
   /* Department tint. Every page carries the colour of what it is about; the
@@ -208,7 +208,7 @@
   --glass-line: rgb(230 238 233 / 0.1);
   --backdrop-veil: 26%;
   --veil-ground: #08130f;
-  --brand-accent: #7ccba8;
+  --brand-accent: #d98ba8;
   --brand-ground: #08130f;
 
   /* The site's night rose (#d98ba8) is too pale for a data mark — it falls
@@ -636,7 +636,7 @@
     --gold: #8fd1b5;
     --gold-soft: #aee0ca;
     --on-gold: #06110d;
-    --brand-accent: #8fd1b5;
+    --brand-accent: #d98ba8;
     --brand-ground: #0a1a16;
   }
   body {
