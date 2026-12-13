@@ -1152,4 +1152,8 @@ export const sw: Record<string, string> = {
   "Want to try the numbers first?": "Unataka kujaribu hesabu kwanza?",
   "Pricing tools & guides": "Zana za bei na miongozo",
   "Rounded up": "Imezungushwa juu",
+  "For artists": "Kwa wasanii",
+  "Free calculators and guides for pricing commissions and murals, invoicing and getting paid — and Easelbook, the studio app that does it for every job.": "Vikokotoo na miongozo ya bure ya kupanga bei za kazi za kuagizwa na mural, kutoa ankara na kulipwa — na Easelbook, programu ya studio inayofanya hivyo kwa kila kazi.",
+  "All tools and guides": "Zana na miongozo yote",
+  "How to price, invoice and get paid": "Jinsi ya kupanga bei, kutoa ankara na kulipwa",
 };
