@@ -33,6 +33,8 @@ import { Route as VerifyRouteImport } from './routes/verify'
 import { Route as GalleryIdRouteImport } from './routes/gallery_.$id'
 import { Route as LearnSlugRouteImport } from './routes/learn_.$slug'
 import { Route as LearnTrainingRouteImport } from './routes/learn_.training'
+import { Route as StudioClientsRouteImport } from './routes/studio_.clients'
+import { Route as StudioCommissionsRouteImport } from './routes/studio_.commissions'
 import { Route as StudioCertificateNumberRouteImport } from './routes/studio_.certificate.$number'
 
 const IndexRoute = IndexRouteImport.update({
@@ -155,6 +157,16 @@ const LearnTrainingRoute = LearnTrainingRouteImport.update({
   path: '/learn/training',
   getParentRoute: () => rootRouteImport,
 } as any)
+const StudioClientsRoute = StudioClientsRouteImport.update({
+  id: '/studio_/clients',
+  path: '/studio/clients',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StudioCommissionsRoute = StudioCommissionsRouteImport.update({
+  id: '/studio_/commissions',
+  path: '/studio/commissions',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const StudioCertificateNumberRoute = StudioCertificateNumberRouteImport.update({
   id: '/studio_/certificate/$number',
   path: '/studio/certificate/$number',
@@ -186,6 +198,8 @@ export interface FileRoutesByFullPath {
   '/gallery/$id': typeof GalleryIdRoute
   '/learn/$slug': typeof LearnSlugRoute
   '/learn/training': typeof LearnTrainingRoute
+  '/studio/clients': typeof StudioClientsRoute
+  '/studio/commissions': typeof StudioCommissionsRoute
   '/studio/certificate/$number': typeof StudioCertificateNumberRoute
 }
 export interface FileRoutesByTo {
@@ -213,6 +227,8 @@ export interface FileRoutesByTo {
   '/gallery/$id': typeof GalleryIdRoute
   '/learn/$slug': typeof LearnSlugRoute
   '/learn/training': typeof LearnTrainingRoute
+  '/studio/clients': typeof StudioClientsRoute
+  '/studio/commissions': typeof StudioCommissionsRoute
   '/studio/certificate/$number': typeof StudioCertificateNumberRoute
 }
 export interface FileRoutesById {
@@ -241,6 +257,8 @@ export interface FileRoutesById {
   '/gallery_/$id': typeof GalleryIdRoute
   '/learn_/$slug': typeof LearnSlugRoute
   '/learn_/training': typeof LearnTrainingRoute
+  '/studio_/clients': typeof StudioClientsRoute
+  '/studio_/commissions': typeof StudioCommissionsRoute
   '/studio_/certificate/$number': typeof StudioCertificateNumberRoute
 }
 export interface FileRouteTypes {
@@ -270,6 +288,8 @@ export interface FileRouteTypes {
     | '/gallery/$id'
     | '/learn/$slug'
     | '/learn/training'
+    | '/studio/clients'
+    | '/studio/commissions'
     | '/studio/certificate/$number'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -297,6 +317,8 @@ export interface FileRouteTypes {
     | '/gallery/$id'
     | '/learn/$slug'
     | '/learn/training'
+    | '/studio/clients'
+    | '/studio/commissions'
     | '/studio/certificate/$number'
   id:
     | '__root__'
@@ -324,6 +346,8 @@ export interface FileRouteTypes {
     | '/gallery_/$id'
     | '/learn_/$slug'
     | '/learn_/training'
+    | '/studio_/clients'
+    | '/studio_/commissions'
     | '/studio_/certificate/$number'
   fileRoutesById: FileRoutesById
 }
@@ -352,6 +376,8 @@ export interface RootRouteChildren {
   GalleryIdRoute: typeof GalleryIdRoute
   LearnSlugRoute: typeof LearnSlugRoute
   LearnTrainingRoute: typeof LearnTrainingRoute
+  StudioClientsRoute: typeof StudioClientsRoute
+  StudioCommissionsRoute: typeof StudioCommissionsRoute
   StudioCertificateNumberRoute: typeof StudioCertificateNumberRoute
 }
 
@@ -525,6 +551,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LearnTrainingRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/studio_/clients': {
+      id: '/studio_/clients'
+      path: '/studio/clients'
+      fullPath: '/studio/clients'
+      preLoaderRoute: typeof StudioClientsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/studio_/commissions': {
+      id: '/studio_/commissions'
+      path: '/studio/commissions'
+      fullPath: '/studio/commissions'
+      preLoaderRoute: typeof StudioCommissionsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/studio_/certificate/$number': {
       id: '/studio_/certificate/$number'
       path: '/studio/certificate/$number'
@@ -560,6 +600,8 @@ const rootRouteChildren: RootRouteChildren = {
   GalleryIdRoute: GalleryIdRoute,
   LearnSlugRoute: LearnSlugRoute,
   LearnTrainingRoute: LearnTrainingRoute,
+  StudioClientsRoute: StudioClientsRoute,
+  StudioCommissionsRoute: StudioCommissionsRoute,
   StudioCertificateNumberRoute: StudioCertificateNumberRoute,
 }
 export const routeTree = rootRouteImport
