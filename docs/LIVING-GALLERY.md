@@ -177,8 +177,9 @@ Studio-only. Two new pages sit beside "Site & content" in the Studio bar.
 
 The site's colours moved from plum and berry to light and dark shades of green
 and blue, on the owner's instruction. Logo shape, wordmark and arch are
-unchanged; the logo's accent colour follows the theme (one token,
-`--brand-accent` in `src/styles.css`). The original pattern files are kept;
+unchanged, and the logo keeps its berry accent (#8a3350; the lighter rose
+#d98ba8 on dark grounds) at the owner's request — token `--brand-accent` in
+`src/styles.css`. The original pattern files are kept;
 green copies (`public/arch-*-green.svg`) are used instead.
 
 - Light: sage-cream wall `#f1f0e8`, forest ink `#142b26`, forest buttons
