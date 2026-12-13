@@ -12,7 +12,8 @@
 -- - client_activities: the contact history — calls, messages, meetings,
 --   quotations, payments, notes, and every stage change — for a client and,
 --   optionally, one of their commissions.
--- - certificates.client_id: which client a certificate was issued to.
+-- - certificates.client_id: which client a certificate was issued to (added
+--   only when the certificates table exists).
 --
 -- Security: row-level security on, no policies — the public API can't read
 -- or write any of it; only the site's server (service-role key) can, and
@@ -80,7 +81,15 @@ create table if not exists client_activities (
 create index if not exists client_activities_client_idx on client_activities (client_id, occurred_at desc);
 create index if not exists client_activities_commission_idx on client_activities (commission_id);
 
-alter table certificates add column if not exists client_id uuid references clients(id) on delete set null;
+-- Only if certificates are set up (20261213_certificates.sql). If they aren't,
+-- this is skipped; run this file again after the certificates one to add it.
+do $$
+begin
+  if to_regclass('public.certificates') is not null then
+    alter table public.certificates
+      add column if not exists client_id uuid references public.clients(id) on delete set null;
+  end if;
+end $$;
 
 alter table clients enable row level security;
 alter table commissions enable row level security;
