@@ -169,6 +169,9 @@ export function Nav() {
           <Link to="/easelbook" className={item} onClick={onPick}>
             {t("Easelbook app for artists")}
           </Link>
+          <Link to="/tools" className={item} onClick={onPick}>
+            {t("Pricing tools & guides")}
+          </Link>
         </>
       );
     return (

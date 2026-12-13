@@ -176,6 +176,9 @@ export function Footer() {
             <Link to="/easelbook" className={link}>
               {t("Easelbook app")}
             </Link>
+            <Link to="/tools" className={link}>
+              {t("Pricing tools & guides")}
+            </Link>
             <Link to="/subscription" className={link}>
               {t("Subscription")}
             </Link>

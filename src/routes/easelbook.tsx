@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState, type ReactNode } from "react";
 import {
   Apple,
@@ -809,6 +809,30 @@ function EaselbookPage() {
                 </article>
               ))}
             </div>
+            <p className="mt-8 text-sm text-[#efe4d0]/70">
+              {t("Want to try the numbers first?")}{" "}
+              <Link
+                to="/tools/commission-price-calculator"
+                className="text-[#d9b05e] underline underline-offset-4"
+              >
+                {t("Commission price calculator")}
+              </Link>
+              {" · "}
+              <Link
+                to="/tools/mural-price-calculator"
+                className="text-[#d9b05e] underline underline-offset-4"
+              >
+                {t("Mural price calculator")}
+              </Link>
+              {" · "}
+              <Link
+                to="/tools"
+                hash="guides"
+                className="text-[#d9b05e] underline underline-offset-4"
+              >
+                {t("Guides")}
+              </Link>
+            </p>
             <p className="mt-8 flex items-center gap-2 text-sm text-[#efe4d0]/60">
               <WifiOff className="h-4 w-4 text-[#d9b05e]" />
               {t(
