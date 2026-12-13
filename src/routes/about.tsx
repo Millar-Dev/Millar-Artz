@@ -462,7 +462,7 @@ function About() {
           <div className="flex flex-wrap gap-4">
             <Link
               to="/gallery"
-              className="bg-gold px-8 py-4 text-[15px] font-medium text-on-gold hover:bg-gold-soft"
+              className="rounded-full bg-gold px-8 py-4 text-[15px] font-medium text-on-gold hover:bg-gold-soft"
             >
               {t("Browse gallery")}
             </Link>

@@ -128,7 +128,7 @@ function Learn() {
               <Link
                 to="/contact"
                 search={{ type: "general" }}
-                className="mt-8 inline-block bg-gold px-8 py-3.5 text-[15px] font-medium text-on-gold hover:bg-gold-soft"
+                className="mt-8 inline-block rounded-full bg-gold px-8 py-3.5 text-[15px] font-medium text-on-gold hover:bg-gold-soft"
               >
                 {t("Ask the studio")}
               </Link>

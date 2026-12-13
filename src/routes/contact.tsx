@@ -248,7 +248,7 @@ function Contact() {
                   href={`https://wa.me/${settings.whatsapp_number}`}
                   target="_blank"
                   rel="noopener"
-                  className="inline-flex items-center gap-2 bg-gold px-4 py-3 text-[15px] font-medium text-on-gold hover:bg-gold-soft"
+                  className="inline-flex items-center gap-2 rounded-full bg-gold px-4 py-3 text-[15px] font-medium text-on-gold hover:bg-gold-soft"
                 >
                   <MessageCircle size={14} /> WhatsApp
                 </a>
@@ -377,7 +377,7 @@ function Contact() {
                 <button
                   type="submit"
                   disabled={status === "sending"}
-                  className="inline-flex items-center gap-2 bg-gold px-8 py-3 text-[15px] font-medium text-on-gold hover:bg-gold-soft disabled:opacity-60"
+                  className="inline-flex items-center gap-2 rounded-full bg-gold px-8 py-3 text-[15px] font-medium text-on-gold hover:bg-gold-soft disabled:opacity-60"
                 >
                   {status === "sending" && (
                     <Loader2 size={14} className="animate-spin" />
@@ -387,7 +387,7 @@ function Contact() {
                 <button
                   type="button"
                   onClick={openWhatsApp}
-                  className="border border-ink/20 px-8 py-3 text-[15px] font-medium text-ink hover:border-gold hover:text-gold"
+                  className="rounded-full border border-ink/20 px-8 py-3 text-[15px] font-medium text-ink hover:border-gold hover:text-gold"
                 >
                   {t("Send via WhatsApp")}
                 </button>

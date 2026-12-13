@@ -246,7 +246,7 @@ export function ViewInYourSpace({
                 )}
               </p>
               <div className="mt-6 flex flex-wrap justify-center gap-3">
-                <label className="inline-flex cursor-pointer items-center gap-2 bg-gold px-5 py-3 text-[15px] font-medium text-on-gold hover:bg-gold-soft">
+                <label className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-gold px-5 py-3 text-[15px] font-medium text-on-gold hover:bg-gold-soft">
                   <ImagePlus size={16} /> {t("Choose a photo")}
                   <input
                     type="file"
@@ -258,7 +258,7 @@ export function ViewInYourSpace({
                 <button
                   type="button"
                   onClick={useSample}
-                  className="border border-ink/30 px-5 py-3 text-[15px] hover:border-ink"
+                  className="rounded-full border border-ink/30 px-5 py-3 text-[15px] hover:border-ink"
                 >
                   {t("Try a plain wall")}
                 </button>
@@ -399,14 +399,14 @@ export function ViewInYourSpace({
                 <button
                   type="button"
                   onClick={download}
-                  className="inline-flex items-center gap-2 bg-gold px-4 py-2.5 text-sm font-medium text-on-gold hover:bg-gold-soft"
+                  className="inline-flex items-center gap-2 rounded-full bg-gold px-4 py-2.5 text-sm font-medium text-on-gold hover:bg-gold-soft"
                 >
                   <Download size={15} /> {t("Download preview")}
                 </button>
                 <button
                   type="button"
                   onClick={removePhoto}
-                  className="inline-flex items-center gap-2 border border-ink/30 px-4 py-2.5 text-sm hover:border-ink"
+                  className="inline-flex items-center gap-2 rounded-full border border-ink/30 px-4 py-2.5 text-sm hover:border-ink"
                 >
                   <Trash2 size={15} /> {t("Remove photo")}
                 </button>

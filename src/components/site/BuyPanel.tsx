@@ -45,7 +45,7 @@ export function BuyButton({ artwork: a, className = "" }: { artwork: Artwork; cl
       target="_blank"
       rel="noopener"
       data-track="buy_click"
-      className={`inline-flex items-center gap-2 bg-gold px-6 py-3.5 text-[15px] font-medium text-on-gold hover:bg-gold-soft ${className}`}
+      className={`inline-flex items-center gap-2 rounded-full bg-gold px-6 py-3.5 text-[15px] font-medium text-on-gold hover:bg-gold-soft ${className}`}
     >
       <MessageCircle size={14} /> {t("Buy this piece")}
     </a>

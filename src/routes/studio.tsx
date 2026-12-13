@@ -227,7 +227,7 @@ function LoginScreen({ onSuccess }: { onSuccess: () => void }) {
         <button
           type="submit"
           disabled={busy}
-          className="mt-8 w-full rounded-sm bg-gold px-6 py-3 text-xs font-bold uppercase tracking-[0.2em] text-on-gold disabled:opacity-50"
+          className="mt-8 w-full rounded-sm rounded-full bg-gold px-6 py-3 text-xs font-bold uppercase tracking-[0.2em] text-on-gold disabled:opacity-50"
         >
           {busy ? "Checking…" : "Enter"}
         </button>
@@ -317,19 +317,19 @@ function Dashboard({
         <div className="flex flex-wrap gap-3">
           <a
             href="/studio/commissions"
-            className="inline-flex items-center gap-2 border border-ink/20 px-4 py-2 text-sm text-ink hover:border-ink"
+            className="inline-flex items-center gap-2 rounded-full border border-ink/20 px-4 py-2 text-sm text-ink hover:border-ink"
           >
             Commissions
           </a>
           <a
             href="/studio/clients"
-            className="inline-flex items-center gap-2 border border-ink/20 px-4 py-2 text-sm text-ink hover:border-ink"
+            className="inline-flex items-center gap-2 rounded-full border border-ink/20 px-4 py-2 text-sm text-ink hover:border-ink"
           >
             Clients
           </a>
           <button
             onClick={() => setEditing(emptyDraft())}
-            className="inline-flex items-center gap-2 rounded-sm bg-gold px-4 py-2 text-xs font-bold uppercase tracking-[0.15em] text-on-gold"
+            className="inline-flex items-center gap-2 rounded-sm rounded-full bg-gold px-4 py-2 text-xs font-bold uppercase tracking-[0.15em] text-on-gold"
           >
             <Plus size={14} /> New artwork
           </button>
@@ -338,7 +338,7 @@ function Dashboard({
               await adminLogout();
               onSignedOut();
             }}
-            className="rounded-sm border border-ink/15 px-4 py-2 text-xs font-bold uppercase tracking-[0.15em] text-ink/70"
+            className="rounded-sm rounded-full border border-ink/15 px-4 py-2 text-xs font-bold uppercase tracking-[0.15em] text-ink/70"
           >
             Sign out
           </button>
@@ -600,7 +600,7 @@ function HeroPicker({
         <button
           onClick={save}
           disabled={busy}
-          className="inline-flex items-center gap-2 rounded-sm bg-gold px-6 py-2.5 text-xs font-bold uppercase tracking-[0.2em] text-on-gold disabled:opacity-50"
+          className="inline-flex items-center gap-2 rounded-sm rounded-full bg-gold px-6 py-2.5 text-xs font-bold uppercase tracking-[0.2em] text-on-gold disabled:opacity-50"
         >
           {busy && <Loader2 size={14} className="animate-spin" />} {saveLabel}
         </button>
@@ -658,7 +658,7 @@ function AlertStatus() {
           <button
             onClick={test}
             disabled={sending}
-            className="inline-flex items-center gap-1.5 rounded-sm border border-ink/15 px-3 py-1.5 font-medium text-ink/75 hover:text-ink disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 rounded-sm rounded-full border border-ink/15 px-3 py-1.5 font-medium text-ink/75 hover:text-ink disabled:opacity-50"
           >
             {sending && <Loader2 size={12} className="animate-spin" />} Send
             test alert
@@ -753,7 +753,7 @@ function InquiriesPanel({ initial }: { initial: InquiryRow[] }) {
                 />
                 <button
                   onClick={() => toggleHandled(r)}
-                  className="rounded-sm border border-ink/15 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.15em] text-ink/70 hover:border-gold hover:text-gold"
+                  className="rounded-sm rounded-full border border-ink/15 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.15em] text-ink/70 hover:border-gold hover:text-gold"
                 >
                   {r.handled ? "Reopen" : "Mark handled"}
                 </button>
@@ -819,7 +819,7 @@ function SubscribersPanel({ initial }: { initial: SubscriberRow[] }) {
         {rows.length > 0 && (
           <button
             onClick={copyAll}
-            className="rounded-sm border border-ink/15 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.15em] text-ink/70 hover:border-gold hover:text-gold"
+            className="rounded-sm rounded-full border border-ink/15 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.15em] text-ink/70 hover:border-gold hover:text-gold"
           >
             {copied ? "Copied" : "Copy all emails"}
           </button>
@@ -948,7 +948,7 @@ function SettingsPanel({ initial }: { initial: SiteSettings }) {
         <button
           onClick={save}
           disabled={busy}
-          className="inline-flex items-center gap-2 rounded-sm bg-gold px-6 py-2.5 text-xs font-bold uppercase tracking-[0.2em] text-on-gold disabled:opacity-50"
+          className="inline-flex items-center gap-2 rounded-sm rounded-full bg-gold px-6 py-2.5 text-xs font-bold uppercase tracking-[0.2em] text-on-gold disabled:opacity-50"
         >
           {busy && <Loader2 size={14} className="animate-spin" />} Save details
         </button>
@@ -1019,7 +1019,7 @@ function PortraitEditor({
         type="button"
         disabled={busy}
         onClick={() => fileRef.current?.click()}
-        className="inline-flex items-center gap-2 rounded-sm border border-ink/15 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.15em] text-ink/70 disabled:opacity-50"
+        className="inline-flex items-center gap-2 rounded-sm rounded-full border border-ink/15 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.15em] text-ink/70 disabled:opacity-50"
       >
         {busy ? (
           <Loader2 size={12} className="animate-spin" />
@@ -1401,7 +1401,7 @@ function ArtworkEditor({
         <button
           type="submit"
           disabled={busy}
-          className="mt-8 rounded-sm bg-gold px-8 py-3 text-xs font-bold uppercase tracking-[0.2em] text-on-gold disabled:opacity-50"
+          className="mt-8 rounded-sm rounded-full bg-gold px-8 py-3 text-xs font-bold uppercase tracking-[0.2em] text-on-gold disabled:opacity-50"
         >
           {busy ? "Saving…" : "Save"}
         </button>
@@ -1457,7 +1457,7 @@ function TrackButton({
           }
         }}
         disabled={busy}
-        className="bg-gold px-3 py-1.5 text-sm text-on-gold hover:bg-gold-soft disabled:opacity-50"
+        className="rounded-full bg-gold px-3 py-1.5 text-sm text-on-gold hover:bg-gold-soft disabled:opacity-50"
       >
         {busy ? "Opening…" : "Track as commission"}
       </button>

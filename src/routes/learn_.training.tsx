@@ -102,7 +102,7 @@ function Training() {
                     <Link
                       to="/contact"
                       search={{ type: d?.label ?? "commission" }}
-                      className="mt-6 inline-block bg-gold px-6 py-3 text-[15px] font-medium text-on-gold hover:bg-gold-soft"
+                      className="mt-6 inline-block rounded-full bg-gold px-6 py-3 text-[15px] font-medium text-on-gold hover:bg-gold-soft"
                     >
                       {t("Ask about joining")}
                     </Link>

@@ -30,7 +30,7 @@ export function StudioMap({
         href={directionsUrl(coords)}
         target="_blank"
         rel="noopener"
-        className="inline-flex items-center gap-2 bg-gold px-4 py-2.5 text-[15px] font-medium text-on-gold hover:bg-gold-soft"
+        className="inline-flex items-center gap-2 rounded-full bg-gold px-4 py-2.5 text-[15px] font-medium text-on-gold hover:bg-gold-soft"
       >
         <Navigation size={13} /> {t("Get directions")}
       </a>
@@ -38,7 +38,7 @@ export function StudioMap({
         href={openHref}
         target="_blank"
         rel="noopener"
-        className="inline-flex items-center gap-2 border border-ink/15 px-4 py-2.5 text-sm font-medium text-ink/75 hover:text-ink"
+        className="inline-flex items-center gap-2 rounded-full border border-ink/15 px-4 py-2.5 text-sm font-medium text-ink/75 hover:text-ink"
       >
         <ExternalLink size={13} /> {t("Open in Google Maps")}
       </a>
