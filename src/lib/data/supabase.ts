@@ -130,6 +130,49 @@ export interface Database {
         new_id: string;
         created_at?: string;
       }>;
+      /** Certificates of authenticity (added 2026-12-13). The artwork's
+       *  details are copied in at issue; collector_name and notes are
+       *  studio-only and never leave the server through public functions. */
+      certificates: TableConfig<
+        {
+          id: string;
+          number: string;
+          check_code: string;
+          artwork_id: string | null;
+          title: string;
+          year: number;
+          medium: string;
+          width_cm: number | null;
+          height_cm: number | null;
+          image_path: string;
+          edition: string;
+          issued_on: string;
+          signed: boolean;
+          collector_name: string;
+          notes: string;
+          status: string;
+          revoked_on: string | null;
+          revoked_reason: string;
+          created_at: string;
+          updated_at: string;
+        },
+        {
+          number: string;
+          check_code: string;
+          artwork_id: string | null;
+          title: string;
+          year: number;
+          medium: string;
+          width_cm: number | null;
+          height_cm: number | null;
+          image_path: string;
+          edition?: string;
+          issued_on?: string;
+          signed?: boolean;
+          collector_name?: string;
+          notes?: string;
+        }
+      >;
       site_images: TableConfig<{
         id: string;
         image_path: string;

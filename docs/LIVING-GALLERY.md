@@ -116,7 +116,32 @@ Commission a piece.
 | **Studio → Media library:** every stored file, what uses it, unused files flagged; read-only | Done |
 | Paintings-page pickers in the Studio relabelled to what they control | Done |
 
-## 4. Not done — needs decisions, accounts or paid services
+## 4. Certificates of authenticity (added after the first release)
+
+| Part | Where |
+| --- | --- |
+| Table `certificates` (new; nothing existing altered) | `supabase/migrations/20261213_certificates.sql` — **run once in the Supabase SQL editor** to switch the feature on; reverse with `…_down.sql` |
+| Issue, list, revoke; upload the signature | Studio → Certificates of authenticity |
+| Printable A4 certificate (logo, doorway patterns, photograph, particulars, statement, signature or signing line, QR code, check code) | `/studio/certificate/<number>` — signed-in only, never indexed; "Print / Save as PDF" |
+| Public check | `/verify` (number + check code, or the QR code) |
+
+- Numbers run per year: `MA-2026-0001`. Each certificate also gets a random
+  10-character check code; verifying needs both, so certificates can't be
+  listed or guessed.
+- Issued only for an artwork in the archive. Its title, year, medium, size and
+  photograph are copied onto the certificate at issue, so later edits or a
+  rename never change a certificate that has been printed.
+- The collector's name and notes are studio-only: never printed, never sent by
+  the public check. A revoked certificate stays on record; the public page says
+  it was revoked (not why) and the printed copy carries a REVOKED stamp.
+- Tested locally end to end with a temporary in-memory store (removed before
+  commit): issue → printable page → QR decoded to the right verification
+  link → one A4 page in the PDF → public check valid → wrong code refused with
+  no details → page refused without sign-in → revoke → public check says
+  revoked → stamp on the print. Not yet tested against the production
+  database: that needs the migration above.
+
+## 5. Not done — needs decisions, accounts or paid services
 
 These were in the brief and were **not** built in this phase. Nothing on the
 site pretends otherwise.
@@ -125,14 +150,13 @@ site pretends otherwise.
 | --- | --- |
 | Shopping bag, checkout, reservations, receipts, order tracking | A payment provider choice and approval (e.g. Pesapal, Flutterwave, DPO, Stripe — fees vary by provider), new tables (orders, reservations), and webhook verification. Today "Buy this piece" hands over to WhatsApp with the payment details already on the page. |
 | Customer accounts, client portal, commission progress, private viewing rooms | An authentication decision (Supabase Auth is available at no extra cost on the current plan), new tables with row-level security, and invitation flows. |
-| Certificates of authenticity with QR verification | A `certificates` table, a public verification route and a printable PDF layout. No external cost. Suggested as the next phase. |
 | CRM, quotations, project stages, financial reports | Overlaps with Easelbook; recommend designing the Easelbook integration first rather than duplicating it. |
 | Journal articles written as journal entries (rather than Learn notes) | A `journal_posts` table and Studio panel, or reuse of Learn with a "journal" type. |
 | Draft mode, scheduled publishing and version history for the home-page editor | A settings history table. Today changes are live on save; the device preview shows what is saved. |
 | Privacy policy and terms & conditions | Owner-approved legal wording. Not written, to avoid inventing legal terms. Shipping and payment link to the existing FAQ answers. |
 | Reference-photo uploads in the commission form | A private storage bucket and validated upload endpoint. Today the flow hands over to WhatsApp for photos. |
 
-## 5. Verification (local, with the real artwork records)
+## 6. Verification (local, with the real artwork records)
 
 - 22 public pages at 1440 px and 390 px, plus dark mode and Kiswahili: HTTP
   200 (404 for the deliberate missing page), no horizontal overflow, no page
@@ -156,7 +180,7 @@ stand-ins), the Studio itself end to end (its loader needs the production
 database), sending a real enquiry, and Core Web Vitals on the live domain.
 Check these on the preview deployment.
 
-## 6. Security
+## 7. Security
 
 Audit findings (Supabase advisors and policy review):
 
@@ -173,7 +197,7 @@ Audit findings (Supabase advisors and policy review):
   admin session (`requireAdmin`); the media library is read-only and
   admin-only; the room photo in View in Your Space never leaves the device.
 
-## 7. Manual steps for the owner
+## 8. Manual steps for the owner
 
 1. Run `supabase/migrations/20261213_security_hardening.sql` in the Supabase
    SQL editor.
@@ -181,4 +205,7 @@ Audit findings (Supabase advisors and policy review):
 3. Open **Studio → Media library → Not used yet** and decide what to attach.
 4. Have a Kiswahili speaker read the new copy (search the Kiswahili file for
    "The Living Gallery").
-5. Choose whether to proceed with certificates, accounts or checkout (§4).
+5. Run `supabase/migrations/20261213_certificates.sql`, upload a signature in
+   Studio → Certificates (a PNG with a transparent background prints best),
+   and issue a first certificate.
+6. Choose whether to proceed with accounts or checkout (§5).

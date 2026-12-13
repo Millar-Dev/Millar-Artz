@@ -1,5 +1,6 @@
 import { createFileRoute, useRouter } from "@tanstack/react-router";
 import { HomePagePanel, MediaLibraryPanel } from "@/components/studio/HomeEditor";
+import { CertificatesPanel } from "@/components/studio/Certificates";
 import { sized } from "@/lib/images";
 import { useEffect, useRef, useState } from "react";
 import { Layout } from "@/components/site/Layout";
@@ -400,6 +401,7 @@ function Dashboard({
       </div>
 
       <HomePagePanel initial={initialSettings} artworks={artworks} />
+      <CertificatesPanel artworks={artworks} />
       <HeroPicker
         initial={initialSettings}
         artworks={artworks}
