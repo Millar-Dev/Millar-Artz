@@ -62,12 +62,20 @@ export function seoMeta(
   title: string,
   description: string,
   path: string,
-  image: { url: string; alt: string; width?: number; height?: number } = OG_IMAGE,
+  image: {
+    url: string;
+    alt: string;
+    width?: number;
+    height?: number;
+  } = OG_IMAGE,
   lang: Lang = "en",
 ) {
   const url = absoluteUrl(localizePath(path, lang));
   return [
-    { property: "og:locale", content: LANGS.find((l) => l.code === lang)!.locale },
+    {
+      property: "og:locale",
+      content: LANGS.find((l) => l.code === lang)!.locale,
+    },
     ...LANGS.filter((l) => l.code !== lang).map((l) => ({
       property: "og:locale:alternate",
       content: l.locale,
@@ -198,7 +206,11 @@ export function siteGraph(contact?: SiteContact) {
         location: arusha,
         ...(pin
           ? {
-              geo: { "@type": "GeoCoordinates", latitude: pin.lat, longitude: pin.lng },
+              geo: {
+                "@type": "GeoCoordinates",
+                latitude: pin.lat,
+                longitude: pin.lng,
+              },
               hasMap: contact?.map_url?.trim() || pinUrl(pin),
             }
           : {}),
@@ -214,8 +226,29 @@ export function siteGraph(contact?: SiteContact) {
         url: SITE_URL,
         // Google uses these for the site name shown above a result.
         name: STUDIO_NAME,
-        alternateName: ["Miller Artz", `${STUDIO_NAME} Arusha`, `${STUDIO_NAME} Tanzania`],
+        alternateName: [
+          "Miller Artz",
+          `${STUDIO_NAME} Arusha`,
+          `${STUDIO_NAME} Tanzania`,
+        ],
         inLanguage: ["en", "sw"],
+        publisher: { "@id": `${SITE_URL}/#studio` },
+      },
+      {
+        // The studio's app. The full entry is on /easelbook; this short one
+        // ties it to the studio on every page so search engines connect the two.
+        "@type": "SoftwareApplication",
+        "@id": `${SITE_URL}/easelbook#app`,
+        name: "Easelbook",
+        alternateName: ["Easelbook app", "Easel book"],
+        url: absoluteUrl("/easelbook"),
+        sameAs: ["https://www.easelbookapp.com"],
+        applicationCategory: "BusinessApplication",
+        operatingSystem: "Android, iOS, Windows, macOS, Web",
+        description:
+          "The studio business app for artists: price commissions and murals, send quotes and invoices, track payments, expenses and profit.",
+        offers: { "@type": "Offer", price: "0", priceCurrency: "TZS" },
+        author: { "@id": `${SITE_URL}/#artist` },
         publisher: { "@id": `${SITE_URL}/#studio` },
       },
     ],
@@ -265,7 +298,11 @@ export function artworkGraph(
 ) {
   const url = absoluteUrl(artworkPath(a.id));
   const forSale = a.price != null && a.status === "available";
-  const cm = (value: number) => ({ "@type": "QuantitativeValue", value, unitCode: "CMT" });
+  const cm = (value: number) => ({
+    "@type": "QuantitativeValue",
+    value,
+    unitCode: "CMT",
+  });
   return {
     "@context": "https://schema.org",
     "@graph": [
@@ -279,7 +316,9 @@ export function artworkGraph(
         artMedium: a.medium,
         artform: a.categoryLabel,
         dateCreated: String(a.year),
-        ...(a.widthCm && a.heightCm ? { width: cm(a.widthCm), height: cm(a.heightCm) } : {}),
+        ...(a.widthCm && a.heightCm
+          ? { width: cm(a.widthCm), height: cm(a.heightCm) }
+          : {}),
         creator: { "@id": `${SITE_URL}/#artist` },
         ...(forSale
           ? {
@@ -297,8 +336,18 @@ export function artworkGraph(
       {
         "@type": "BreadcrumbList",
         itemListElement: [
-          { "@type": "ListItem", position: 1, name: "Home", item: absoluteUrl("/") },
-          { "@type": "ListItem", position: 2, name: "Gallery", item: absoluteUrl("/gallery") },
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Home",
+            item: absoluteUrl("/"),
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "Gallery",
+            item: absoluteUrl("/gallery"),
+          },
           { "@type": "ListItem", position: 3, name: a.title, item: url },
         ],
       },

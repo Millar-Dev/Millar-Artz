@@ -165,6 +165,10 @@ export function Nav() {
               </Link>
             </>
           )}
+          <span aria-hidden="true" className="my-2 block h-px bg-ink/10" />
+          <Link to="/easelbook" className={item} onClick={onPick}>
+            {t("Easelbook app for artists")}
+          </Link>
         </>
       );
     return (
