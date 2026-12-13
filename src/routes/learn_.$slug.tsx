@@ -57,7 +57,7 @@ function LearnPost() {
       <article className="mx-auto max-w-3xl px-6 pb-16 pt-10 md:pb-24 md:pt-14">
         <nav
           aria-label="Breadcrumb"
-          className="text-sm font-semibold text-ink/60"
+          className="text-sm font-semibold text-ink/70"
         >
           <Link to="/learn" className="hover:text-ink">
             {t("Learn")}
@@ -79,7 +79,7 @@ function LearnPost() {
         <h1 className="mt-6 font-display text-4xl leading-tight text-ink md:text-5xl">
           {p.title}
         </h1>
-        <p className="mt-3 text-sm text-ink/60">
+        <p className="mt-3 text-sm text-ink/70">
           {t("by Miller S.K., Arusha, Tanzania")}
           {p.publishedAt && ` · ${new Date(p.publishedAt).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}`}
         </p>
@@ -122,8 +122,7 @@ function LearnPost() {
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
             <Link
-              to="/contact"
-              search={{ type: "commission" }}
+              to="/commissions"
               className="bg-gold px-6 py-3.5 text-[15px] font-medium text-on-gold hover:bg-gold-soft"
             >
               {t("Start a commission")}

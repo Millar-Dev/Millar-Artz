@@ -26,7 +26,7 @@ function NotFoundComponent() {
       {/* Without this the browser tab is blank on any mistyped link. */}
       <title>{t("Page not found — MillerArtz")}</title>
       <div className="max-w-md">
-        <p className="text-sm text-ink/60">MillerArtz / 404</p>
+        <p className="text-sm text-ink/70">MillerArtz / 404</p>
         <h1 className="mt-3 font-display text-5xl text-ink">
           {t("Page not found")}
         </h1>
@@ -92,7 +92,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         { charSet: "utf-8" },
         { name: "viewport", content: "width=device-width, initial-scale=1" },
         { name: "author", content: "Miller S.K." },
-        { name: "theme-color", content: "#ffffff" },
+        { name: "theme-color", content: "#F7F3EA" },
         // Explicitly allow large image previews — the work is the point, and
         // Google otherwise defaults to a small thumbnail in results.
         {
@@ -137,7 +137,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         },
         {
           rel: "stylesheet",
-          href: "https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Space+Grotesk:wght@700&display=swap",
+          href: "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&family=Space+Grotesk:wght@700&display=swap",
         },
       ],
     }),
@@ -168,7 +168,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 );
 
 // Warm ivory is the brand's primary background, so light is the default state
-// and the charcoal night mode is opt-in. This runs before first paint so a
+// and the gallery-charcoal night mode is opt-in. This runs before first paint so a
 // saved "dark" preference never flashes the light theme first.
 const themeBootScript = `try{if(localStorage.getItem("theme")==="dark")document.documentElement.classList.add("dark")}catch(e){}`;
 

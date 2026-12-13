@@ -93,7 +93,7 @@ export function PaymentNote({ className = "" }: { className?: string }) {
         <dl className="space-y-1.5">
           {rows.map(([label, value]) => (
             <div key={label} className="flex flex-wrap justify-between gap-x-4">
-              <dt className="text-sm text-ink/60">{label}</dt>
+              <dt className="text-sm text-ink/70">{label}</dt>
               <dd className="font-medium text-ink/80">{value}</dd>
             </div>
           ))}

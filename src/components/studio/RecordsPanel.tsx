@@ -74,7 +74,7 @@ export function RecordsPanel<T extends { id?: string }>({
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <h2 className="font-display font-bold text-2xl text-ink">{heading}</h2>
-          {blurb && <p className="mt-1 max-w-2xl text-xs text-ink/50">{blurb}</p>}
+          {blurb && <p className="mt-1 max-w-2xl text-xs text-ink/70">{blurb}</p>}
         </div>
         <button
           onClick={() => setEditing(emptyRow())}
@@ -88,7 +88,7 @@ export function RecordsPanel<T extends { id?: string }>({
 
       <div className="mt-6 divide-y divide-ink/10 border-y border-ink/10">
         {rows.length === 0 && (
-          <p className="py-6 text-sm text-ink/50">{emptyNote ?? "Nothing here yet."}</p>
+          <p className="py-6 text-sm text-ink/70">{emptyNote ?? "Nothing here yet."}</p>
         )}
         {rows.map((row) => {
           const { title, detail, image } = describe(row);
@@ -102,20 +102,20 @@ export function RecordsPanel<T extends { id?: string }>({
               <div className="min-w-0 flex-1">
                 <p className="truncate font-display font-bold text-lg text-ink">{title}</p>
                 {detail && (
-                  <p className="truncate text-xs uppercase tracking-widest text-ink/50">{detail}</p>
+                  <p className="truncate text-xs uppercase tracking-widest text-ink/70">{detail}</p>
                 )}
               </div>
               <button
                 onClick={() => setEditing(row)}
                 aria-label="Edit"
-                className="text-ink/50 hover:text-ink"
+                className="text-ink/70 hover:text-ink"
               >
                 <Pencil size={16} />
               </button>
               <button
                 onClick={() => remove(row)}
                 aria-label="Delete"
-                className="text-ink/40 hover:text-red-500"
+                className="text-ink/70 hover:text-red-500"
               >
                 <Trash2 size={16} />
               </button>
@@ -200,7 +200,7 @@ function RecordEditor<T extends { id?: string }>({
   }
 
   const input =
-    "w-full border-b border-ink/20 bg-transparent py-2 text-ink placeholder:text-ink/30 focus:border-gold focus:outline-none";
+    "w-full border-b border-ink/20 bg-transparent py-2 text-ink placeholder:text-ink/60 focus:border-gold focus:outline-none";
 
   return (
     <div
@@ -216,7 +216,7 @@ function RecordEditor<T extends { id?: string }>({
           <h2 className="font-display font-bold text-2xl text-ink">
             {draft.id ? `Edit — ${heading}` : `New — ${heading}`}
           </h2>
-          <button type="button" onClick={onClose} className="text-ink/50 hover:text-ink">
+          <button type="button" onClick={onClose} className="text-ink/70 hover:text-ink">
             <X size={20} />
           </button>
         </div>
@@ -227,11 +227,11 @@ function RecordEditor<T extends { id?: string }>({
             const wide = !f.half || type === "textarea" || type === "image";
             return (
               <label key={f.key} className={`block ${wide ? "md:col-span-2" : ""}`}>
-                <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-ink/60">
+                <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-ink/70">
                   {f.label}
                   {f.required && <span className="text-gold"> *</span>}
                 </span>
-                {f.hint && <span className="mt-1 block text-[11px] text-ink/45">{f.hint}</span>}
+                {f.hint && <span className="mt-1 block text-[11px] text-ink/70">{f.hint}</span>}
 
                 {type === "textarea" && (
                   <textarea
@@ -312,7 +312,7 @@ function RecordEditor<T extends { id?: string }>({
                       <button
                         type="button"
                         onClick={() => set(f.key, null)}
-                        className="text-xs text-ink/50 hover:text-red-500"
+                        className="text-xs text-ink/70 hover:text-red-500"
                       >
                         Remove
                       </button>

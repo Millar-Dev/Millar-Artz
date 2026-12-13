@@ -143,7 +143,7 @@ function Paintings() {
         className={`${container} grid gap-10 pb-12 pt-10 md:pt-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-end lg:gap-16 lg:pb-20`}
       >
         <div className="max-w-xl lg:pb-2">
-          <p className="text-sm text-ink/60">
+          <p className="text-sm text-ink/70">
             <Link to="/" className="hover:text-ink">
               MillerArtz
             </Link>
@@ -177,8 +177,7 @@ function Paintings() {
               {t("View Gallery")}
             </Link>
             <Link
-              to="/contact"
-              search={{ type: "commission" }}
+              to="/commissions"
               className={`${btnSecondary} text-ink`}
             >
               {t("Custom Orders")}
@@ -243,7 +242,7 @@ function Paintings() {
             className="aspect-[4/5] w-28 object-cover sm:w-36"
           />
           <figcaption className="max-w-2xl">
-            <p className="text-sm text-ink/60">Miller S.K.</p>
+            <p className="text-sm text-ink/70">Miller S.K.</p>
             <blockquote className="mt-3 font-display text-xl leading-relaxed text-ink md:text-2xl">
               {t(
                 "I'm Miller S.K. — founder and creative director of MillerArtz. What started as graphite portraits and wildlife studies has grown into a studio across five disciplines, based here in Arusha and built one commission at a time — for collectors at home and abroad.",
@@ -277,7 +276,7 @@ function Paintings() {
                 className={`${textLink} text-ink`}
               >
                 {t("See all →")}
-                <span className="text-ink/60">({items.length})</span>
+                <span className="text-ink/70">({items.length})</span>
               </Link>
             }
           >
@@ -324,8 +323,7 @@ function Paintings() {
               ))}
             </ul>
             <Link
-              to="/contact"
-              search={{ type: "commission" }}
+              to="/commissions"
               className={`${btnPrimary} mt-10`}
             >
               {t("Request a Quotation")}
@@ -356,7 +354,7 @@ function Paintings() {
           className={`${container} grid gap-6 py-12 md:grid-cols-[minmax(0,1fr)_auto] md:items-end md:py-16`}
         >
           <div className="max-w-2xl">
-            <p className="text-sm text-ink/60">{t("Newsletter")}</p>
+            <p className="text-sm text-ink/70">{t("Newsletter")}</p>
             <h2 className="mt-2 font-display text-3xl text-ink md:text-4xl">
               {t("Join the Collector's Circle")}
             </h2>

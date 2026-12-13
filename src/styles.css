@@ -14,8 +14,8 @@
      way an exhibition catalogue sets them. Sans is a plain grotesque for
      reading and for the interface — sentence case, normal tracking. Brand
      is only for the MILLERARTZ wordmark, so the logo stays as it was. */
-  --font-display: "Libre Caslon Text", Georgia, "Times New Roman", serif;
-  --font-sans: "Archivo", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Cormorant Garamond", "Cormorant", Georgia, "Times New Roman", serif;
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
   --font-brand: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
 
   /* Square corners everywhere: the work is rectangular, and so is the page. */
@@ -58,8 +58,12 @@
   /* Fixed contrast band — deliberately-dark sections (footer, commission
      CTA, lightbox) that stay this color regardless of the light/dark
      toggle, so the site never loses its deepest, richest note. */
-  --color-band: #161616;
-  --color-band-foreground: #f3f2ef;
+  --color-band: #2e1620;
+  --color-band-foreground: #f7f3ea;
+  /* Antique brass. Decorative on light grounds (rules, pattern accents);
+     readable as text only on the plum band or in its darker "ink" form. */
+  --color-brass: #b09260;
+  --color-brass-ink: var(--brass-ink);
 
   /* Gallery surface — where actual artwork is displayed. Deliberately the
      calmest, most neutral surface on the site and nearly opaque, so the
@@ -102,8 +106,8 @@
 
   /* Accent. Berry holds up on warm ivory; on the plum-ink band it goes to
      the lighter rose the brand uses for ART on its own dark cover. */
-  --brand-accent: #b4232a;
-  --brand-ground: #ffffff;
+  --brand-accent: #8a3350;
+  --brand-ground: #f7f3ea;
 
   /* Department tint. Every page carries the colour of what it is about; the
      five departments override --dept, everything else keeps the house berry.
@@ -113,9 +117,9 @@
      becoming a different one. */
   /* Data marks in the Studio charts. Validated, not eyeballed: berry sits
      inside the light-mode lightness band with >= 3:1 against warm paper. */
-  --chart-mark: #b4232a;
+  --chart-mark: #8a3350;
 
-  --dept: #b4232a;
+  --dept: #8a3350;
   --dept-h: 358;
   /* Lightness and chroma of the page ground, per theme. The hue comes from
      the department; only these two move when the theme flips, which is what
@@ -132,20 +136,22 @@
   --dept-on-c: 0.13;
 
   /* Light mode — the brand's primary state: warm ivory ground, plum ink type. */
-  /* A white wall, near-black type, and one red — the red of the shuka
-     cloth worn across Arusha — for links and the commission button. */
-  --canvas: #ffffff;
-  --ink: #161616;
-  --paper: #f3f2ef;
-  --gallery-surface: #ffffff;
+  /* The brand's own ground: warm ivory walls, plum-ink type, warm linen for
+     the mats artwork sits on, muted berry for links and the commission
+     button. The artwork supplies the rest of the colour. */
+  --canvas: #f7f3ea;
+  --ink: #2e1620;
+  --paper: #e7ded0;
+  --gallery-surface: #f7f3ea;
+  --brass-ink: #7d6438;
   /* Warm ivory is the brand's primary background, so the veil sits high: the
      berry and plum beneath are a drift of colour under the cream, not a wash
      over it. Below about 85% the ground reads mauve-grey instead of ivory. */
   --backdrop-veil: 88%;
-  --veil-ground: #ffffff;
-  --gold: #b4232a;
-  --gold-soft: #8f1b21;
-  --on-gold: #ffffff;
+  --veil-ground: #f7f3ea;
+  --gold: #8a3350;
+  --gold-soft: #6e2840;
+  --on-gold: #f7f3ea;
   --teal: #2f6259;
   --coral: #a85c32;
   --violet: #3a4a66;
@@ -158,16 +164,16 @@
   --popover-foreground: var(--ink);
   --primary: var(--ink);
   --primary-foreground: var(--canvas);
-  --secondary: #f3f2ef;
+  --secondary: #e7ded0;
   --secondary-foreground: var(--ink);
-  --muted: #f3f2ef;
-  --muted-foreground: #5f5e5a;
+  --muted: #e7ded0;
+  --muted-foreground: #6b5a5f;
   --accent: var(--gold);
   --accent-foreground: var(--canvas);
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: rgb(22 22 22 / 12%);
-  --input: rgb(22 22 22 / 22%);
+  --border: rgb(46 22 32 / 14%);
+  --input: rgb(46 22 32 / 25%);
   --ring: var(--gold);
 }
 
@@ -177,20 +183,22 @@
      Berry lifts to the lighter rose the brand uses for ART on its own dark
      cover, and the discipline accents lift with it so they still carry on a
      dark ground. */
-  /* Charcoal, not plum: the work supplies the colour. */
-  --canvas: #121212;
-  --ink: #edebe6;
-  --paper: #1c1c1c;
-  --gallery-surface: #121212;
+  /* Gallery charcoal at night — a warm near-black, not the plum inverted —
+     with ivory type and the berry lifted to rose so it still reads. */
+  --canvas: #222220;
+  --ink: #f7f3ea;
+  --paper: #2c2a27;
+  --gallery-surface: #222220;
+  --brass-ink: #c9ac7a;
   --backdrop-veil: 26%;
-  --veil-ground: #121212;
-  --brand-accent: #e5534b;
-  --brand-ground: #121212;
+  --veil-ground: #222220;
+  --brand-accent: #d98ba8;
+  --brand-ground: #222220;
 
   /* The site's night rose (#d98ba8) is too pale for a data mark — it falls
      outside the dark-mode lightness band. One step deeper on the same hue
      passes both the band and 3:1 against the plum card. */
-  --chart-mark: #e5534b;
+  --chart-mark: #d98ba8;
 
   /* Same hue, the light taken out of it rather than swapped for plum.
      Chroma stays modest so deep values don't clip out of sRGB and skew. */
@@ -201,9 +209,9 @@
   --dept-on-l: 80%;
   --dept-on-c: 0.1;
 
-  --gold: #e5534b;
-  --gold-soft: #f07a72;
-  --on-gold: #121212;
+  --gold: #d98ba8;
+  --gold-soft: #e7a8bf;
+  --on-gold: #222220;
   --teal: #6aa79a;
   --coral: #d08b5e;
   --violet: #8091b5;
@@ -216,14 +224,14 @@
   --popover-foreground: var(--ink);
   --primary: var(--ink);
   --primary-foreground: var(--canvas);
-  --secondary: #1c1c1c;
+  --secondary: #2c2a27;
   --secondary-foreground: var(--ink);
-  --muted: #1c1c1c;
-  --muted-foreground: #a3a19b;
+  --muted: #2c2a27;
+  --muted-foreground: #b9b0a8;
   --accent: var(--gold);
   --accent-foreground: var(--canvas);
-  --border: rgb(255 255 255 / 12%);
-  --input: rgb(255 255 255 / 22%);
+  --border: rgb(247 243 234 / 13%);
+  --input: rgb(247 243 234 / 24%);
   --ring: var(--gold);
 }
 
@@ -459,8 +467,20 @@
      in its mark and its accent, not as a tint over the whole page. */
 }
 
+/* The brand's own pattern files, used on purpose rather than as wallpaper:
+   - pattern-doorways: the plum-on-plum tile (arch-pattern.svg), for the
+     footer and the plum band where the brand should be seen.
+   - pattern-field: the berry tone-on-tone field (arch-field.svg), for a
+     light section that should carry the brand without competing with work. */
+@utility pattern-doorways {
+  background-image: url("/arch-pattern.svg");
+  background-repeat: repeat;
+  background-size: 84px 100px;
+}
 @utility pattern-field {
-  display: none;
+  background-image: url("/arch-field.svg");
+  background-repeat: repeat;
+  background-size: 120px 132px;
 }
 @utility animate-float-in {
   animation: float-in 1s cubic-bezier(0.22, 1, 0.36, 1) both;
@@ -577,11 +597,11 @@
      mode. Scoped by the class that paints the band. */
   .bg-band,
   .text-band-foreground {
-    --gold: #ef6b63;
-    --gold-soft: #f59b95;
-    --on-gold: #161616;
-    --brand-accent: #ef6b63;
-    --brand-ground: #161616;
+    --gold: #c9ac7a;
+    --gold-soft: #dcc59c;
+    --on-gold: #2e1620;
+    --brand-accent: #d98ba8;
+    --brand-ground: #2e1620;
   }
   body {
     background-color: var(--color-background);
@@ -607,7 +627,7 @@
   h3,
   h4 {
     font-family: var(--font-display);
-    font-weight: 400;
+    font-weight: 500;
     letter-spacing: -0.005em;
   }
 }

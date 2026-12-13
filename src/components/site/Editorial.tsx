@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import type { ReactNode } from "react";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Heart } from "lucide-react";
+import { useSavedArtworks } from "@/lib/saved";
 import { DisciplineMark } from "./BrandLogo";
 import { disciplineIcons } from "./discipline-icons";
 import {
@@ -26,7 +27,7 @@ import { useT } from "@/lib/i18n";
  *   italic, then year, medium, size, then price or status.
  */
 
-/** Solid red, square. The one coloured control on a page. */
+/** Solid berry, square. The one coloured control on a page. */
 export const btnPrimary =
   "inline-flex items-center gap-2 bg-gold px-6 py-3.5 text-[15px] font-medium text-on-gold transition-colors hover:bg-gold-soft";
 /** Outlined, square. For the second action beside a primary one. */
@@ -65,8 +66,8 @@ export function PageHeader({
         }
       >
         <div className="max-w-3xl">
-          {trail && <p className="text-sm text-ink/60">{trail}</p>}
-          <h1 className="mt-3 font-display text-[2.4rem] leading-[1.08] text-ink md:text-6xl">
+          {trail && <p className="text-sm text-ink/70">{trail}</p>}
+          <h1 className="mt-3 font-display text-[2.75rem] leading-[1.02] text-ink md:text-7xl">
             {title}
           </h1>
           {intro && (
@@ -108,7 +109,7 @@ export function Section({
         <div className="mb-8 flex flex-wrap items-end justify-between gap-x-8 gap-y-3 border-b border-ink/15 pb-4 md:mb-10">
           <div className="max-w-2xl">
             {title && (
-              <h2 className="font-display text-3xl text-ink md:text-[2.5rem] md:leading-tight">
+              <h2 className="font-display text-[2.1rem] leading-tight text-ink md:text-5xl">
                 {title}
               </h2>
             )}
@@ -141,7 +142,7 @@ export function ArtworkCaption({
   const size = formatSizeShort(artwork.widthCm, artwork.heightCm, t("cm"));
   return (
     <span className={`block text-sm leading-snug text-ink/70 ${className}`}>
-      <span className="font-display text-[17px] italic text-ink">
+      <span className="font-display text-[19px] italic text-ink">
         {t(artwork.title)}
       </span>
       <span>, {artwork.year}</span>
@@ -199,7 +200,7 @@ export function DisciplineList({
               </span>
               <ArrowRight
                 size={18}
-                className="col-start-3 row-span-2 row-start-1 text-ink/60 transition-transform group-hover:translate-x-1 group-hover:text-[var(--dept-on)] md:col-start-4 md:row-span-1"
+                className="col-start-3 row-span-2 row-start-1 text-ink/70 transition-transform group-hover:translate-x-1 group-hover:text-[var(--dept-on)] md:col-start-4 md:row-span-1"
               />
             </>
           );
@@ -213,8 +214,8 @@ export function DisciplineList({
             <li key={d.id} className="border-b border-ink/15">
               {linkTo === "contact" ? (
                 <Link
-                  to="/contact"
-                  search={{ type: d.label }}
+                  to="/commissions"
+                  search={{ type: d.id }}
                   className={cls}
                   style={style}
                 >
@@ -278,22 +279,83 @@ export function ArtworkTile({
 }) {
   const t = useT();
   return (
-    <Link to="/gallery/$id" params={{ id: artwork.id }} className="group block">
-      <span className="flex aspect-[4/5] items-center justify-center bg-paper p-[7%] transition-colors group-hover:bg-ink/[0.07]">
-        <img
-          src={sized(artwork.image, 640)}
-          srcSet={srcSetFor(artwork.image)}
-          sizes={sizes}
-          alt={t(artwork.title)}
-          loading={eager ? "eager" : "lazy"}
-          className="max-h-full max-w-full object-contain"
+    <div className="group relative">
+      <Link to="/gallery/$id" params={{ id: artwork.id }} className="block">
+        <span className="flex aspect-[4/5] items-center justify-center bg-paper p-[7%] transition-colors group-hover:bg-ink/[0.07]">
+          <img
+            src={sized(artwork.image, 640)}
+            srcSet={srcSetFor(artwork.image)}
+            sizes={sizes}
+            alt={t(artwork.title)}
+            loading={eager ? "eager" : "lazy"}
+            className="h-full w-full object-contain"
+          />
+        </span>
+        <ArtworkCaption
+          artwork={artwork}
+          showPrice={showPrice}
+          className="mt-3"
         />
-      </span>
-      <ArtworkCaption
-        artwork={artwork}
-        showPrice={showPrice}
-        className="mt-3"
+      </Link>
+      {/* A sibling of the link, not inside it: a button nested in a link is
+          invalid and confuses screen readers. */}
+      <SaveButton
+        id={artwork.id}
+        title={t(artwork.title)}
+        className="absolute right-2 top-2 md:opacity-0 md:group-hover:opacity-100 md:focus:opacity-100"
       />
-    </Link>
+    </div>
+  );
+}
+
+/**
+ * Save a piece to the visitor's own list (kept in their browser — see
+ * lib/saved.ts). A heart on the image in grids; a labelled button on the
+ * artwork page.
+ */
+export function SaveButton({
+  id,
+  title,
+  variant = "icon",
+  className = "",
+}: {
+  id: string;
+  title: string;
+  variant?: "icon" | "label";
+  className?: string;
+}) {
+  const t = useT();
+  const { isSaved, toggle, ready } = useSavedArtworks();
+  const saved = ready && isSaved(id);
+  const label = saved
+    ? t("Remove {title} from saved", { title })
+    : t("Save {title}", { title });
+  if (variant === "label")
+    return (
+      <button
+        type="button"
+        onClick={() => toggle(id)}
+        aria-pressed={saved}
+        className={`inline-flex items-center gap-2 border border-ink/30 px-4 py-3 text-[15px] text-ink transition-colors hover:border-ink ${className}`}
+      >
+        <Heart size={16} className={saved ? "fill-gold text-gold" : ""} />
+        {saved ? t("Saved") : t("Save")}
+      </button>
+    );
+  return (
+    <button
+      type="button"
+      onClick={(e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        toggle(id);
+      }}
+      aria-pressed={saved}
+      aria-label={label}
+      title={label}
+      className={`flex h-9 w-9 items-center justify-center bg-canvas/90 text-ink transition-opacity hover:text-gold ${className}`}
+    >
+      <Heart size={16} className={saved ? "fill-gold text-gold" : ""} />
+    </button>
   );
 }

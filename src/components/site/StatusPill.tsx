@@ -9,7 +9,7 @@ export function StatusPill({ status }: { status: ArtworkStatus }) {
   const t = useT();
   return (
     <span
-      className={`inline-flex shrink-0 items-center gap-2 text-sm ${status === "available" ? "text-ink" : "text-ink/60"}`}
+      className={`inline-flex shrink-0 items-center gap-2 text-sm ${status === "available" ? "text-ink" : "text-ink/70"}`}
     >
       {status === "available" && (
         <span aria-hidden="true" className="h-2 w-2 bg-gold" />

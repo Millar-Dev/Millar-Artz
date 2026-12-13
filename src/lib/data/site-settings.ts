@@ -50,6 +50,21 @@ export const SETTING_KEYS = [
   /** Comma-separated artwork ids for the phone/tablet hero, which is a
    *  cross-fading stack rather than a bouquet and so is chosen separately. */
   "hero_mobile_ids",
+  /** Home page: the sections below the opening, in order, comma-separated.
+   *  A section left out of the list is hidden. See HOME_SECTIONS. */
+  "home_sections",
+  /** Home page: the artwork the page opens on (an artwork id). Empty means
+   *  Silenced, whose photograph ships with the site. */
+  "home_hero_id",
+  /** Home page: the opening headline and paragraph, per language. Empty
+   *  means the studio's default wording. */
+  "home_hero_title",
+  "home_hero_text",
+  "home_hero_title_sw",
+  "home_hero_text_sw",
+  /** Home page: "Selected works", comma-separated artwork ids in order.
+   *  Empty means pieces for sale, then featured, chosen automatically. */
+  "home_selected_ids",
 ] as const;
 
 export type SettingKey = (typeof SETTING_KEYS)[number];
@@ -93,7 +108,42 @@ export const SETTING_DEFAULTS: SiteSettings = {
   budget_bands: DEFAULT_BUDGET_BANDS.join(","),
   hero_collage_ids: "",
   hero_mobile_ids: "",
+  home_sections: "",
+  home_hero_id: "",
+  home_hero_title: "",
+  home_hero_text: "",
+  home_hero_title_sw: "",
+  home_hero_text_sw: "",
+  home_selected_ids: "",
 };
+
+/** The home page's sections below the opening, in their default order. The
+ *  Studio can reorder them and switch any of them off. */
+export const HOME_SECTIONS = [
+  { key: "closeup", label: "Up close (detail of the opening piece)" },
+  { key: "selected", label: "Selected works" },
+  { key: "collections", label: "Collections" },
+  { key: "murals", label: "Murals" },
+  { key: "disciplines", label: "Beyond the canvas — the five departments" },
+  { key: "artist", label: "Meet the artist" },
+  { key: "journal", label: "From the journal" },
+  { key: "circle", label: "Collector's Circle" },
+  { key: "commission", label: "Commission a piece" },
+] as const;
+export type HomeSectionKey = (typeof HOME_SECTIONS)[number]["key"];
+
+/** The saved order, or the default when nothing is saved. Unknown keys are
+ *  dropped, so a renamed section can never break the page. "none" saves an
+ *  intentionally empty list. */
+export function homeSectionOrder(saved: string | undefined): HomeSectionKey[] {
+  const known = HOME_SECTIONS.map((s) => s.key) as string[];
+  if (!saved || !saved.trim()) return known as HomeSectionKey[];
+  const list = saved
+    .split(",")
+    .map((s) => s.trim())
+    .filter((k) => known.includes(k)) as HomeSectionKey[];
+  return [...new Set(list)];
+}
 
 /** How many pieces the hero bouquet holds. */
 export const HERO_COLLAGE_SLOTS = 5;

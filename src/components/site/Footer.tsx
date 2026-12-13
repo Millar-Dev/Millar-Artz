@@ -26,13 +26,17 @@ export function Footer() {
   const link = "block py-1 text-[15px] text-band-foreground/90 hover:text-gold";
 
   return (
-    <footer className="border-t border-ink/15 bg-band text-band-foreground">
+    <footer className="bg-band text-band-foreground">
+      {/* The brand's doorway pattern — the original tile, at full strength —
+          as the footer's top edge, fading into the plum below it. */}
+      <div aria-hidden="true" className="pattern-doorways relative h-20 md:h-24">
+        <div className="absolute inset-0 bg-gradient-to-b from-transparent to-band" />
+      </div>
       <div className="mx-auto max-w-[90rem] px-4 md:px-8">
         {/* The one thing worth repeating at the foot of every page. */}
         <Link
-          to="/contact"
-          search={{ type: "commission" }}
-          className="group flex items-center justify-between gap-6 border-b border-band-foreground/15 py-10 md:py-14"
+          to="/commissions"
+          className="group flex items-center justify-between gap-6 border-b border-band-foreground/15 pb-10 pt-2 md:pb-14"
         >
           <span className="font-display text-3xl leading-tight md:text-5xl">
             {t("Commission a Piece")}
@@ -122,11 +126,20 @@ export function Footer() {
             <Link to="/murals" className={link}>
               {t("Murals")}
             </Link>
+            <Link to="/commissions" className={link}>
+              {t("Commissions")}
+            </Link>
+            <Link to="/journal" className={link}>
+              {t("Journal")}
+            </Link>
+            <Link to="/collectors" className={link}>
+              {t("Collectors")}
+            </Link>
             <Link to="/about" className={link}>
               {t("About Us")}
             </Link>
-            <Link to="/faq" className={link}>
-              {t("FAQ")}
+            <Link to="/contact" className={link}>
+              {t("Contact")}
             </Link>
             <ReviewLink settings={settings} variant="link" className={link} />
           </div>
@@ -163,12 +176,18 @@ export function Footer() {
             <Link to="/subscription" className={link}>
               {t("Subscription")}
             </Link>
-            <h4 className={`mt-8 ${heading}`}>{t("Newsletter")}</h4>
-            <Link
-              to="/subscription"
-              className={`${link} underline decoration-band-foreground/30 underline-offset-4`}
-            >
-              {t("Join the Collector's Circle →")}
+            <h4 className={`mt-8 ${heading}`}>{t("Help")}</h4>
+            <Link to="/faq" className={link}>
+              {t("FAQ")}
+            </Link>
+            <Link to="/faq" hash="delivery" className={link}>
+              {t("Shipping & delivery")}
+            </Link>
+            <Link to="/faq" hash="payment" className={link}>
+              {t("Payment")}
+            </Link>
+            <Link to="/accessibility" className={link}>
+              {t("Accessibility")}
             </Link>
           </div>
         </div>

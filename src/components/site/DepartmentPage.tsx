@@ -48,7 +48,7 @@ export function DepartmentPage({
         className={`${container} grid gap-10 pb-12 pt-10 md:pt-16 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end lg:gap-20 lg:pb-20`}
       >
         <div className="min-w-0 max-w-3xl">
-          <p className="text-sm text-ink/60">
+          <p className="text-sm text-ink/70">
             <Link to="/" className="hover:text-ink">
               MillerArtz
             </Link>
@@ -63,8 +63,8 @@ export function DepartmentPage({
           </p>
           <div className="mt-9 flex flex-wrap gap-4">
             <Link
-              to="/contact"
-              search={{ type: "commission" }}
+              to="/commissions"
+              search={{ type: discipline.id }}
               className={btnPrimary}
             >
               {t("Commission {name}", { name: label.toLowerCase() })}
@@ -135,7 +135,7 @@ function NotYetArchived({ discipline }: { discipline: Discipline }) {
           className="max-w-2xl border-l-2 pl-6"
           style={{ borderColor: "var(--dept)" }}
         >
-          <p className="text-sm text-ink/60">{t("Open for commission")}</p>
+          <p className="text-sm text-ink/70">{t("Open for commission")}</p>
           <h2 className="mt-2 font-display text-3xl leading-tight text-ink md:text-4xl">
             {t("The work is happening. The archive isn't online yet.")}
           </h2>
@@ -148,8 +148,8 @@ function NotYetArchived({ discipline }: { discipline: Discipline }) {
         </div>
         <div className="flex flex-wrap gap-4">
           <Link
-            to="/contact"
-            search={{ type: "commission" }}
+            to="/commissions"
+            search={{ type: discipline.id }}
             className={btnPrimary}
           >
             {t("Start a conversation")}

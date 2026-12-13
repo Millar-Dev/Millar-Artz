@@ -107,7 +107,7 @@ export function PricingPanel({ initial }: { initial: SiteSettings }) {
   return (
     <section className="mt-16 border-t border-ink/10 pt-10">
       <h2 className="font-display font-bold text-2xl text-ink">Prices &amp; currency</h2>
-      <p className="mt-1 max-w-2xl text-xs text-ink/50">
+      <p className="mt-1 max-w-2xl text-xs text-ink/70">
         Enter artwork prices in Tanzanian shillings. Visitors can switch to another
         currency on the Gallery and Contact pages, and conversions use the rates below —
         shown as approximate, with the shilling price alongside.
@@ -116,7 +116,7 @@ export function PricingPanel({ initial }: { initial: SiteSettings }) {
       <div className="mt-6 grid gap-8 lg:grid-cols-2">
         <div className="space-y-5">
           <label className="block">
-            <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-ink/60">
+            <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-ink/70">
               Visitors first see prices in
             </span>
             <select
@@ -138,23 +138,23 @@ export function PricingPanel({ initial }: { initial: SiteSettings }) {
 
           <div>
             <div className="flex flex-wrap items-baseline justify-between gap-3">
-              <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-ink/60">
+              <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-ink/70">
                 Exchange rates
               </span>
-              <span className="text-[11px] text-ink/45">
+              <span className="text-[11px] text-ink/70">
                 {ratesUpdated
                   ? `Last set ${new Date(`${ratesUpdated}T12:00:00`).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })}`
                   : "Not set yet"}
               </span>
             </div>
-            <p className="mt-1 text-[11px] text-ink/45">
+            <p className="mt-1 text-[11px] text-ink/70">
               How many shillings one unit of each currency is worth. The grey figure
               is what a TSh 250,000 painting would show as.
             </p>
             <div className="mt-3 max-h-[26rem] space-y-5 overflow-y-auto pr-1">
               {REGIONS.filter((r) => FOREIGN.some((c) => c.region === r)).map((region) => (
                 <div key={region}>
-                  <p className="text-[10px] font-semibold uppercase tracking-[0.15em] text-ink/40">
+                  <p className="text-[10px] font-semibold uppercase tracking-[0.15em] text-ink/70">
                     {region}
                   </p>
                   <div className="mt-2 space-y-2.5">
@@ -163,7 +163,7 @@ export function PricingPanel({ initial }: { initial: SiteSettings }) {
                         <span className="w-14 shrink-0 tabular-nums" title={c.name}>
                           1 {c.code}
                         </span>
-                        <span className="text-ink/40">= TSh</span>
+                        <span className="text-ink/70">= TSh</span>
                         <input
                           inputMode="decimal"
                           value={rates[c.code]}
@@ -171,7 +171,7 @@ export function PricingPanel({ initial }: { initial: SiteSettings }) {
                           className="w-24 border-b border-ink/20 bg-transparent py-1 text-right tabular-nums text-ink focus:border-gold focus:outline-none"
                           aria-label={`Shillings per ${c.name}`}
                         />
-                        <span className="min-w-0 truncate text-xs tabular-nums text-ink/40">
+                        <span className="min-w-0 truncate text-xs tabular-nums text-ink/70">
                           {parsedRates ? viewPrice(example, "TZS", c.code, parsedRates).display : ""}
                         </span>
                       </label>
@@ -193,7 +193,7 @@ export function PricingPanel({ initial }: { initial: SiteSettings }) {
 
         <div className="space-y-5">
           <label className="block">
-            <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-ink/60">
+            <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-ink/70">
               Enquiry budget bands (TSh, upper limits)
             </span>
             <input

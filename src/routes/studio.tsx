@@ -1,4 +1,5 @@
 import { createFileRoute, useRouter } from "@tanstack/react-router";
+import { HomePagePanel, MediaLibraryPanel } from "@/components/studio/HomeEditor";
 import { sized } from "@/lib/images";
 import { useEffect, useRef, useState } from "react";
 import { Layout } from "@/components/site/Layout";
@@ -182,9 +183,9 @@ function LoginScreen({ onSuccess }: { onSuccess: () => void }) {
     <section className="flex min-h-[70vh] items-center justify-center px-6 py-20">
       <form onSubmit={submit} className="w-full max-w-sm border border-ink/10 bg-paper p-8">
         <h1 className="font-display font-bold text-2xl text-ink">Studio</h1>
-        <p className="mt-2 text-sm text-ink/60">Private — for Miller only.</p>
+        <p className="mt-2 text-sm text-ink/70">Private — for Miller only.</p>
         <label className="mt-8 block">
-          <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-ink/60">Password</span>
+          <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-ink/70">Password</span>
           <input
             type="password"
             autoFocus
@@ -276,7 +277,7 @@ function Dashboard({
       <div className="flex flex-wrap items-center justify-between gap-4 border-b border-ink/10 pb-6">
         <div>
           <h1 className="font-display font-bold text-3xl text-ink">Studio</h1>
-          <p className="mt-1 text-sm text-ink/60">
+          <p className="mt-1 text-sm text-ink/70">
             Changes here go live on the Home and Gallery pages immediately.
           </p>
         </div>
@@ -310,7 +311,7 @@ function Dashboard({
           className="h-24 w-20 rounded-sm object-cover bg-ink/5"
         />
         <div className="flex-1 min-w-[240px]">
-          <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-ink/60">
+          <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-ink/70">
             About page portrait
           </p>
           <PortraitEditor portrait={portrait} onSaved={setPortrait} />
@@ -325,10 +326,10 @@ function Dashboard({
           className="h-24 w-32 rounded-sm bg-ink/5 object-cover"
         />
         <div className="min-w-[240px] flex-1">
-          <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-ink/60">
+          <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-ink/70">
             Studio photo
           </p>
-          <p className="mt-1 text-xs text-ink/45">
+          <p className="mt-1 text-xs text-ink/70">
             Appears in “The Studio” section on the About page. Until you upload
             one, that section shows a placeholder note instead.
           </p>
@@ -337,7 +338,7 @@ function Dashboard({
       </div>
 
       {/* Artworks table */}
-      <p className="mt-10 text-xs text-ink/50">
+      <p className="mt-10 text-xs text-ink/70">
         Order here is the order pieces appear in their category row — the top
         of each category leads the row on the Home page.
       </p>
@@ -352,7 +353,7 @@ function Dashboard({
                 onClick={() => move(i, -1)}
                 disabled={i === 0}
                 aria-label={`Move ${a.title} up`}
-                className="rounded-sm p-1 text-ink/50 hover:bg-ink/5 hover:text-ink disabled:pointer-events-none disabled:opacity-25"
+                className="rounded-sm p-1 text-ink/70 hover:bg-ink/5 hover:text-ink disabled:pointer-events-none disabled:opacity-25"
               >
                 <ChevronUp size={16} />
               </button>
@@ -360,7 +361,7 @@ function Dashboard({
                 onClick={() => move(i, 1)}
                 disabled={i === artworks.length - 1}
                 aria-label={`Move ${a.title} down`}
-                className="rounded-sm p-1 text-ink/50 hover:bg-ink/5 hover:text-ink disabled:pointer-events-none disabled:opacity-25"
+                className="rounded-sm p-1 text-ink/70 hover:bg-ink/5 hover:text-ink disabled:pointer-events-none disabled:opacity-25"
               >
                 <ChevronDown size={16} />
               </button>
@@ -368,7 +369,7 @@ function Dashboard({
             <img src={sized(a.image, 120)} alt="" className="h-16 w-14 rounded-sm object-cover" />
             <div className="min-w-0 flex-1">
               <p className="truncate font-display font-bold text-lg text-ink">{a.title}</p>
-              <p className="text-xs uppercase tracking-widest text-ink/50">
+              <p className="text-xs uppercase tracking-widest text-ink/70">
                 {a.categoryLabel} · {a.medium}
                 {a.widthCm ? ` · ${formatSizeShort(a.widthCm, a.heightCm)}` : ""} ·{" "}
                 {STATUS_LABEL[a.status]}
@@ -378,56 +379,52 @@ function Dashboard({
             <button
               onClick={() => setEditing(a)}
               aria-label="Edit"
-              className="rounded-sm p-2 text-ink/60 hover:bg-ink/5 hover:text-ink"
+              className="rounded-sm p-2 text-ink/70 hover:bg-ink/5 hover:text-ink"
             >
               <Pencil size={16} />
             </button>
             <button
               onClick={() => handleDelete(a.id)}
               aria-label="Delete"
-              className="rounded-sm p-2 text-ink/60 hover:bg-red-500/10 hover:text-red-500"
+              className="rounded-sm p-2 text-ink/70 hover:bg-red-500/10 hover:text-red-500"
             >
               <Trash2 size={16} />
             </button>
           </div>
         ))}
         {artworks.length === 0 && (
-          <p className="py-16 text-center text-sm text-ink/50">
+          <p className="py-16 text-center text-sm text-ink/70">
             No artworks yet — add the first one.
           </p>
         )}
       </div>
 
+      <HomePagePanel initial={initialSettings} artworks={artworks} />
       <HeroPicker
         initial={initialSettings}
         artworks={artworks}
         settingKey="hero_collage_ids"
         slots={HERO_COLLAGE_SLOTS}
-        title="Home hero bouquet (desktop)"
-        blurb="The five pieces fanned out at the top of the home page, left to right. The centre one sits tallest and in front."
-        labels={[
-          "Left petal",
-          "Inner left",
-          "Centre (front)",
-          "Inner right",
-          "Right petal",
-        ]}
-        saveLabel="Save bouquet"
+        title="Paintings page — featured pieces (desktop)"
+        blurb="The first is hung large beside the department's introduction; the other four follow in a row underneath."
+        labels={["Featured (large)", "Row 1", "Row 2", "Row 3", "Row 4"]}
+        saveLabel="Save featured pieces"
       />
       <HeroPicker
         initial={initialSettings}
         artworks={artworks}
         settingKey="hero_mobile_ids"
         slots={HERO_MOBILE_SLOTS}
-        title="Home hero slides (phone & tablet)"
-        blurb="Narrow screens can't hold the fan, so they show these pieces one at a time, cross-fading in this order. Chosen separately from the bouquet."
-        labels={["Slide 1", "Slide 2", "Slide 3", "Slide 4", "Slide 5"]}
-        saveLabel="Save slides"
+        title="Paintings page — featured pieces (phone & tablet)"
+        blurb="Narrow screens show these as a row to swipe through, in this order. Chosen separately from the desktop selection."
+        labels={["1", "2", "3", "4", "5"]}
+        saveLabel="Save phone selection"
       />
       <InquiriesPanel initial={initialInquiries} />
       <SubscribersPanel initial={initialSubscribers} />
       <LearnPanel initial={initialLearnPosts} />
       <DepartmentMediaPanel initial={initialMediaItems} />
+      <MediaLibraryPanel />
       <TrainingPanel initial={initialTrainingOffers} />
       <AboutRecordPanel initial={initialAboutEntries} />
       <PricingPanel initial={initialSettings} />
@@ -507,7 +504,7 @@ function HeroPicker({
   return (
     <section className="mt-16 border-t border-ink/10 pt-10">
       <h2 className="font-display font-bold text-2xl text-ink">{title}</h2>
-      <p className="mt-1 text-xs text-ink/50">{blurb}</p>
+      <p className="mt-1 text-xs text-ink/70">{blurb}</p>
 
       <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {slots.map((id, i) => {
@@ -648,7 +645,7 @@ function InquiriesPanel({ initial }: { initial: InquiryRow[] }) {
             </span>
           )}
         </h2>
-        <label className="flex items-center gap-2 text-xs text-ink/60">
+        <label className="flex items-center gap-2 text-xs text-ink/70">
           <input
             type="checkbox"
             checked={showHandled}
@@ -671,7 +668,7 @@ function InquiriesPanel({ initial }: { initial: InquiryRow[] }) {
                 <p className="font-display font-bold text-lg text-ink">
                   {r.subject || "Enquiry"}
                 </p>
-                <p className="mt-1 text-xs text-ink/60">
+                <p className="mt-1 text-xs text-ink/70">
                   {r.full_name} ·{" "}
                   <a href={`mailto:${r.email}`} className="hover:text-gold">
                     {r.email}
@@ -691,14 +688,14 @@ function InquiriesPanel({ initial }: { initial: InquiryRow[] }) {
                 <button
                   onClick={() => remove(r.id)}
                   aria-label="Delete enquiry"
-                  className="rounded-sm p-2 text-ink/50 hover:bg-red-500/10 hover:text-red-500"
+                  className="rounded-sm p-2 text-ink/70 hover:bg-red-500/10 hover:text-red-500"
                 >
                   <Trash2 size={15} />
                 </button>
               </div>
             </div>
             {(r.style || r.budget || r.timeline) && (
-              <p className="mt-3 text-xs uppercase tracking-widest text-ink/50">
+              <p className="mt-3 text-xs uppercase tracking-widest text-ink/70">
                 {[r.style, r.budget, r.timeline].filter(Boolean).join(" · ")}
               </p>
             )}
@@ -708,7 +705,7 @@ function InquiriesPanel({ initial }: { initial: InquiryRow[] }) {
           </div>
         ))}
         {visible.length === 0 && (
-          <p className="py-10 text-center text-sm text-ink/50">
+          <p className="py-10 text-center text-sm text-ink/70">
             {rows.length === 0
               ? "No enquiries yet."
               : "Nothing outstanding — every enquiry is handled."}
@@ -745,7 +742,7 @@ function SubscribersPanel({ initial }: { initial: SubscriberRow[] }) {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h2 className="font-display font-bold text-2xl text-ink">
           Collector&rsquo;s Circle{" "}
-          <span className="text-base not- text-ink/50">
+          <span className="text-base not- text-ink/70">
             ({rows.length})
           </span>
         </h2>
@@ -766,20 +763,20 @@ function SubscribersPanel({ initial }: { initial: SubscriberRow[] }) {
             className="flex items-center justify-between gap-3 border border-ink/10 bg-paper px-4 py-2.5"
           >
             <span className="truncate text-sm text-ink/80">{r.email}</span>
-            <span className="shrink-0 text-[10px] uppercase tracking-widest text-ink/40">
+            <span className="shrink-0 text-[10px] uppercase tracking-widest text-ink/70">
               {r.tier} · {new Date(r.created_at).toLocaleDateString()}
             </span>
             <button
               onClick={() => remove(r.email)}
               aria-label={`Remove ${r.email}`}
-              className="shrink-0 rounded-sm p-1.5 text-ink/40 hover:bg-red-500/10 hover:text-red-500"
+              className="shrink-0 rounded-sm p-1.5 text-ink/70 hover:bg-red-500/10 hover:text-red-500"
             >
               <Trash2 size={14} />
             </button>
           </div>
         ))}
         {rows.length === 0 && (
-          <p className="py-10 text-center text-sm text-ink/50">
+          <p className="py-10 text-center text-sm text-ink/70">
             No signups yet.
           </p>
         )}
@@ -843,7 +840,7 @@ function SettingsPanel({ initial }: { initial: SiteSettings }) {
   return (
     <section className="mt-16 border-t border-ink/10 pt-10">
       <h2 className="font-display font-bold text-2xl text-ink">Contact &amp; social</h2>
-      <p className="mt-1 text-xs text-ink/50">
+      <p className="mt-1 text-xs text-ink/70">
         Shown in the footer and on the Contact page. Social icons stay hidden
         until you add a real profile link. For the map, open your studio's pin in
         Google Maps, tap Share, and paste the link — leave it empty to hide the map.
@@ -856,7 +853,7 @@ function SettingsPanel({ initial }: { initial: SiteSettings }) {
               value={form[key] ?? ""}
               onChange={(e) => update(key, e.target.value)}
               placeholder={placeholder}
-              className="w-full border-b border-ink/20 bg-transparent py-2 text-ink placeholder:text-ink/30 focus:border-gold focus:outline-none"
+              className="w-full border-b border-ink/20 bg-transparent py-2 text-ink placeholder:text-ink/60 focus:border-gold focus:outline-none"
             />
           </Field>
         ))}
@@ -1062,7 +1059,7 @@ function ArtworkEditor({
           <h2 className="font-display font-bold text-2xl text-ink">
             {draft.id ? "Edit artwork" : "New artwork"}
           </h2>
-          <button type="button" onClick={onClose} className="text-ink/50 hover:text-ink">
+          <button type="button" onClick={onClose} className="text-ink/70 hover:text-ink">
             <X size={20} />
           </button>
         </div>
@@ -1087,7 +1084,7 @@ function ArtworkEditor({
               {imagePreview ? (
                 <img src={imagePreview} alt="" className="h-full w-full object-cover" />
               ) : (
-                <span className="flex h-full items-center justify-center text-xs text-ink/50">
+                <span className="flex h-full items-center justify-center text-xs text-ink/70">
                   {busy ? "Uploading…" : "Upload image"}
                 </span>
               )}
@@ -1113,7 +1110,7 @@ function ArtworkEditor({
               {beforePreview ? (
                 <img src={beforePreview} alt="" className="h-full w-full object-cover" />
               ) : (
-                <span className="flex h-full items-center justify-center px-2 text-center text-[11px] leading-tight text-ink/50">
+                <span className="flex h-full items-center justify-center px-2 text-center text-[11px] leading-tight text-ink/70">
                   Before photo
                   <br />
                   (the bare wall)
@@ -1127,7 +1124,7 @@ function ArtworkEditor({
                   update("beforeImage", null);
                   setBeforePreview("");
                 }}
-                className="mt-1 w-full text-[11px] text-ink/50 hover:text-red-500"
+                className="mt-1 w-full text-[11px] text-ink/70 hover:text-red-500"
               >
                 Remove before photo
               </button>
@@ -1204,9 +1201,9 @@ function ArtworkEditor({
                 onChange={(e) => update("widthCm", e.target.value === "" ? null : Number(e.target.value))}
                 placeholder="W"
                 aria-label="Width in cm"
-                className="w-full border-b border-ink/20 bg-transparent py-2 text-ink placeholder:text-ink/30 focus:border-gold focus:outline-none"
+                className="w-full border-b border-ink/20 bg-transparent py-2 text-ink placeholder:text-ink/60 focus:border-gold focus:outline-none"
               />
-              <span className="text-ink/40">×</span>
+              <span className="text-ink/70">×</span>
               <input
                 type="number"
                 min="0"
@@ -1215,7 +1212,7 @@ function ArtworkEditor({
                 onChange={(e) => update("heightCm", e.target.value === "" ? null : Number(e.target.value))}
                 placeholder="H"
                 aria-label="Height in cm"
-                className="w-full border-b border-ink/20 bg-transparent py-2 text-ink placeholder:text-ink/30 focus:border-gold focus:outline-none"
+                className="w-full border-b border-ink/20 bg-transparent py-2 text-ink placeholder:text-ink/60 focus:border-gold focus:outline-none"
               />
             </div>
           </Field>
@@ -1232,7 +1229,7 @@ function ArtworkEditor({
                 )
               }
               placeholder={form.status === "available" ? "Required for sale" : "Optional — not shown"}
-              className="w-full border-b border-ink/20 bg-transparent py-2 text-ink placeholder:text-ink/30 focus:border-gold focus:outline-none"
+              className="w-full border-b border-ink/20 bg-transparent py-2 text-ink placeholder:text-ink/60 focus:border-gold focus:outline-none"
             />
           </Field>
           <Field label="Currency">
@@ -1294,7 +1291,7 @@ function Field({
 }) {
   return (
     <label className="block">
-      <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-ink/60">
+      <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-ink/70">
         {label}
         {required && <span className="text-gold"> *</span>}
       </span>

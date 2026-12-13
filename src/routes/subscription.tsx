@@ -92,7 +92,7 @@ function Subscription() {
               key={p.name}
               className="flex flex-col border-b border-ink/15 py-8 text-ink md:px-8 md:first:pl-0"
             >
-              <span className="text-sm text-ink/60">
+              <span className="text-sm text-ink/70">
                 {t(p.tag)}
               </span>
               <h2 className="mt-3 font-display text-3xl md:text-4xl">
@@ -106,7 +106,7 @@ function Subscription() {
               <ul className="mt-6 space-y-2.5 text-[15px] text-ink/80">
                 {p.features.map((f) => (
                   <li key={f} className="flex items-start gap-3">
-                    <Check size={16} className="mt-0.5 shrink-0 text-ink/60" />
+                    <Check size={16} className="mt-0.5 shrink-0 text-ink/70" />
                     <span>{t(f)}</span>
                   </li>
                 ))}
@@ -137,7 +137,7 @@ function Subscription() {
             <h2 className="font-display text-4xl text-ink md:text-5xl">
               {t("Join the list")}
             </h2>
-            <p className="mt-4 text-ink/60">
+            <p className="mt-4 text-ink/70">
               {t("We only send email when there's something worth showing. Unsubscribe any time.")}
             </p>
           </div>
@@ -161,7 +161,7 @@ function Subscription() {
             </div>
 
             <label className="block">
-              <span className="text-sm font-medium text-ink/60">
+              <span className="text-sm font-medium text-ink/70">
                 {t("Email")}
               </span>
               <input
@@ -171,7 +171,7 @@ function Subscription() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder={t("you@example.com")}
-                className="mt-2 w-full border-b border-ink/40 bg-transparent py-3 text-ink placeholder:text-ink/45 focus:border-ink focus:outline-none"
+                className="mt-2 w-full border-b border-ink/40 bg-transparent py-3 text-ink placeholder:text-ink/60 focus:border-ink focus:outline-none"
               />
             </label>
 

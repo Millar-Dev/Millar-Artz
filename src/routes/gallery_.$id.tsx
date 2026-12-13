@@ -1,6 +1,9 @@
 import { createFileRoute, Link, notFound, redirect } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { ArrowLeft, ArrowRight, Check, Link2, MessageCircle, Share2 } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, Frame, Link2, Maximize2, MessageCircle, Share2 } from "lucide-react";
+import { ZoomViewer } from "@/components/site/ZoomViewer";
+import { ViewInYourSpace } from "@/components/site/ViewInYourSpace";
+import { SaveButton } from "@/components/site/Editorial";
 import { Layout } from "@/components/site/Layout";
 import { StatusPill } from "@/components/site/StatusPill";
 import { CurrencySelect, RateNote, useCurrency } from "@/components/site/CurrencyProvider";
@@ -100,11 +103,14 @@ function ArtworkPage() {
   const { price } = useCurrency();
   // Only a piece that can be bought shows a price.
   const view = a.status === "available" && a.price != null ? price(a.price, a.currency) : null;
+  const [zooming, setZooming] = useState(false);
+  const [placing, setPlacing] = useState(false);
+  const altText = t("{title} — {medium} by Miller S.K.", { title: a.title, medium: t(a.medium).trim() });
 
   return (
     <Layout>
       <section className="mx-auto w-full max-w-[90rem] px-4 md:px-8 pb-14 pt-10 md:pb-20 md:pt-14">
-        <nav aria-label="Breadcrumb" className="text-sm font-semibold text-ink/60">
+        <nav aria-label="Breadcrumb" className="text-sm font-semibold text-ink/70">
           <Link to="/gallery" className="hover:text-ink">
             {t("Gallery")}
           </Link>
@@ -126,14 +132,35 @@ function ArtworkPage() {
                 aspectRatio={a.widthCm && a.heightCm ? a.widthCm / a.heightCm : undefined}
               />
             ) : (
-              <div className="gradient-stroke p-px">
+              // Tap the painting to see it full screen and zoom in.
+              <button
+                type="button"
+                onClick={() => setZooming(true)}
+                className="group relative block w-full cursor-zoom-in bg-paper"
+                aria-label={t("View full screen and zoom")}
+              >
                 <img
                   src={a.image}
                   srcSet={srcSetFor(a.image, [480, 720, 960, 1280], 82)}
                   sizes="(min-width: 1024px) 58vw, 100vw"
-                  alt={t("{title} — {medium} by Miller S.K.", { title: a.title, medium: t(a.medium).trim() })}
-                  className="block w-full bg-paper object-contain"
+                  alt={altText}
+                  className="mx-auto block max-h-[85svh] w-auto max-w-full object-contain"
                 />
+                <span className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 bg-canvas/90 px-2.5 py-1.5 text-sm text-ink">
+                  <Maximize2 size={14} /> {t("Zoom")}
+                </span>
+              </button>
+            )}
+            {a.category !== "mural" && (
+              <div className="mt-4 flex flex-wrap gap-3">
+                <button
+                  type="button"
+                  onClick={() => setPlacing(true)}
+                  className="inline-flex items-center gap-2 border border-ink/30 px-4 py-3 text-[15px] text-ink transition-colors hover:border-ink"
+                >
+                  <Frame size={16} /> {t("View in your space")}
+                </button>
+                <SaveButton id={a.id} title={t(a.title)} variant="label" />
               </div>
             )}
             {a.category === "mural" && (
@@ -148,13 +175,13 @@ function ArtworkPage() {
 
           <div className="lg:col-span-5">
             <div className="lg:sticky lg:top-28">
-              <p className="text-sm text-ink/60">
+              <p className="text-sm text-ink/70">
                 {t(a.categoryLabel)}
               </p>
               <h1 className="mt-3 font-display text-4xl italic leading-tight text-ink md:text-5xl">
                 {a.title}
               </h1>
-              <p className="mt-2 text-sm text-ink/60">{t("by Miller S.K., Arusha, Tanzania")}</p>
+              <p className="mt-2 text-sm text-ink/70">{t("by Miller S.K., Arusha, Tanzania")}</p>
 
               {a.description && (
                 <p className="mt-6 text-base leading-relaxed text-ink/75">
@@ -172,13 +199,13 @@ function ArtworkPage() {
                 )}
                 <Row label={t("Year")} value={String(a.year)} />
                 <div className="flex items-center justify-between border-t border-ink/15 pt-3">
-                  <dt className="text-sm text-ink/60">{t("Status")}</dt>
+                  <dt className="text-sm text-ink/70">{t("Status")}</dt>
                   <dd>
                     <StatusPill status={a.status} />
                   </dd>
                 </div>
                 <div className="flex items-start justify-between border-t border-ink/15 pt-3">
-                  <dt className="text-sm text-ink/60">{t("Price")}</dt>
+                  <dt className="text-sm text-ink/70">{t("Price")}</dt>
                   <dd className="text-right">
                     {!view ? (
                       <span className="text-lg font-medium text-ink">
@@ -191,7 +218,7 @@ function ArtworkPage() {
                           {view.display}
                         </span>
                         {view.approximate && (
-                          <span className="block text-xs text-ink/60">{view.original}</span>
+                          <span className="block text-xs text-ink/70">{view.original}</span>
                         )}
                       </>
                     )}
@@ -271,7 +298,7 @@ function ArtworkPage() {
             <h2 className="font-display text-2xl text-ink md:text-3xl">
               {t("Available now")}
             </h2>
-            <p className="mt-2 text-sm text-ink/60">
+            <p className="mt-2 text-sm text-ink/70">
               {t("This one isn't for sale — these are, and they come from the same hand.")}
             </p>
             <div className="mt-8 grid grid-cols-2 gap-5 lg:grid-cols-3">
@@ -324,13 +351,26 @@ function ArtworkPage() {
                     />
                   </div>
                   <p className="mt-3 truncate font-display text-base italic text-ink">{r.title}</p>
-                  <p className="truncate text-xs text-ink/60">{t(r.categoryLabel)}</p>
+                  <p className="truncate text-xs text-ink/70">{t(r.categoryLabel)}</p>
                 </Link>
               ))}
             </div>
           </div>
         </section>
       )}
+      {zooming && (
+        <ZoomViewer
+          src={a.image}
+          alt={altText}
+          caption={
+            <>
+              <em className="font-display text-base">{t(a.title)}</em>, {a.year}
+            </>
+          }
+          onClose={() => setZooming(false)}
+        />
+      )}
+      {placing && <ViewInYourSpace artwork={a} alternatives={[...availableNow, ...related]} onClose={() => setPlacing(false)} />}
     </Layout>
   );
 }
@@ -338,7 +378,7 @@ function ArtworkPage() {
 function Row({ label, value }: { label: string; value: string }) {
   return (
     <div className="flex justify-between gap-4 border-t border-ink/15 pt-3">
-      <dt className="text-sm text-ink/60">{label}</dt>
+      <dt className="text-sm text-ink/70">{label}</dt>
       <dd className="text-right">{value}</dd>
     </div>
   );

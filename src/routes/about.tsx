@@ -134,10 +134,10 @@ function About() {
               className="aspect-[4/5] w-full object-cover"
             />
             <div className="mt-4 flex items-center justify-between">
-              <p className="text-sm font-semibold text-ink/60">
+              <p className="text-sm font-semibold text-ink/70">
                 {t(portrait.caption ?? "")}
               </p>
-              <BrandMark className="h-8 w-auto shrink-0 text-ink/60" title="" />
+              <BrandMark className="h-8 w-auto shrink-0 text-ink/70" title="" />
             </div>
           </div>
         </div>
@@ -251,14 +251,14 @@ function About() {
                     />
                   </div>
                   {studio.caption && (
-                    <figcaption className="mt-3 text-xs text-ink/60">
+                    <figcaption className="mt-3 text-xs text-ink/70">
                       {studio.caption}
                     </figcaption>
                   )}
                 </figure>
               ) : (
                 <div className="flex aspect-[4/3] items-center justify-center border border-dashed border-ink/20 bg-paper/50 p-8 text-center">
-                  <p className="max-w-xs text-sm text-ink/60">
+                  <p className="max-w-xs text-sm text-ink/70">
                     {t("A photograph of the studio goes here — upload one in the Studio under “Studio photo”.")}
                   </p>
                 </div>
@@ -311,7 +311,7 @@ function About() {
                 <h3 className="mt-4 font-display text-2xl text-ink">
                   {t(v.title)}
                 </h3>
-                <p className="mt-3 text-sm leading-relaxed text-ink/60">
+                <p className="mt-3 text-sm leading-relaxed text-ink/70">
                   {t(v.body)}
                 </p>
               </div>
@@ -418,7 +418,7 @@ function About() {
                       <blockquote className="font-display text-xl italic leading-snug text-ink">
                         “{q.quote.trim()}”
                       </blockquote>
-                      <figcaption className="mt-4 text-sm text-ink/60">
+                      <figcaption className="mt-4 text-sm text-ink/70">
                         {q.name}
                         {q.place ? `, ${q.place}` : ""}
                         {q.artwork_id && (
@@ -444,7 +444,7 @@ function About() {
                   {collectors.map((c: AboutEntryRow) => (
                     <li key={c.id}>
                       {c.name}
-                      {c.place && <span className="text-ink/60"> · {c.place}</span>}
+                      {c.place && <span className="text-ink/70"> · {c.place}</span>}
                     </li>
                   ))}
                 </ul>
@@ -467,8 +467,7 @@ function About() {
               {t("Browse gallery")}
             </Link>
             <Link
-              to="/contact"
-              search={{ type: "commission" }}
+              to="/commissions"
               className="border border-ink px-8 py-4 text-[15px] font-medium text-ink hover:bg-ink hover:text-canvas"
             >
               {t("Start a commission")}

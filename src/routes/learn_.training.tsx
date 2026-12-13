@@ -53,7 +53,7 @@ function Training() {
         <div className="mx-auto w-full max-w-[90rem] px-4 md:px-8">
           <Link
             to="/learn"
-            className="text-sm font-semibold text-ink/60 hover:text-ink"
+            className="text-sm font-semibold text-ink/70 hover:text-ink"
           >
             {t("Learn")}
           </Link>
@@ -93,7 +93,7 @@ function Training() {
                         .filter(([, v]) => v)
                         .map(([label, value]) => (
                           <div key={label} className="flex flex-wrap justify-between gap-x-4 border-t border-ink/15 pt-2">
-                            <dt className="text-sm text-ink/60">{label}</dt>
+                            <dt className="text-sm text-ink/70">{label}</dt>
                             <dd className="text-right text-ink/80">{value}</dd>
                           </div>
                         ))}
@@ -117,7 +117,7 @@ function Training() {
               <p className="font-display text-2xl text-ink/75">
                 {t("Classes are arranged directly for now.")}
               </p>
-              <p className="mt-3 text-sm leading-relaxed text-ink/60">
+              <p className="mt-3 text-sm leading-relaxed text-ink/70">
                 {t("Tell the studio what you'd like to learn, your level and when you're free, and you'll get the days, the place and the cost by reply.")}
               </p>
               <div className="mt-8 flex flex-wrap justify-center gap-3">

@@ -37,7 +37,7 @@ export function ReviewLink({
       <p className="font-display text-sm text-ink">
         {t("Have we worked together?")}
       </p>
-      <p className="mt-1 text-xs leading-relaxed text-ink/60">
+      <p className="mt-1 text-xs leading-relaxed text-ink/70">
         {t("A few words on Google help other people in Arusha — and further afield — find the studio.")}
       </p>
       <a

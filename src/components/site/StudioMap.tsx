@@ -66,7 +66,7 @@ export function StudioMap({
         <div>
           <p className="font-display text-sm text-ink">{t("The studio")}</p>
           {settings.location && (
-            <p className="mt-1 text-xs text-ink/60">{settings.location}</p>
+            <p className="mt-1 text-xs text-ink/70">{settings.location}</p>
           )}
         </div>
         {actions}

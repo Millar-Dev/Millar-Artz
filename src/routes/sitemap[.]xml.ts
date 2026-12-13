@@ -52,6 +52,10 @@ export const Route = createFileRoute("/sitemap.xml")({
               .flatMap((a) => [a.image_path, a.before_image_path])
               .filter((u): u is string => Boolean(u)),
           },
+          { path: "/commissions", changefreq: "monthly", priority: "0.8" },
+          { path: "/journal", changefreq: "weekly", priority: "0.6" },
+          { path: "/collectors", changefreq: "monthly", priority: "0.5" },
+          { path: "/accessibility", changefreq: "yearly", priority: "0.3" },
           { path: "/about", changefreq: "monthly", priority: "0.7" },
           { path: "/contact", changefreq: "monthly", priority: "0.7" },
           { path: "/faq", changefreq: "monthly", priority: "0.6" },

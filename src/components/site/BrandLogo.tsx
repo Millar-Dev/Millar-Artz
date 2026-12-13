@@ -14,7 +14,7 @@
  * accent never straddles the arch's edge onto whatever the mark is placed on.
  *
  * THE WORDMARK is set type, not a logotype — Space Grotesk Bold, with ARTZ in
- * the accent red at the end of the word — so it is composed here in HTML rather than
+ * muted berry at the end of the word — so it is composed here in HTML rather than
  * traced, and always matches the loaded webfont.
  */
 
@@ -43,12 +43,12 @@ interface MarkProps {
 
 /**
  * The arch alone. Body takes `currentColor`, so it inverts correctly between
- * the white page and the black band without a second asset.
+ * the ivory page and the plum-ink band without a second asset.
  */
 export function BrandMark({
   className,
-  accent = "var(--brand-accent, #B4232A)",
-  ground = "var(--brand-ground, #FFFFFF)",
+  accent = "var(--brand-accent, #8A3350)",
+  ground = "var(--brand-ground, #F7F3EA)",
   title = "MillerArtz",
   children,
 }: MarkProps) {
@@ -90,8 +90,8 @@ export function ArchWindow({
   src,
   alt,
   className,
-  accent = "var(--brand-accent, #B4232A)",
-  ground = "var(--brand-ground, #FFFFFF)",
+  accent = "var(--brand-accent, #8A3350)",
+  ground = "var(--brand-ground, #F7F3EA)",
 }: {
   src: string;
   alt: string;

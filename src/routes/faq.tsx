@@ -140,7 +140,7 @@ function Faq() {
               {t("Ask directly — no obligation, and no pressure to commit to anything.")}
             </p>
           </div>
-          <Link to="/contact" search={{ type: "commission" }} className={btnPrimary}>
+          <Link to="/contact" className={btnPrimary}>
             {t("Get in touch")}
           </Link>
         </div>
@@ -166,7 +166,7 @@ function FaqItem({ question, answer, id }: { question: string; answer: string; i
         <span className="text-[17px] text-ink">{question}</span>
         <ChevronDown
           size={18}
-          className="shrink-0 text-ink/60 transition-transform group-open:rotate-180"
+          className="shrink-0 text-ink/70 transition-transform group-open:rotate-180"
         />
       </summary>
       <p className="max-w-2xl pb-6 text-[15px] leading-relaxed text-ink/75">{answer}</p>

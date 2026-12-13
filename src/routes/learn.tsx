@@ -86,7 +86,7 @@ function Learn() {
             <Link
               to="/learn"
               className={`border px-4 py-2 text-sm font-medium transition-colors ${
-                discipline ? "border-ink/15 text-ink/60 hover:text-ink" : "border-ink bg-ink text-canvas"
+                discipline ? "border-ink/15 text-ink/70 hover:text-ink" : "border-ink bg-ink text-canvas"
               }`}
             >
               {t("All lessons")}
@@ -99,7 +99,7 @@ function Learn() {
                 className={`border px-4 py-2 text-sm font-medium transition-colors ${
                   discipline === d.id
                     ? "border-ink bg-ink text-canvas"
-                    : "border-ink/15 text-ink/60 hover:text-ink"
+                    : "border-ink/15 text-ink/70 hover:text-ink"
                 }`}
               >
                 {t(d.label)}

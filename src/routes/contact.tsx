@@ -335,7 +335,7 @@ function Contact() {
                     ))}
                   </select>
                   <CurrencySelect className="mt-3" />
-                  <RateNote className="mt-2 text-ink/60" />
+                  <RateNote className="mt-2 text-ink/70" />
                 </Field>
                 <Field label={t("Timeline")}>
                   <select
@@ -369,7 +369,7 @@ function Contact() {
                   onChange={(e) => update("message", e.target.value)}
                   maxLength={2000}
                   placeholder={t("Describe the piece you're imagining, or attach reference photos when you follow up by email or WhatsApp.")}
-                  className="w-full resize-none border-b border-ink/20 bg-transparent py-2 text-ink placeholder:text-ink/55 focus:border-gold focus:outline-none"
+                  className="w-full resize-none border-b border-ink/20 bg-transparent py-2 text-ink placeholder:text-ink/60 focus:border-gold focus:outline-none"
                 />
               </Field>
 
@@ -425,7 +425,7 @@ function Field({
 }) {
   return (
     <label className="block">
-      <span className="text-sm font-medium text-ink/60">
+      <span className="text-sm font-medium text-ink/70">
         {label}
         {required && <span className="text-gold"> *</span>}
       </span>

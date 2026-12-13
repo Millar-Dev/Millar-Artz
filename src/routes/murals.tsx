@@ -92,7 +92,7 @@ function Murals() {
         <div className="relative mx-auto w-full max-w-[90rem] px-4 md:px-8">
           <Link
             to="/paintings"
-            className="text-sm font-semibold text-ink/60 hover:text-ink"
+            className="text-sm font-semibold text-ink/70 hover:text-ink"
           >
             {t("Paintings")}
           </Link>
@@ -104,8 +104,8 @@ function Murals() {
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link
-              to="/contact"
-              search={{ type: "Mural" }}
+              to="/commissions"
+              search={{ type: "mural-home" }}
               className="inline-flex items-center gap-2 bg-gold px-7 py-3.5 text-[15px] font-medium text-on-gold hover:bg-gold-soft"
             >
               {t("Commission a mural")}
@@ -127,7 +127,7 @@ function Murals() {
       <section className="border-t border-ink/15 py-10 md:py-16">
         <div className="mx-auto w-full max-w-[90rem] space-y-16 px-4 md:space-y-24 md:px-8">
           {murals.length === 0 ? (
-            <p className="py-16 font-display text-2xl text-ink/60">
+            <p className="py-16 font-display text-2xl text-ink/70">
               {t("Photographs of the walls are on their way.")}
             </p>
           ) : (
@@ -170,21 +170,21 @@ function Murals() {
                           {m.title}
                         </Link>
                       </h2>
-                      <p className="mt-2 flex flex-wrap items-center gap-x-5 gap-y-1 text-sm text-ink/60">
+                      <p className="mt-2 flex flex-wrap items-center gap-x-5 gap-y-1 text-sm text-ink/70">
                         <span className="inline-flex items-center gap-2">
-                          <MapPin size={14} className="text-ink/60" />
+                          <MapPin size={14} className="text-ink/70" />
                           {t(m.medium)}
                         </span>
                         {wallSize(m, t) && (
                           <span className="inline-flex items-center gap-2">
-                            <Ruler size={14} className="text-ink/60" />
+                            <Ruler size={14} className="text-ink/70" />
                             {wallSize(m, t)}
                           </span>
                         )}
                         <span>{m.year}</span>
                       </p>
                     </div>
-                    <span className="shrink-0 text-sm text-ink/60">{t("Past commission")}</span>
+                    <span className="shrink-0 text-sm text-ink/70">{t("Past commission")}</span>
                   </div>
 
                   {m.description && (
@@ -223,8 +223,8 @@ function Murals() {
           <div>
           <h2 className="font-display text-3xl text-ink md:text-[2.5rem]">{t("How a mural happens")}</h2>
           <Link
-            to="/contact"
-            search={{ type: "Mural" }}
+            to="/commissions"
+            search={{ type: "mural-home" }}
             className="mt-8 inline-block bg-gold px-8 py-3.5 text-[15px] font-medium text-on-gold hover:bg-gold-soft"
           >
             {t("Tell us about your wall")}
