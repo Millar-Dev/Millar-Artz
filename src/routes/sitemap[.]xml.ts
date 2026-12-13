@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { guidePath, guides } from "@/lib/data/guides";
 import type {} from "@tanstack/react-start";
 import { disciplines } from "@/lib/gallery-data";
 import { listArtworks } from "@/lib/data/artworks";
@@ -7,7 +8,11 @@ import { artworkPath, SITE_URL } from "@/lib/seo";
 import { LANGS, localizePath } from "@/lib/i18n";
 
 const escapeXml = (v: string) =>
-  v.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  v
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
 
 /** Sitemaps require fully-qualified absolute URLs — relative <loc> values are
  *  rejected by search engines. Built from SITE_URL rather than the request so
@@ -18,7 +23,8 @@ interface SitemapEntry {
   path: string;
   /** Image URLs on the page, so the work can surface in Google Images. */
   images?: string[];
-  changefreq?: "always" | "hourly" | "daily" | "weekly" | "monthly" | "yearly" | "never";
+  changefreq?:
+    "always" | "hourly" | "daily" | "weekly" | "monthly" | "yearly" | "never";
   priority?: string;
 }
 
@@ -29,7 +35,10 @@ export const Route = createFileRoute("/sitemap.xml")({
         const BASE_URL = SITE_URL;
         // The archive's images, attached to the pages that show them. People
         // searching for "Tanzanian painting" often start in image search.
-        const [artworks, lessons] = await Promise.all([listArtworks(), listLearnPosts()]);
+        const [artworks, lessons] = await Promise.all([
+          listArtworks(),
+          listLearnPosts(),
+        ]);
         const artworkImages = artworks
           .map((a) => a.image_path)
           .filter((u): u is string => Boolean(u))
@@ -42,7 +51,12 @@ export const Route = createFileRoute("/sitemap.xml")({
             changefreq: "weekly" as const,
             priority: d.status === "live" ? "0.9" : "0.8",
           })),
-          { path: "/gallery", changefreq: "weekly", priority: "0.8", images: artworkImages },
+          {
+            path: "/gallery",
+            changefreq: "weekly",
+            priority: "0.8",
+            images: artworkImages,
+          },
           {
             path: "/murals",
             changefreq: "monthly",
@@ -61,6 +75,22 @@ export const Route = createFileRoute("/sitemap.xml")({
           { path: "/contact", changefreq: "monthly", priority: "0.7" },
           { path: "/faq", changefreq: "monthly", priority: "0.6" },
           { path: "/easelbook", changefreq: "weekly", priority: "0.9" },
+          { path: "/tools", changefreq: "monthly", priority: "0.8" },
+          {
+            path: "/tools/commission-price-calculator",
+            changefreq: "monthly",
+            priority: "0.8",
+          },
+          {
+            path: "/tools/mural-price-calculator",
+            changefreq: "monthly",
+            priority: "0.8",
+          },
+          ...guides.map((g) => ({
+            path: guidePath(g.slug),
+            changefreq: "monthly" as const,
+            priority: "0.7",
+          })),
           { path: "/learn", changefreq: "monthly", priority: "0.7" },
           { path: "/learn/training", changefreq: "monthly", priority: "0.6" },
           ...lessons.map((l) => ({
@@ -95,10 +125,13 @@ export const Route = createFileRoute("/sitemap.xml")({
               `  <url>`,
               `    <loc>${BASE_URL}${localizePath(e.path, l.code)}</loc>`,
               ...alternates,
-              e.changefreq ? `    <changefreq>${e.changefreq}</changefreq>` : null,
+              e.changefreq
+                ? `    <changefreq>${e.changefreq}</changefreq>`
+                : null,
               e.priority ? `    <priority>${e.priority}</priority>` : null,
               ...(l.code === "en" ? (e.images ?? []) : []).map(
-                (src) => `    <image:image><image:loc>${escapeXml(src)}</image:loc></image:image>`,
+                (src) =>
+                  `    <image:image><image:loc>${escapeXml(src)}</image:loc></image:image>`,
               ),
               `  </url>`,
             ]

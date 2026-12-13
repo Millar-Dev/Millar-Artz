@@ -21,6 +21,7 @@ import { Route as DownloadRouteImport } from './routes/download'
 import { Route as EaselbookRouteImport } from './routes/easelbook'
 import { Route as FaqRouteImport } from './routes/faq'
 import { Route as GalleryRouteImport } from './routes/gallery'
+import { Route as GuidesRouteImport } from './routes/guides'
 import { Route as JournalRouteImport } from './routes/journal'
 import { Route as LearnRouteImport } from './routes/learn'
 import { Route as MuralsRouteImport } from './routes/murals'
@@ -30,12 +31,16 @@ import { Route as SculptingRouteImport } from './routes/sculpting'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as StudioRouteImport } from './routes/studio'
 import { Route as SubscriptionRouteImport } from './routes/subscription'
+import { Route as ToolsRouteImport } from './routes/tools'
 import { Route as VerifyRouteImport } from './routes/verify'
 import { Route as GalleryIdRouteImport } from './routes/gallery_.$id'
+import { Route as GuidesSlugRouteImport } from './routes/guides_.$slug'
 import { Route as LearnSlugRouteImport } from './routes/learn_.$slug'
 import { Route as LearnTrainingRouteImport } from './routes/learn_.training'
 import { Route as StudioClientsRouteImport } from './routes/studio_.clients'
 import { Route as StudioCommissionsRouteImport } from './routes/studio_.commissions'
+import { Route as ToolsCommissionPriceCalculatorRouteImport } from './routes/tools_.commission-price-calculator'
+import { Route as ToolsMuralPriceCalculatorRouteImport } from './routes/tools_.mural-price-calculator'
 import { Route as StudioCertificateNumberRouteImport } from './routes/studio_.certificate.$number'
 
 const IndexRoute = IndexRouteImport.update({
@@ -98,6 +103,11 @@ const GalleryRoute = GalleryRouteImport.update({
   path: '/gallery',
   getParentRoute: () => rootRouteImport,
 } as any)
+const GuidesRoute = GuidesRouteImport.update({
+  id: '/guides',
+  path: '/guides',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const JournalRoute = JournalRouteImport.update({
   id: '/journal',
   path: '/journal',
@@ -143,6 +153,11 @@ const SubscriptionRoute = SubscriptionRouteImport.update({
   path: '/subscription',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ToolsRoute = ToolsRouteImport.update({
+  id: '/tools',
+  path: '/tools',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const VerifyRoute = VerifyRouteImport.update({
   id: '/verify',
   path: '/verify',
@@ -151,6 +166,11 @@ const VerifyRoute = VerifyRouteImport.update({
 const GalleryIdRoute = GalleryIdRouteImport.update({
   id: '/gallery_/$id',
   path: '/gallery/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GuidesSlugRoute = GuidesSlugRouteImport.update({
+  id: '/guides_/$slug',
+  path: '/guides/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LearnSlugRoute = LearnSlugRouteImport.update({
@@ -173,6 +193,18 @@ const StudioCommissionsRoute = StudioCommissionsRouteImport.update({
   path: '/studio/commissions',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ToolsCommissionPriceCalculatorRoute =
+  ToolsCommissionPriceCalculatorRouteImport.update({
+    id: '/tools_/commission-price-calculator',
+    path: '/tools/commission-price-calculator',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ToolsMuralPriceCalculatorRoute =
+  ToolsMuralPriceCalculatorRouteImport.update({
+    id: '/tools_/mural-price-calculator',
+    path: '/tools/mural-price-calculator',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const StudioCertificateNumberRoute = StudioCertificateNumberRouteImport.update({
   id: '/studio_/certificate/$number',
   path: '/studio/certificate/$number',
@@ -192,6 +224,7 @@ export interface FileRoutesByFullPath {
   '/easelbook': typeof EaselbookRoute
   '/faq': typeof FaqRoute
   '/gallery': typeof GalleryRoute
+  '/guides': typeof GuidesRoute
   '/journal': typeof JournalRoute
   '/learn': typeof LearnRoute
   '/murals': typeof MuralsRoute
@@ -201,12 +234,16 @@ export interface FileRoutesByFullPath {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/studio': typeof StudioRoute
   '/subscription': typeof SubscriptionRoute
+  '/tools': typeof ToolsRoute
   '/verify': typeof VerifyRoute
   '/gallery/$id': typeof GalleryIdRoute
+  '/guides/$slug': typeof GuidesSlugRoute
   '/learn/$slug': typeof LearnSlugRoute
   '/learn/training': typeof LearnTrainingRoute
   '/studio/clients': typeof StudioClientsRoute
   '/studio/commissions': typeof StudioCommissionsRoute
+  '/tools/commission-price-calculator': typeof ToolsCommissionPriceCalculatorRoute
+  '/tools/mural-price-calculator': typeof ToolsMuralPriceCalculatorRoute
   '/studio/certificate/$number': typeof StudioCertificateNumberRoute
 }
 export interface FileRoutesByTo {
@@ -222,6 +259,7 @@ export interface FileRoutesByTo {
   '/easelbook': typeof EaselbookRoute
   '/faq': typeof FaqRoute
   '/gallery': typeof GalleryRoute
+  '/guides': typeof GuidesRoute
   '/journal': typeof JournalRoute
   '/learn': typeof LearnRoute
   '/murals': typeof MuralsRoute
@@ -231,12 +269,16 @@ export interface FileRoutesByTo {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/studio': typeof StudioRoute
   '/subscription': typeof SubscriptionRoute
+  '/tools': typeof ToolsRoute
   '/verify': typeof VerifyRoute
   '/gallery/$id': typeof GalleryIdRoute
+  '/guides/$slug': typeof GuidesSlugRoute
   '/learn/$slug': typeof LearnSlugRoute
   '/learn/training': typeof LearnTrainingRoute
   '/studio/clients': typeof StudioClientsRoute
   '/studio/commissions': typeof StudioCommissionsRoute
+  '/tools/commission-price-calculator': typeof ToolsCommissionPriceCalculatorRoute
+  '/tools/mural-price-calculator': typeof ToolsMuralPriceCalculatorRoute
   '/studio/certificate/$number': typeof StudioCertificateNumberRoute
 }
 export interface FileRoutesById {
@@ -253,6 +295,7 @@ export interface FileRoutesById {
   '/easelbook': typeof EaselbookRoute
   '/faq': typeof FaqRoute
   '/gallery': typeof GalleryRoute
+  '/guides': typeof GuidesRoute
   '/journal': typeof JournalRoute
   '/learn': typeof LearnRoute
   '/murals': typeof MuralsRoute
@@ -262,12 +305,16 @@ export interface FileRoutesById {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/studio': typeof StudioRoute
   '/subscription': typeof SubscriptionRoute
+  '/tools': typeof ToolsRoute
   '/verify': typeof VerifyRoute
   '/gallery_/$id': typeof GalleryIdRoute
+  '/guides_/$slug': typeof GuidesSlugRoute
   '/learn_/$slug': typeof LearnSlugRoute
   '/learn_/training': typeof LearnTrainingRoute
   '/studio_/clients': typeof StudioClientsRoute
   '/studio_/commissions': typeof StudioCommissionsRoute
+  '/tools_/commission-price-calculator': typeof ToolsCommissionPriceCalculatorRoute
+  '/tools_/mural-price-calculator': typeof ToolsMuralPriceCalculatorRoute
   '/studio_/certificate/$number': typeof StudioCertificateNumberRoute
 }
 export interface FileRouteTypes {
@@ -285,6 +332,7 @@ export interface FileRouteTypes {
     | '/easelbook'
     | '/faq'
     | '/gallery'
+    | '/guides'
     | '/journal'
     | '/learn'
     | '/murals'
@@ -294,12 +342,16 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/studio'
     | '/subscription'
+    | '/tools'
     | '/verify'
     | '/gallery/$id'
+    | '/guides/$slug'
     | '/learn/$slug'
     | '/learn/training'
     | '/studio/clients'
     | '/studio/commissions'
+    | '/tools/commission-price-calculator'
+    | '/tools/mural-price-calculator'
     | '/studio/certificate/$number'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -315,6 +367,7 @@ export interface FileRouteTypes {
     | '/easelbook'
     | '/faq'
     | '/gallery'
+    | '/guides'
     | '/journal'
     | '/learn'
     | '/murals'
@@ -324,12 +377,16 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/studio'
     | '/subscription'
+    | '/tools'
     | '/verify'
     | '/gallery/$id'
+    | '/guides/$slug'
     | '/learn/$slug'
     | '/learn/training'
     | '/studio/clients'
     | '/studio/commissions'
+    | '/tools/commission-price-calculator'
+    | '/tools/mural-price-calculator'
     | '/studio/certificate/$number'
   id:
     | '__root__'
@@ -345,6 +402,7 @@ export interface FileRouteTypes {
     | '/easelbook'
     | '/faq'
     | '/gallery'
+    | '/guides'
     | '/journal'
     | '/learn'
     | '/murals'
@@ -354,12 +412,16 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/studio'
     | '/subscription'
+    | '/tools'
     | '/verify'
     | '/gallery_/$id'
+    | '/guides_/$slug'
     | '/learn_/$slug'
     | '/learn_/training'
     | '/studio_/clients'
     | '/studio_/commissions'
+    | '/tools_/commission-price-calculator'
+    | '/tools_/mural-price-calculator'
     | '/studio_/certificate/$number'
   fileRoutesById: FileRoutesById
 }
@@ -376,6 +438,7 @@ export interface RootRouteChildren {
   EaselbookRoute: typeof EaselbookRoute
   FaqRoute: typeof FaqRoute
   GalleryRoute: typeof GalleryRoute
+  GuidesRoute: typeof GuidesRoute
   JournalRoute: typeof JournalRoute
   LearnRoute: typeof LearnRoute
   MuralsRoute: typeof MuralsRoute
@@ -385,12 +448,16 @@ export interface RootRouteChildren {
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   StudioRoute: typeof StudioRoute
   SubscriptionRoute: typeof SubscriptionRoute
+  ToolsRoute: typeof ToolsRoute
   VerifyRoute: typeof VerifyRoute
   GalleryIdRoute: typeof GalleryIdRoute
+  GuidesSlugRoute: typeof GuidesSlugRoute
   LearnSlugRoute: typeof LearnSlugRoute
   LearnTrainingRoute: typeof LearnTrainingRoute
   StudioClientsRoute: typeof StudioClientsRoute
   StudioCommissionsRoute: typeof StudioCommissionsRoute
+  ToolsCommissionPriceCalculatorRoute: typeof ToolsCommissionPriceCalculatorRoute
+  ToolsMuralPriceCalculatorRoute: typeof ToolsMuralPriceCalculatorRoute
   StudioCertificateNumberRoute: typeof StudioCertificateNumberRoute
 }
 
@@ -480,6 +547,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof GalleryRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/guides': {
+      id: '/guides'
+      path: '/guides'
+      fullPath: '/guides'
+      preLoaderRoute: typeof GuidesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/journal': {
       id: '/journal'
       path: '/journal'
@@ -543,6 +617,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SubscriptionRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/tools': {
+      id: '/tools'
+      path: '/tools'
+      fullPath: '/tools'
+      preLoaderRoute: typeof ToolsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/verify': {
       id: '/verify'
       path: '/verify'
@@ -555,6 +636,13 @@ declare module '@tanstack/react-router' {
       path: '/gallery/$id'
       fullPath: '/gallery/$id'
       preLoaderRoute: typeof GalleryIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/guides_/$slug': {
+      id: '/guides_/$slug'
+      path: '/guides/$slug'
+      fullPath: '/guides/$slug'
+      preLoaderRoute: typeof GuidesSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/learn_/$slug': {
@@ -585,6 +673,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof StudioCommissionsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/tools_/commission-price-calculator': {
+      id: '/tools_/commission-price-calculator'
+      path: '/tools/commission-price-calculator'
+      fullPath: '/tools/commission-price-calculator'
+      preLoaderRoute: typeof ToolsCommissionPriceCalculatorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tools_/mural-price-calculator': {
+      id: '/tools_/mural-price-calculator'
+      path: '/tools/mural-price-calculator'
+      fullPath: '/tools/mural-price-calculator'
+      preLoaderRoute: typeof ToolsMuralPriceCalculatorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/studio_/certificate/$number': {
       id: '/studio_/certificate/$number'
       path: '/studio/certificate/$number'
@@ -608,6 +710,7 @@ const rootRouteChildren: RootRouteChildren = {
   EaselbookRoute: EaselbookRoute,
   FaqRoute: FaqRoute,
   GalleryRoute: GalleryRoute,
+  GuidesRoute: GuidesRoute,
   JournalRoute: JournalRoute,
   LearnRoute: LearnRoute,
   MuralsRoute: MuralsRoute,
@@ -617,12 +720,16 @@ const rootRouteChildren: RootRouteChildren = {
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   StudioRoute: StudioRoute,
   SubscriptionRoute: SubscriptionRoute,
+  ToolsRoute: ToolsRoute,
   VerifyRoute: VerifyRoute,
   GalleryIdRoute: GalleryIdRoute,
+  GuidesSlugRoute: GuidesSlugRoute,
   LearnSlugRoute: LearnSlugRoute,
   LearnTrainingRoute: LearnTrainingRoute,
   StudioClientsRoute: StudioClientsRoute,
   StudioCommissionsRoute: StudioCommissionsRoute,
+  ToolsCommissionPriceCalculatorRoute: ToolsCommissionPriceCalculatorRoute,
+  ToolsMuralPriceCalculatorRoute: ToolsMuralPriceCalculatorRoute,
   StudioCertificateNumberRoute: StudioCertificateNumberRoute,
 }
 export const routeTree = rootRouteImport
