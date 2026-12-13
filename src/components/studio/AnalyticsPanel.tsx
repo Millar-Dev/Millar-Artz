@@ -142,7 +142,7 @@ export function AnalyticsPanel() {
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <h2 className="font-display text-2xl italic text-ink">Visitors</h2>
-          <p className="mt-1 text-xs text-ink/55">
+          <p className="mt-1 text-xs text-ink/70">
             Who is finding the site, how they got here, and what they did. Your
             own visits while signed in are not counted.
           </p>
@@ -158,7 +158,7 @@ export function AnalyticsPanel() {
               onClick={() => setDays(r)}
               aria-pressed={days === r}
               className={`px-3 py-1.5 text-xs font-bold uppercase tracking-[0.12em] transition-colors ${
-                days === r ? "bg-ink text-canvas" : "text-ink/60 hover:text-ink"
+                days === r ? "bg-ink text-canvas" : "text-ink/70 hover:text-ink"
               }`}
             >
               {r} days
@@ -170,19 +170,19 @@ export function AnalyticsPanel() {
       <DeviceToggle />
 
       {!report && loading && (
-        <p className="mt-8 inline-flex items-center gap-2 text-sm text-ink/55">
+        <p className="mt-8 inline-flex items-center gap-2 text-sm text-ink/70">
           <Loader2 size={14} className="animate-spin" /> Loading visitor numbers…
         </p>
       )}
       {failed && !report && (
-        <p className="mt-8 text-sm text-ink/60">
+        <p className="mt-8 text-sm text-ink/70">
           Couldn't load visitor numbers just now. Refresh to try again.
         </p>
       )}
 
       {report?.status === "needs_setup" && <SetupCard />}
       {report?.status === "unavailable" && (
-        <p className="mt-8 text-sm text-ink/60">
+        <p className="mt-8 text-sm text-ink/70">
           The database isn't reachable right now, so visitor numbers can't be shown.
         </p>
       )}
@@ -227,7 +227,7 @@ function Report({ report }: { report: AnalyticsReport }) {
       {nothingYet ? (
         <div className="border border-dashed border-ink/15 p-8 text-center">
           <p className="font-display text-lg text-ink">No visits recorded in the last {days} days yet.</p>
-          <p className="mx-auto mt-2 max-w-md text-sm text-ink/55">
+          <p className="mx-auto mt-2 max-w-md text-sm text-ink/70">
             Counting starts from the moment this was switched on. Share your link on
             Instagram or WhatsApp and the first visitors will appear here within
             seconds.
@@ -312,7 +312,7 @@ function Report({ report }: { report: AnalyticsReport }) {
         </>
       )}
 
-      <p className="text-[11px] leading-relaxed text-ink/45">
+      <p className="text-[11px] leading-relaxed text-ink/70">
         Privacy: no cookies, no IP addresses and nothing visitors type are stored.
         Each visitor is an anonymous code that changes every day, and locations come
         from their internet connection — so there's no way to see a visitor's name,
@@ -346,12 +346,12 @@ function Stat({
   }
   return (
     <div className="bg-paper p-5" title={hint}>
-      <p className="text-xs text-ink/60">{label}</p>
+      <p className="text-xs text-ink/70">{label}</p>
       <p className={`mt-1 font-sans font-semibold text-ink ${hero ? "text-5xl" : "text-3xl"}`}>
         {compact(value)}
       </p>
-      <p className="mt-2 text-[11px] text-ink/55">
-        {delta} <span className="text-ink/40">vs previous {days} days</span>
+      <p className="mt-2 text-[11px] text-ink/70">
+        {delta} <span className="text-ink/70">vs previous {days} days</span>
       </p>
     </div>
   );
@@ -505,7 +505,7 @@ function DailyChart({ daily }: { daily: AnalyticsReport["daily"] }) {
             left: Math.min(Math.max(tipLeft, 70), width - 70),
           }}
         >
-          <p className="whitespace-nowrap text-[11px] text-ink/55">
+          <p className="whitespace-nowrap text-[11px] text-ink/70">
             {dayLabel(a.date, { weekday: "short", day: "numeric", month: "short" })}
           </p>
           <p className="mt-1 flex items-center gap-2 whitespace-nowrap">
@@ -515,21 +515,21 @@ function DailyChart({ daily }: { daily: AnalyticsReport["daily"] }) {
               style={{ background: "var(--chart-mark)" }}
             />
             <span className="text-sm font-semibold text-ink">{a.visitors}</span>
-            <span className="text-[11px] text-ink/55">visitors</span>
+            <span className="text-[11px] text-ink/70">visitors</span>
           </p>
-          <p className="mt-0.5 whitespace-nowrap pl-5 text-[11px] text-ink/55">
+          <p className="mt-0.5 whitespace-nowrap pl-5 text-[11px] text-ink/70">
             {a.pageviews} page views
           </p>
         </div>
       )}
 
       {/* Every value reachable without hovering. */}
-      <details className="mt-3 text-xs text-ink/60">
+      <details className="mt-3 text-xs text-ink/70">
         <summary className="cursor-pointer select-none hover:text-ink">Show as table</summary>
         <div className="mt-2 max-h-56 overflow-auto">
           <table className="w-full text-left tabular-nums">
             <thead>
-              <tr className="text-ink/45">
+              <tr className="text-ink/70">
                 <th className="py-1 font-medium">Day</th>
                 <th className="py-1 text-right font-medium">Visitors</th>
                 <th className="py-1 text-right font-medium">Page views</th>
@@ -575,9 +575,9 @@ function RankList({
   return (
     <div className="border border-ink/10 bg-paper p-5">
       <h3 className="text-[11px] font-bold uppercase tracking-[0.18em] text-ink/70">{title}</h3>
-      {note && <p className="mt-1.5 text-[11px] leading-snug text-ink/45">{note}</p>}
+      {note && <p className="mt-1.5 text-[11px] leading-snug text-ink/70">{note}</p>}
       {rows.length === 0 ? (
-        <p className="mt-4 text-xs text-ink/45">{empty}</p>
+        <p className="mt-4 text-xs text-ink/70">{empty}</p>
       ) : (
         <ul className="mt-4 space-y-3">
           {rows.map((r) => (
@@ -585,12 +585,12 @@ function RankList({
               <div className="flex items-baseline justify-between gap-3 text-sm">
                 <span className="min-w-0 truncate text-ink/80">
                   {r.label}
-                  {r.sub && <span className="ml-1.5 text-xs text-ink/45">{r.sub}</span>}
+                  {r.sub && <span className="ml-1.5 text-xs text-ink/70">{r.sub}</span>}
                 </span>
                 <span className="shrink-0 tabular-nums text-ink">
                   {r.value.toLocaleString("en")}
                   {percent && (
-                    <span className="ml-1.5 text-xs text-ink/45">
+                    <span className="ml-1.5 text-xs text-ink/70">
                       {Math.round((r.value / total) * 100)}%
                     </span>
                   )}
@@ -637,11 +637,11 @@ function Recent({ rows }: { rows: AnalyticsReport["recent"] }) {
               <span className="min-w-0 text-ink/80">
                 Someone{where ? ` in ${where}` : ""} {action}
                 {r.kind === "pageview" && r.source !== "direct" && (
-                  <span className="text-ink/50"> · from {via}</span>
+                  <span className="text-ink/70"> · from {via}</span>
                 )}
-                <span className="text-ink/40"> · {r.device}</span>
+                <span className="text-ink/70"> · {r.device}</span>
               </span>
-              <span className="shrink-0 text-xs text-ink/45">{ago(r.at)}</span>
+              <span className="shrink-0 text-xs text-ink/70">{ago(r.at)}</span>
             </li>
           );
         })}
@@ -681,7 +681,7 @@ function DeviceToggle() {
     }
   };
   return (
-    <p className="mt-3 text-xs text-ink/55">
+    <p className="mt-3 text-xs text-ink/70">
       {excluded
         ? "Visits from this device aren't counted, even when you're signed out."
         : "Visits from this device are being counted."}{" "}
@@ -710,14 +710,14 @@ function SetupCard() {
             setCopied(true);
             setTimeout(() => setCopied(false), 2000);
           }}
-          className="inline-flex items-center gap-2 rounded-sm bg-gold px-4 py-2 text-xs font-bold uppercase tracking-[0.15em] text-band"
+          className="inline-flex items-center gap-2 rounded-sm bg-gold px-4 py-2 text-xs font-bold uppercase tracking-[0.15em] text-on-gold"
         >
           {copied ? <Check size={14} /> : <Copy size={14} />}
           {copied ? "Copied" : "Copy SQL"}
         </button>
-        <span className="text-xs text-ink/45">Safe to run more than once.</span>
+        <span className="text-xs text-ink/70">Safe to run more than once.</span>
       </div>
-      <details className="mt-4 text-xs text-ink/55">
+      <details className="mt-4 text-xs text-ink/70">
         <summary className="cursor-pointer select-none hover:text-ink">See the SQL</summary>
         <pre className="mt-2 max-h-64 overflow-auto rounded-sm bg-ink/5 p-3 text-[11px] leading-relaxed">
           {setupSql}

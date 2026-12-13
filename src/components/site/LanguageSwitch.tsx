@@ -10,12 +10,12 @@ export function LanguageSwitch({ className = "" }: { className?: string }) {
   const path = useInternalPath();
 
   return (
-    <div className={`flex items-center text-[10px] font-bold tracking-[0.12em] ${className}`}>
+    <div className={`flex items-center text-sm ${className}`}>
       {LANGS.map((l, i) => (
         <span key={l.code} className="flex items-center">
           {i > 0 && <span aria-hidden="true" className="px-1 opacity-40">·</span>}
           {l.code === lang ? (
-            <span aria-current="true" className="text-gold">
+            <span aria-current="true" className="font-semibold underline decoration-1 underline-offset-4">
               {l.short}
             </span>
           ) : (
@@ -25,7 +25,7 @@ export function LanguageSwitch({ className = "" }: { className?: string }) {
               lang={l.code}
               title={l.label}
               aria-label={l.label}
-              className="opacity-70 transition-opacity hover:opacity-100 hover:text-gold"
+              className="opacity-60 transition-opacity hover:opacity-100"
             >
               {l.short}
             </a>

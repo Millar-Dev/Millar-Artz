@@ -35,7 +35,7 @@ export function BeforeAfter({
   return (
     <div className={`relative ${className}`}>
       <div
-        className="relative select-none overflow-hidden rounded-sm bg-paper ring-1 ring-ink/10"
+        className="relative select-none overflow-hidden bg-paper"
         style={{ aspectRatio: aspectRatio && aspectRatio > 0 ? aspectRatio : 3 / 2 }}
       >
         {/* The finished wall sits underneath and is uncovered from the left. */}
@@ -61,19 +61,19 @@ export function BeforeAfter({
 
         {/* The seam. */}
         <div
-          className="pointer-events-none absolute inset-y-0 w-px bg-white/80 shadow-[0_0_8px_rgba(0,0,0,0.5)]"
+          className="pointer-events-none absolute inset-y-0 w-px bg-white/80"
           style={{ left: `${reveal}%` }}
           aria-hidden="true"
         >
-          <span className="absolute left-1/2 top-1/2 flex h-9 w-9 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-white/70 bg-band/80 text-[10px] font-bold text-white">
+          <span className="absolute left-1/2 top-1/2 flex h-9 w-9 -translate-x-1/2 -translate-y-1/2 items-center justify-center border border-white/70 bg-band/80 text-sm font-medium text-white">
             ↔
           </span>
         </div>
 
-        <span className="pointer-events-none absolute left-3 top-3 rounded-full bg-band/80 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.2em] text-band-foreground">
+        <span className="pointer-events-none absolute left-3 top-3 bg-band/80 px-3 py-1 text-sm font-medium text-band-foreground">
           {t("Before")}
         </span>
-        <span className="pointer-events-none absolute right-3 top-3 rounded-full bg-band/80 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.2em] text-band-foreground">
+        <span className="pointer-events-none absolute right-3 top-3 bg-band/80 px-3 py-1 text-sm font-medium text-band-foreground">
           {t("After")}
         </span>
 

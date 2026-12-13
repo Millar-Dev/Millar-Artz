@@ -11,12 +11,16 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
+import { Route as AccessibilityRouteImport } from './routes/accessibility'
 import { Route as AcrobaticsRouteImport } from './routes/acrobatics'
+import { Route as CollectorsRouteImport } from './routes/collectors'
+import { Route as CommissionsRouteImport } from './routes/commissions'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as DanceRouteImport } from './routes/dance'
 import { Route as EaselbookRouteImport } from './routes/easelbook'
 import { Route as FaqRouteImport } from './routes/faq'
 import { Route as GalleryRouteImport } from './routes/gallery'
+import { Route as JournalRouteImport } from './routes/journal'
 import { Route as LearnRouteImport } from './routes/learn'
 import { Route as MuralsRouteImport } from './routes/murals'
 import { Route as MusicRouteImport } from './routes/music'
@@ -39,9 +43,24 @@ const AboutRoute = AboutRouteImport.update({
   path: '/about',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AccessibilityRoute = AccessibilityRouteImport.update({
+  id: '/accessibility',
+  path: '/accessibility',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AcrobaticsRoute = AcrobaticsRouteImport.update({
   id: '/acrobatics',
   path: '/acrobatics',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CollectorsRoute = CollectorsRouteImport.update({
+  id: '/collectors',
+  path: '/collectors',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CommissionsRoute = CommissionsRouteImport.update({
+  id: '/commissions',
+  path: '/commissions',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ContactRoute = ContactRouteImport.update({
@@ -67,6 +86,11 @@ const FaqRoute = FaqRouteImport.update({
 const GalleryRoute = GalleryRouteImport.update({
   id: '/gallery',
   path: '/gallery',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const JournalRoute = JournalRouteImport.update({
+  id: '/journal',
+  path: '/journal',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LearnRoute = LearnRouteImport.update({
@@ -128,12 +152,16 @@ const LearnTrainingRoute = LearnTrainingRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/accessibility': typeof AccessibilityRoute
   '/acrobatics': typeof AcrobaticsRoute
+  '/collectors': typeof CollectorsRoute
+  '/commissions': typeof CommissionsRoute
   '/contact': typeof ContactRoute
   '/dance': typeof DanceRoute
   '/easelbook': typeof EaselbookRoute
   '/faq': typeof FaqRoute
   '/gallery': typeof GalleryRoute
+  '/journal': typeof JournalRoute
   '/learn': typeof LearnRoute
   '/murals': typeof MuralsRoute
   '/music': typeof MusicRoute
@@ -149,12 +177,16 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/accessibility': typeof AccessibilityRoute
   '/acrobatics': typeof AcrobaticsRoute
+  '/collectors': typeof CollectorsRoute
+  '/commissions': typeof CommissionsRoute
   '/contact': typeof ContactRoute
   '/dance': typeof DanceRoute
   '/easelbook': typeof EaselbookRoute
   '/faq': typeof FaqRoute
   '/gallery': typeof GalleryRoute
+  '/journal': typeof JournalRoute
   '/learn': typeof LearnRoute
   '/murals': typeof MuralsRoute
   '/music': typeof MusicRoute
@@ -171,12 +203,16 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/accessibility': typeof AccessibilityRoute
   '/acrobatics': typeof AcrobaticsRoute
+  '/collectors': typeof CollectorsRoute
+  '/commissions': typeof CommissionsRoute
   '/contact': typeof ContactRoute
   '/dance': typeof DanceRoute
   '/easelbook': typeof EaselbookRoute
   '/faq': typeof FaqRoute
   '/gallery': typeof GalleryRoute
+  '/journal': typeof JournalRoute
   '/learn': typeof LearnRoute
   '/murals': typeof MuralsRoute
   '/music': typeof MusicRoute
@@ -194,12 +230,16 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/about'
+    | '/accessibility'
     | '/acrobatics'
+    | '/collectors'
+    | '/commissions'
     | '/contact'
     | '/dance'
     | '/easelbook'
     | '/faq'
     | '/gallery'
+    | '/journal'
     | '/learn'
     | '/murals'
     | '/music'
@@ -215,12 +255,16 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/about'
+    | '/accessibility'
     | '/acrobatics'
+    | '/collectors'
+    | '/commissions'
     | '/contact'
     | '/dance'
     | '/easelbook'
     | '/faq'
     | '/gallery'
+    | '/journal'
     | '/learn'
     | '/murals'
     | '/music'
@@ -236,12 +280,16 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/about'
+    | '/accessibility'
     | '/acrobatics'
+    | '/collectors'
+    | '/commissions'
     | '/contact'
     | '/dance'
     | '/easelbook'
     | '/faq'
     | '/gallery'
+    | '/journal'
     | '/learn'
     | '/murals'
     | '/music'
@@ -258,12 +306,16 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
+  AccessibilityRoute: typeof AccessibilityRoute
   AcrobaticsRoute: typeof AcrobaticsRoute
+  CollectorsRoute: typeof CollectorsRoute
+  CommissionsRoute: typeof CommissionsRoute
   ContactRoute: typeof ContactRoute
   DanceRoute: typeof DanceRoute
   EaselbookRoute: typeof EaselbookRoute
   FaqRoute: typeof FaqRoute
   GalleryRoute: typeof GalleryRoute
+  JournalRoute: typeof JournalRoute
   LearnRoute: typeof LearnRoute
   MuralsRoute: typeof MuralsRoute
   MusicRoute: typeof MusicRoute
@@ -293,11 +345,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AboutRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/accessibility': {
+      id: '/accessibility'
+      path: '/accessibility'
+      fullPath: '/accessibility'
+      preLoaderRoute: typeof AccessibilityRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/acrobatics': {
       id: '/acrobatics'
       path: '/acrobatics'
       fullPath: '/acrobatics'
       preLoaderRoute: typeof AcrobaticsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/collectors': {
+      id: '/collectors'
+      path: '/collectors'
+      fullPath: '/collectors'
+      preLoaderRoute: typeof CollectorsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/commissions': {
+      id: '/commissions'
+      path: '/commissions'
+      fullPath: '/commissions'
+      preLoaderRoute: typeof CommissionsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/contact': {
@@ -333,6 +406,13 @@ declare module '@tanstack/react-router' {
       path: '/gallery'
       fullPath: '/gallery'
       preLoaderRoute: typeof GalleryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/journal': {
+      id: '/journal'
+      path: '/journal'
+      fullPath: '/journal'
+      preLoaderRoute: typeof JournalRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/learn': {
@@ -418,12 +498,16 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
+  AccessibilityRoute: AccessibilityRoute,
   AcrobaticsRoute: AcrobaticsRoute,
+  CollectorsRoute: CollectorsRoute,
+  CommissionsRoute: CommissionsRoute,
   ContactRoute: ContactRoute,
   DanceRoute: DanceRoute,
   EaselbookRoute: EaselbookRoute,
   FaqRoute: FaqRoute,
   GalleryRoute: GalleryRoute,
+  JournalRoute: JournalRoute,
   LearnRoute: LearnRoute,
   MuralsRoute: MuralsRoute,
   MusicRoute: MusicRoute,

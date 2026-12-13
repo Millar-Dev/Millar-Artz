@@ -1,6 +1,9 @@
 import { createFileRoute, Link, notFound, redirect } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { ArrowLeft, ArrowRight, Check, Link2, MessageCircle, Share2 } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, Frame, Link2, Maximize2, MessageCircle, Share2 } from "lucide-react";
+import { ZoomViewer } from "@/components/site/ZoomViewer";
+import { ViewInYourSpace } from "@/components/site/ViewInYourSpace";
+import { SaveButton } from "@/components/site/Editorial";
 import { Layout } from "@/components/site/Layout";
 import { StatusPill } from "@/components/site/StatusPill";
 import { CurrencySelect, RateNote, useCurrency } from "@/components/site/CurrencyProvider";
@@ -100,11 +103,14 @@ function ArtworkPage() {
   const { price } = useCurrency();
   // Only a piece that can be bought shows a price.
   const view = a.status === "available" && a.price != null ? price(a.price, a.currency) : null;
+  const [zooming, setZooming] = useState(false);
+  const [placing, setPlacing] = useState(false);
+  const altText = t("{title} — {medium} by Miller S.K.", { title: a.title, medium: t(a.medium).trim() });
 
   return (
     <Layout>
-      <section className="mx-auto max-w-7xl px-6 pb-14 pt-10 md:pb-20 md:pt-14">
-        <nav aria-label="Breadcrumb" className="text-[11px] font-semibold uppercase tracking-[0.2em] text-ink/50">
+      <section className="mx-auto w-full max-w-[90rem] px-4 md:px-8 pb-14 pt-10 md:pb-20 md:pt-14">
+        <nav aria-label="Breadcrumb" className="text-sm font-semibold text-ink/70">
           <Link to="/gallery" className="hover:text-ink">
             {t("Gallery")}
           </Link>
@@ -126,20 +132,41 @@ function ArtworkPage() {
                 aspectRatio={a.widthCm && a.heightCm ? a.widthCm / a.heightCm : undefined}
               />
             ) : (
-              <div className="gradient-stroke rounded-sm p-px shadow-2xl shadow-black/25">
+              // Tap the painting to see it full screen and zoom in.
+              <button
+                type="button"
+                onClick={() => setZooming(true)}
+                className="group relative block w-full cursor-zoom-in bg-paper"
+                aria-label={t("View full screen and zoom")}
+              >
                 <img
                   src={a.image}
                   srcSet={srcSetFor(a.image, [480, 720, 960, 1280], 82)}
                   sizes="(min-width: 1024px) 58vw, 100vw"
-                  alt={t("{title} — {medium} by Miller S.K.", { title: a.title, medium: t(a.medium).trim() })}
-                  className="block w-full rounded-[1px] bg-paper object-contain"
+                  alt={altText}
+                  className="mx-auto block max-h-[85svh] w-auto max-w-full object-contain"
                 />
+                <span className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 bg-canvas/90 px-2.5 py-1.5 text-sm text-ink">
+                  <Maximize2 size={14} /> {t("Zoom")}
+                </span>
+              </button>
+            )}
+            {a.category !== "mural" && (
+              <div className="mt-4 flex flex-wrap gap-3">
+                <button
+                  type="button"
+                  onClick={() => setPlacing(true)}
+                  className="inline-flex items-center gap-2 border border-ink/30 px-4 py-3 text-[15px] text-ink transition-colors hover:border-ink"
+                >
+                  <Frame size={16} /> {t("View in your space")}
+                </button>
+                <SaveButton id={a.id} title={t(a.title)} variant="label" />
               </div>
             )}
             {a.category === "mural" && (
               <Link
                 to="/murals"
-                className="mt-4 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.15em] text-gold hover:underline"
+                className="mt-4 inline-flex items-center gap-2 text-xs font-medium text-gold hover:underline"
               >
                 {t("See all the murals")} →
               </Link>
@@ -148,16 +175,16 @@ function ArtworkPage() {
 
           <div className="lg:col-span-5">
             <div className="lg:sticky lg:top-28">
-              <p className="text-[11px] font-bold uppercase tracking-[0.25em] text-gold">
+              <p className="text-sm text-ink/70">
                 {t(a.categoryLabel)}
               </p>
-              <h1 className="mt-3 font-display text-4xl font-bold leading-tight text-ink md:text-5xl">
+              <h1 className="mt-3 font-display text-4xl italic leading-tight text-ink md:text-5xl">
                 {a.title}
               </h1>
-              <p className="mt-2 text-sm text-ink/60">{t("by Miller S.K., Arusha, Tanzania")}</p>
+              <p className="mt-2 text-sm text-ink/70">{t("by Miller S.K., Arusha, Tanzania")}</p>
 
               {a.description && (
-                <p className="mt-6 text-base font-light leading-relaxed text-ink/75">
+                <p className="mt-6 text-base leading-relaxed text-ink/75">
                   {a.description}
                 </p>
               )}
@@ -171,27 +198,27 @@ function ArtworkPage() {
                   />
                 )}
                 <Row label={t("Year")} value={String(a.year)} />
-                <div className="flex items-center justify-between border-t border-ink/10 pt-3">
-                  <dt className="text-[10px] uppercase tracking-widest text-ink/50">{t("Status")}</dt>
+                <div className="flex items-center justify-between border-t border-ink/15 pt-3">
+                  <dt className="text-sm text-ink/70">{t("Status")}</dt>
                   <dd>
                     <StatusPill status={a.status} />
                   </dd>
                 </div>
-                <div className="flex items-start justify-between border-t border-ink/10 pt-3">
-                  <dt className="text-[10px] uppercase tracking-widest text-ink/50">{t("Price")}</dt>
+                <div className="flex items-start justify-between border-t border-ink/15 pt-3">
+                  <dt className="text-sm text-ink/70">{t("Price")}</dt>
                   <dd className="text-right">
                     {!view ? (
-                      <span className="font-display text-xl font-bold text-gold">
+                      <span className="text-lg font-medium text-ink">
                         {/* A wall is quoted, not priced off a shelf. */}
                         {t(a.category === "mural" ? "Quoted per wall" : STATUS_LABEL[a.status])}
                       </span>
                     ) : (
                       <>
-                        <span className="block font-display text-xl font-bold text-gold">
+                        <span className="block text-lg font-medium text-ink">
                           {view.display}
                         </span>
                         {view.approximate && (
-                          <span className="block text-xs text-ink/55">{view.original}</span>
+                          <span className="block text-xs text-ink/70">{view.original}</span>
                         )}
                       </>
                     )}
@@ -215,7 +242,7 @@ function ArtworkPage() {
                     <Link
                       to="/contact"
                       search={{ type: a.categoryLabel, piece: a.title }}
-                      className="rounded-sm border border-ink/15 px-5 py-3.5 text-xs font-bold uppercase tracking-[0.2em] text-ink/70 hover:text-ink"
+                      className="border border-ink/15 px-5 py-3.5 text-[15px] font-medium text-ink/70 hover:text-ink"
                     >
                       {t("Enquire")}
                     </Link>
@@ -224,7 +251,7 @@ function ArtworkPage() {
                   <Link
                     to="/contact"
                     search={{ type: a.categoryLabel, piece: a.title }}
-                    className="rounded-sm bg-gold px-6 py-3.5 text-xs font-bold uppercase tracking-[0.2em] text-band hover:bg-gold-soft"
+                    className="bg-gold px-6 py-3.5 text-[15px] font-medium text-on-gold hover:bg-gold-soft"
                   >
                     {t(a.category === "mural" ? "Commission a wall like this" : "Commission something similar")}
                   </Link>
@@ -238,7 +265,7 @@ function ArtworkPage() {
 
         {/* Walk the collection in order without going back to the grid. */}
         {(previous || next) && (
-          <div className="mt-14 flex items-center justify-between gap-4 border-t border-ink/10 pt-6">
+          <div className="mt-14 flex items-center justify-between gap-4 border-t border-ink/15 pt-6">
             {previous ? (
               <Link
                 to="/gallery/$id"
@@ -266,19 +293,19 @@ function ArtworkPage() {
       </section>
 
       {availableNow.length > 0 && (
-        <section className="border-t border-ink/5 bg-gallery py-12 md:py-16">
-          <div className="mx-auto max-w-7xl px-6">
-            <h2 className="font-display text-2xl font-bold text-ink md:text-3xl">
+        <section className="border-t border-ink/15 bg-gallery py-12 md:py-16">
+          <div className="mx-auto w-full max-w-[90rem] px-4 md:px-8">
+            <h2 className="font-display text-2xl text-ink md:text-3xl">
               {t("Available now")}
             </h2>
-            <p className="mt-2 text-sm font-light text-ink/60">
+            <p className="mt-2 text-sm text-ink/70">
               {t("This one isn't for sale — these are, and they come from the same hand.")}
             </p>
             <div className="mt-8 grid grid-cols-2 gap-5 lg:grid-cols-3">
               {availableNow.map((r: Artwork) => (
                 <Link key={r.id} to="/gallery/$id" params={{ id: r.id }} className="group block">
                   <div
-                    className="overflow-hidden rounded-sm ring-1 ring-ink/10"
+                    className="overflow-hidden"
                     style={{ aspectRatio: r.widthCm && r.heightCm ? r.widthCm / r.heightCm : 3 / 4 }}
                   >
                     <img
@@ -287,12 +314,12 @@ function ArtworkPage() {
                       sizes="(min-width: 1024px) 30vw, 45vw"
                       alt={r.title}
                       loading="lazy"
-                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      className="h-full w-full object-cover transition-transform duration-500"
                     />
                   </div>
-                  <p className="mt-3 truncate font-display text-base font-bold text-ink">{r.title}</p>
+                  <p className="mt-3 truncate font-display text-base italic text-ink">{r.title}</p>
                   {r.price != null && (
-                    <p className="truncate text-xs font-bold text-gold">
+                    <p className="truncate text-sm text-ink/70">
                       {price(r.price, r.currency).display}
                     </p>
                   )}
@@ -304,14 +331,14 @@ function ArtworkPage() {
       )}
 
       {related.length > 0 && (
-        <section className="border-t border-ink/5 bg-paper py-12 md:py-16">
-          <div className="mx-auto max-w-7xl px-6">
-            <h2 className="font-display text-2xl font-bold text-ink md:text-3xl">{t("More to see")}</h2>
+        <section className="border-t border-ink/15 bg-paper py-12 md:py-16">
+          <div className="mx-auto w-full max-w-[90rem] px-4 md:px-8">
+            <h2 className="font-display text-2xl text-ink md:text-3xl">{t("More to see")}</h2>
             <div className="mt-8 grid grid-cols-2 gap-5 lg:grid-cols-4">
               {related.map((r: Artwork) => (
                 <Link key={r.id} to="/gallery/$id" params={{ id: r.id }} className="group block">
                   <div
-                    className="overflow-hidden rounded-sm ring-1 ring-ink/10"
+                    className="overflow-hidden"
                     style={{ aspectRatio: r.widthCm && r.heightCm ? r.widthCm / r.heightCm : 3 / 4 }}
                   >
                     <img
@@ -320,25 +347,38 @@ function ArtworkPage() {
                       sizes="(min-width: 1024px) 22vw, 45vw"
                       alt={r.title}
                       loading="lazy"
-                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      className="h-full w-full object-cover transition-transform duration-500"
                     />
                   </div>
-                  <p className="mt-3 truncate font-display text-base font-bold text-ink">{r.title}</p>
-                  <p className="truncate text-xs text-ink/50">{t(r.categoryLabel)}</p>
+                  <p className="mt-3 truncate font-display text-base italic text-ink">{r.title}</p>
+                  <p className="truncate text-xs text-ink/70">{t(r.categoryLabel)}</p>
                 </Link>
               ))}
             </div>
           </div>
         </section>
       )}
+      {zooming && (
+        <ZoomViewer
+          src={a.image}
+          alt={altText}
+          caption={
+            <>
+              <em className="font-display text-base">{t(a.title)}</em>, {a.year}
+            </>
+          }
+          onClose={() => setZooming(false)}
+        />
+      )}
+      {placing && <ViewInYourSpace artwork={a} alternatives={[...availableNow, ...related]} onClose={() => setPlacing(false)} />}
     </Layout>
   );
 }
 
 function Row({ label, value }: { label: string; value: string }) {
   return (
-    <div className="flex justify-between gap-4 border-t border-ink/10 pt-3">
-      <dt className="text-[10px] uppercase tracking-widest text-ink/50">{label}</dt>
+    <div className="flex justify-between gap-4 border-t border-ink/15 pt-3">
+      <dt className="text-sm text-ink/70">{label}</dt>
       <dd className="text-right">{value}</dd>
     </div>
   );
@@ -379,7 +419,7 @@ function ShareButtons({ artwork: a }: { artwork: Artwork }) {
   }
 
   const btn =
-    "inline-flex items-center gap-2 rounded-sm border border-ink/15 px-4 py-3 text-[10px] font-bold uppercase tracking-[0.18em] text-ink/75 hover:text-ink";
+    "inline-flex items-center gap-2 border border-ink/15 px-4 py-3 text-sm font-medium text-ink/75 hover:text-ink";
   return (
     <>
       <a

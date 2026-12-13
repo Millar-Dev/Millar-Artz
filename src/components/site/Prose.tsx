@@ -21,11 +21,11 @@ export function Prose({ body, className = "" }: { body: string; className?: stri
           const [heading, ...rest] = lines;
           return (
             <div key={i}>
-              <h2 className="font-display text-2xl font-bold text-ink md:text-3xl">
+              <h2 className="font-display text-2xl text-ink md:text-3xl">
                 {heading.slice(3).trim()}
               </h2>
               {rest.length > 0 && (
-                <p className="mt-3 text-base font-light leading-relaxed text-ink/75">
+                <p className="mt-3 text-base leading-relaxed text-ink/75">
                   {rest.join(" ")}
                 </p>
               )}
@@ -37,8 +37,8 @@ export function Prose({ body, className = "" }: { body: string; className?: stri
           return (
             <ul key={i} className="ml-1 space-y-2">
               {lines.map((l, j) => (
-                <li key={j} className="flex gap-3 text-base font-light leading-relaxed text-ink/75">
-                  <span aria-hidden="true" className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-gold" />
+                <li key={j} className="flex gap-3 text-base leading-relaxed text-ink/75">
+                  <span aria-hidden="true" className="mt-2 h-1.5 w-1.5 shrink-0 bg-gold" />
                   {l.trim().slice(2)}
                 </li>
               ))}
@@ -47,7 +47,7 @@ export function Prose({ body, className = "" }: { body: string; className?: stri
         }
 
         return (
-          <p key={i} className="text-base font-light leading-relaxed text-ink/75">
+          <p key={i} className="text-base leading-relaxed text-ink/75">
             {lines.join(" ")}
           </p>
         );

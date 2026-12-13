@@ -22,9 +22,9 @@ export function DepartmentMedia({ items, accent }: { items: MediaItemRow[]; acce
   if (items.length === 0) return null;
 
   return (
-    <section className="border-t border-ink/5 bg-gallery py-12 md:py-20">
-      <div className="mx-auto max-w-7xl px-6">
-        <h2 className="font-display text-3xl italic text-ink">{t("From the department")}</h2>
+    <section className="border-t border-ink/15 py-12 md:py-20">
+      <div className="mx-auto w-full max-w-[90rem] px-4 md:px-8">
+        <h2 className="border-b border-ink/15 pb-4 font-display text-3xl text-ink md:text-[2.5rem]">{t("From the department")}</h2>
 
         <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {items.map((item) => {
@@ -32,7 +32,7 @@ export function DepartmentMedia({ items, accent }: { items: MediaItemRow[]; acce
             const poster = item.image_path;
             return (
               <figure key={item.id} className="group">
-                <div className="relative aspect-[4/3] overflow-hidden rounded-sm bg-paper ring-1 ring-ink/10">
+                <div className="relative aspect-[4/3] overflow-hidden bg-paper">
                   {poster ? (
                     <img
                       src={sized(poster, 640)}
@@ -40,7 +40,7 @@ export function DepartmentMedia({ items, accent }: { items: MediaItemRow[]; acce
                       sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 100vw"
                       alt={item.title || ""}
                       loading="lazy"
-                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      className="h-full w-full object-cover"
                     />
                   ) : (
                     <span
@@ -74,10 +74,10 @@ export function DepartmentMedia({ items, accent }: { items: MediaItemRow[]; acce
                 {(item.title || item.caption) && (
                   <figcaption className="mt-3">
                     {item.title && (
-                      <p className="font-display text-lg font-bold text-ink">{item.title}</p>
+                      <p className="font-display text-lg italic text-ink">{item.title}</p>
                     )}
                     {item.caption && (
-                      <p className="mt-1 text-sm font-light leading-relaxed text-ink/65">
+                      <p className="mt-1 text-sm leading-relaxed text-ink/70">
                         {item.caption}
                       </p>
                     )}
@@ -91,7 +91,7 @@ export function DepartmentMedia({ items, accent }: { items: MediaItemRow[]; acce
 
       {viewing?.image_path && (
         <div
-          className="animate-fade fixed inset-0 z-[90] flex items-center justify-center bg-band/95 p-4"
+          className="fixed inset-0 z-[90] flex items-center justify-center bg-band p-4"
           onClick={() => setViewing(null)}
         >
           <button
@@ -107,7 +107,7 @@ export function DepartmentMedia({ items, accent }: { items: MediaItemRow[]; acce
               srcSet={srcSetFor(viewing.image_path, [480, 720, 960, 1280], 82)}
               sizes="(min-width: 768px) 70vw, 100vw"
               alt={viewing.title || ""}
-              className="mx-auto max-h-[80vh] w-auto rounded-sm object-contain"
+              className="mx-auto max-h-[80vh] w-auto object-contain"
             />
             {(viewing.title || viewing.caption) && (
               <figcaption className="mt-4 text-center text-sm text-band-foreground/75">
@@ -122,7 +122,7 @@ export function DepartmentMedia({ items, accent }: { items: MediaItemRow[]; acce
 
       {playing && (
         <div
-          className="animate-fade fixed inset-0 z-[90] flex items-center justify-center bg-band/95 p-4"
+          className="fixed inset-0 z-[90] flex items-center justify-center bg-band p-4"
           onClick={() => setPlaying(null)}
         >
           <button
@@ -133,7 +133,7 @@ export function DepartmentMedia({ items, accent }: { items: MediaItemRow[]; acce
             <X size={22} />
           </button>
           <div
-            className="aspect-video w-full max-w-4xl overflow-hidden rounded-sm bg-black"
+            className="aspect-video w-full max-w-4xl overflow-hidden bg-black"
             onClick={(e) => e.stopPropagation()}
           >
             <iframe
