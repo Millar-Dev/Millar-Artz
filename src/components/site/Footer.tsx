@@ -29,7 +29,10 @@ export function Footer() {
     <footer className="bg-band text-band-foreground">
       {/* The brand's doorway pattern — the original tile, at full strength —
           as the footer's top edge, fading into the plum below it. */}
-      <div aria-hidden="true" className="pattern-doorways relative h-20 md:h-24">
+      <div
+        aria-hidden="true"
+        className="pattern-doorways relative h-20 md:h-24"
+      >
         <div className="absolute inset-0 bg-gradient-to-b from-transparent to-band" />
       </div>
       <div className="mx-auto max-w-[90rem] px-4 md:px-8">
@@ -185,6 +188,9 @@ export function Footer() {
             </Link>
             <Link to="/faq" hash="payment" className={link}>
               {t("Payment")}
+            </Link>
+            <Link to="/verify" className={link}>
+              {t("Verify a certificate")}
             </Link>
             <Link to="/accessibility" className={link}>
               {t("Accessibility")}

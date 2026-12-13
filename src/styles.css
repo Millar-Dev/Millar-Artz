@@ -631,3 +631,34 @@
     letter-spacing: -0.005em;
   }
 }
+
+/* ── Certificates of authenticity ─────────────────────────────────────────
+   One A4 sheet. On screen it is shown at its real size inside a scrolling
+   frame; in print everything else on the page is hidden and the sheet fills
+   the paper edge to edge, with its colours and patterns kept. */
+.certificate-sheet {
+  width: 210mm;
+  height: 297mm;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+  box-shadow: 0 1px 2px rgb(46 22 32 / 15%), 0 18px 40px -20px rgb(46 22 32 / 35%);
+}
+@media print {
+  @page {
+    size: A4;
+    margin: 0;
+  }
+  html,
+  body {
+    background: #f7f3ea !important;
+  }
+  .print-hide {
+    display: none !important;
+  }
+  .certificate-sheet {
+    box-shadow: none;
+    margin: 0 !important;
+    /* Exactly the paper: nothing before or after it may start a page. */
+    break-inside: avoid;
+  }
+}

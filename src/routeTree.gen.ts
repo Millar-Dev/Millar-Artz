@@ -29,9 +29,11 @@ import { Route as SculptingRouteImport } from './routes/sculpting'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as StudioRouteImport } from './routes/studio'
 import { Route as SubscriptionRouteImport } from './routes/subscription'
+import { Route as VerifyRouteImport } from './routes/verify'
 import { Route as GalleryIdRouteImport } from './routes/gallery_.$id'
 import { Route as LearnSlugRouteImport } from './routes/learn_.$slug'
 import { Route as LearnTrainingRouteImport } from './routes/learn_.training'
+import { Route as StudioCertificateNumberRouteImport } from './routes/studio_.certificate.$number'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -133,6 +135,11 @@ const SubscriptionRoute = SubscriptionRouteImport.update({
   path: '/subscription',
   getParentRoute: () => rootRouteImport,
 } as any)
+const VerifyRoute = VerifyRouteImport.update({
+  id: '/verify',
+  path: '/verify',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const GalleryIdRoute = GalleryIdRouteImport.update({
   id: '/gallery_/$id',
   path: '/gallery/$id',
@@ -146,6 +153,11 @@ const LearnSlugRoute = LearnSlugRouteImport.update({
 const LearnTrainingRoute = LearnTrainingRouteImport.update({
   id: '/learn_/training',
   path: '/learn/training',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StudioCertificateNumberRoute = StudioCertificateNumberRouteImport.update({
+  id: '/studio_/certificate/$number',
+  path: '/studio/certificate/$number',
   getParentRoute: () => rootRouteImport,
 } as any)
 
@@ -170,9 +182,11 @@ export interface FileRoutesByFullPath {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/studio': typeof StudioRoute
   '/subscription': typeof SubscriptionRoute
+  '/verify': typeof VerifyRoute
   '/gallery/$id': typeof GalleryIdRoute
   '/learn/$slug': typeof LearnSlugRoute
   '/learn/training': typeof LearnTrainingRoute
+  '/studio/certificate/$number': typeof StudioCertificateNumberRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -195,9 +209,11 @@ export interface FileRoutesByTo {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/studio': typeof StudioRoute
   '/subscription': typeof SubscriptionRoute
+  '/verify': typeof VerifyRoute
   '/gallery/$id': typeof GalleryIdRoute
   '/learn/$slug': typeof LearnSlugRoute
   '/learn/training': typeof LearnTrainingRoute
+  '/studio/certificate/$number': typeof StudioCertificateNumberRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -221,9 +237,11 @@ export interface FileRoutesById {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/studio': typeof StudioRoute
   '/subscription': typeof SubscriptionRoute
+  '/verify': typeof VerifyRoute
   '/gallery_/$id': typeof GalleryIdRoute
   '/learn_/$slug': typeof LearnSlugRoute
   '/learn_/training': typeof LearnTrainingRoute
+  '/studio_/certificate/$number': typeof StudioCertificateNumberRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -248,9 +266,11 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/studio'
     | '/subscription'
+    | '/verify'
     | '/gallery/$id'
     | '/learn/$slug'
     | '/learn/training'
+    | '/studio/certificate/$number'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -273,9 +293,11 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/studio'
     | '/subscription'
+    | '/verify'
     | '/gallery/$id'
     | '/learn/$slug'
     | '/learn/training'
+    | '/studio/certificate/$number'
   id:
     | '__root__'
     | '/'
@@ -298,9 +320,11 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/studio'
     | '/subscription'
+    | '/verify'
     | '/gallery_/$id'
     | '/learn_/$slug'
     | '/learn_/training'
+    | '/studio_/certificate/$number'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -324,9 +348,11 @@ export interface RootRouteChildren {
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   StudioRoute: typeof StudioRoute
   SubscriptionRoute: typeof SubscriptionRoute
+  VerifyRoute: typeof VerifyRoute
   GalleryIdRoute: typeof GalleryIdRoute
   LearnSlugRoute: typeof LearnSlugRoute
   LearnTrainingRoute: typeof LearnTrainingRoute
+  StudioCertificateNumberRoute: typeof StudioCertificateNumberRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -471,6 +497,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SubscriptionRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/verify': {
+      id: '/verify'
+      path: '/verify'
+      fullPath: '/verify'
+      preLoaderRoute: typeof VerifyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/gallery_/$id': {
       id: '/gallery_/$id'
       path: '/gallery/$id'
@@ -490,6 +523,13 @@ declare module '@tanstack/react-router' {
       path: '/learn/training'
       fullPath: '/learn/training'
       preLoaderRoute: typeof LearnTrainingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/studio_/certificate/$number': {
+      id: '/studio_/certificate/$number'
+      path: '/studio/certificate/$number'
+      fullPath: '/studio/certificate/$number'
+      preLoaderRoute: typeof StudioCertificateNumberRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -516,9 +556,11 @@ const rootRouteChildren: RootRouteChildren = {
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   StudioRoute: StudioRoute,
   SubscriptionRoute: SubscriptionRoute,
+  VerifyRoute: VerifyRoute,
   GalleryIdRoute: GalleryIdRoute,
   LearnSlugRoute: LearnSlugRoute,
   LearnTrainingRoute: LearnTrainingRoute,
+  StudioCertificateNumberRoute: StudioCertificateNumberRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
