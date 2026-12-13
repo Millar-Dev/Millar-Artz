@@ -27,12 +27,12 @@ import { useT } from "@/lib/i18n";
  *   italic, then year, medium, size, then price or status.
  */
 
-/** Solid berry, square. The one coloured control on a page. */
+/** Solid forest pill. The one filled control on a page. */
 export const btnPrimary =
-  "inline-flex items-center gap-2 bg-gold px-6 py-3.5 text-[15px] font-medium text-on-gold transition-colors hover:bg-gold-soft";
-/** Outlined, square. For the second action beside a primary one. */
+  "inline-flex items-center gap-2 rounded-full bg-gold px-6 py-3.5 text-[15px] font-medium text-on-gold transition-colors hover:bg-gold-soft";
+/** Outlined pill. For the second action beside a primary one. */
 export const btnSecondary =
-  "inline-flex items-center gap-2 border border-current px-6 py-3.5 text-[15px] font-medium transition-colors hover:bg-ink hover:text-canvas";
+  "inline-flex items-center gap-2 rounded-full border border-current px-6 py-3.5 text-[15px] font-medium transition-colors hover:bg-ink hover:text-canvas";
 /** An underlined text link with an arrow. */
 export const textLink =
   "inline-flex items-center gap-2 border-b border-current pb-0.5 text-[15px] font-medium transition-colors hover:text-gold";
@@ -336,7 +336,7 @@ export function SaveButton({
         type="button"
         onClick={() => toggle(id)}
         aria-pressed={saved}
-        className={`inline-flex items-center gap-2 border border-ink/30 px-4 py-3 text-[15px] text-ink transition-colors hover:border-ink ${className}`}
+        className={`inline-flex items-center gap-2 rounded-full border border-ink/30 px-4 py-3 text-[15px] text-ink transition-colors hover:border-ink ${className}`}
       >
         <Heart size={16} className={saved ? "fill-gold text-gold" : ""} />
         {saved ? t("Saved") : t("Save")}

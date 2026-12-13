@@ -36,7 +36,7 @@ function NotFoundComponent() {
         <div className="mt-8">
           <Link
             to="/"
-            className="inline-flex items-center justify-center bg-gold px-6 py-3.5 text-[15px] font-medium text-on-gold transition-colors hover:bg-gold-soft"
+            className="inline-flex items-center justify-center rounded-full bg-gold px-6 py-3.5 text-[15px] font-medium text-on-gold transition-colors hover:bg-gold-soft"
           >
             {t("Return home")}
           </Link>
@@ -69,7 +69,7 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
               router.invalidate();
               reset();
             }}
-            className="inline-flex items-center justify-center bg-gold px-6 py-3.5 text-[15px] font-medium text-on-gold transition-colors hover:bg-gold-soft"
+            className="inline-flex items-center justify-center rounded-full bg-gold px-6 py-3.5 text-[15px] font-medium text-on-gold transition-colors hover:bg-gold-soft"
           >
             {t("Try again")}
           </button>

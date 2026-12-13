@@ -284,7 +284,7 @@ function Gallery() {
               >
                 <SlidersHorizontal size={15} />
                 {t("Filters")}
-                {extraFilters > 0 && <span className="bg-gold px-1.5 text-xs text-on-gold">{extraFilters}</span>}
+                {extraFilters > 0 && <span className="rounded-full bg-gold px-1.5 text-xs text-on-gold">{extraFilters}</span>}
               </button>
               <label className="flex items-center gap-2 text-ink/80">
                 <span className="sr-only">{t("Sort")}</span>

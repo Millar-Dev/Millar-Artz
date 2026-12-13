@@ -173,6 +173,32 @@ Studio-only. Two new pages sit beside "Site & content" in the Studio bar.
   errors. Not yet tested against the production database: that needs the
   migration above.
 
+### Green glass theme (December 2026)
+
+The site's colours moved from plum and berry to light and dark shades of green
+and blue, on the owner's instruction. Logo shape, wordmark and arch are
+unchanged; the logo's accent colour follows the theme (one token,
+`--brand-accent` in `src/styles.css`). The original pattern files are kept;
+green copies (`public/arch-*-green.svg`) are used instead.
+
+- Light: sage-cream wall `#f1f0e8`, forest ink `#142b26`, forest buttons
+  `#1f4a40`. Dark: near-black green `#08130f`, mint accent `#7ccba8`. A green
+  glow and a blue glow sit in opposite corners of every page (`site-ground`).
+- `glass` / `glass-dark`: frosted, blurred panels with a gradient through them
+  — the nav bar, menus, artwork details card and journal cards.
+- Nav: inset glass bar — links left, mark centred, round icon buttons (search,
+  saved works with a count, theme) and the Commissions pill right.
+- Home opening (`HomeHero.tsx`): the opening piece in the arch with a round
+  close-up, two-voice headline, and a 01–03 slider of works with price or
+  status and a button to each.
+- Artwork page (`ArtworkStage.tsx`): a dark stage with the title curved over
+  the painting, the previous and next works faint on either side, and a round
+  "Next work" button; the details follow below in a glass card.
+- Journal: dark opening with the newest piece, its particulars on leader
+  lines, and glass cards for new work and notes.
+- Buttons are pills; interface corners are rounded; artwork keeps square edges.
+- The Easelbook page keeps its own dark-and-gold look.
+
 ## 5. Not done — needs decisions, accounts or paid services
 
 These were in the brief and were **not** built in this phase. Nothing on the

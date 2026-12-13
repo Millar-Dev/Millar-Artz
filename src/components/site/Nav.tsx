@@ -5,7 +5,8 @@ import {
   useRouterState,
 } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
-import { ChevronDown, Search, X } from "lucide-react";
+import { ChevronDown, Heart, Menu as MenuIcon, Search, X } from "lucide-react";
+import { useSavedArtworks } from "@/lib/saved";
 import { categories, disciplines } from "@/lib/gallery-data";
 import { ThemeToggle } from "./ThemeToggle";
 import { BrandLockup } from "./BrandLogo";
@@ -22,8 +23,9 @@ import { useT } from "@/lib/i18n";
  * contact and the answers. Search, currency, language and theme sit at the
  * right on wide screens and inside the menu sheet on phones.
  *
- * The bar is ivory and turns slightly translucent once the page scrolls under
- * it — readable at every point, never a floating pill.
+ * The bar is frosted glass with a gradient through it, inset from the edges
+ * with rounded ends: links on the left, the mark in the middle, round icon
+ * buttons and the Commissions pill on the right.
  */
 type MenuKey = "gallery" | "explore" | "about";
 type BarLink = { to: string; label: string; menu?: MenuKey };
@@ -49,6 +51,8 @@ export function Nav() {
   const [query, setQuery] = useState("");
   const [scrolled, setScrolled] = useState(false);
   const searchRef = useRef<HTMLInputElement>(null);
+  const { ids: savedIds, ready: savedReady } = useSavedArtworks();
+  const savedCount = savedReady ? savedIds.length : 0;
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const root = useLoaderData({ from: "__root__", structuralSharing: false }) as
     { hasLessons?: boolean } | undefined;
@@ -178,31 +182,21 @@ export function Nav() {
     );
   };
 
-  return (
-    <header
-      className={`sticky top-0 z-50 border-b text-ink transition-colors ${
-        scrolled
-          ? "border-ink/12 bg-canvas/90 backdrop-blur-md supports-[backdrop-filter]:bg-canvas/80"
-          : "border-transparent bg-canvas"
-      }`}
-    >
-      <nav className="mx-auto flex h-16 w-full max-w-[90rem] items-center justify-between gap-4 px-4 md:h-[4.5rem] md:px-8">
-        <Link
-          to="/"
-          className="min-w-0 shrink"
-          aria-label={t("MillerArtz — home")}
-        >
-          <BrandLockup
-            className="text-[12px] min-[380px]:text-[13px] md:text-[15px]"
-            markClassName="h-7 w-auto md:h-9"
-            showTagline={false}
-          />
-        </Link>
+  const circle =
+    "h-9 w-9 items-center justify-center rounded-full border border-ink/20 text-ink/80 transition-colors hover:border-ink/50 hover:text-ink";
 
+  return (
+    <header className="sticky top-0 z-50 px-2 pt-2 text-ink sm:px-3 sm:pt-3">
+      <nav
+        className={`glass mx-auto flex h-14 w-full max-w-[90rem] items-center justify-between gap-4 rounded-2xl px-3 transition-shadow md:h-16 md:px-5 lg:grid lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] ${
+          scrolled ? "shadow-[0_10px_30px_-18px_rgba(8,19,15,0.45)]" : ""
+        }`}
+      >
+        {/* Left on wide screens: the five words. */}
         {searching ? (
           <form
             onSubmit={submitSearch}
-            className="hidden flex-1 items-center gap-3 lg:flex lg:max-w-xl"
+            className="hidden items-center gap-3 lg:flex"
             role="search"
           >
             <Search size={16} className="text-ink/70" aria-hidden="true" />
@@ -225,11 +219,11 @@ export function Nav() {
             </button>
           </form>
         ) : (
-          <ul className="hidden items-center gap-7 text-[15px] lg:flex xl:gap-9">
+          <ul className="hidden items-center gap-6 text-[14px] lg:flex xl:gap-8">
             {BAR.map((l) => (
               <li
                 key={l.label}
-                className="relative flex h-[4.5rem] items-center"
+                className="relative flex h-16 items-center"
                 onMouseEnter={() => l.menu && setMenu(l.menu)}
                 onMouseLeave={() => l.menu && setMenu(null)}
               >
@@ -248,14 +242,14 @@ export function Nav() {
                   {t(l.label)}
                   {l.menu && (
                     <ChevronDown
-                      size={14}
+                      size={13}
                       aria-hidden="true"
                       className={`transition-transform ${menu === l.menu ? "rotate-180" : ""}`}
                     />
                   )}
                 </Link>
                 {l.menu && menu === l.menu && (
-                  <div className="absolute left-[-1.25rem] top-full w-64 border border-t-0 border-ink/12 bg-canvas px-5 py-4">
+                  <div className="glass absolute left-[-1.25rem] top-[calc(100%-0.25rem)] w-64 rounded-2xl px-5 py-4 shadow-[0_18px_40px_-20px_rgba(8,19,15,0.5)]">
                     {menuLinks(l.menu, () => setMenu(null))}
                   </div>
                 )}
@@ -264,43 +258,70 @@ export function Nav() {
           </ul>
         )}
 
-        <div className="flex shrink-0 items-center gap-2 sm:gap-4">
+        {/* The mark: left on phones, centred on wide screens. */}
+        <Link
+          to="/"
+          className="min-w-0 shrink lg:justify-self-center"
+          aria-label={t("MillerArtz — home")}
+        >
+          <BrandLockup
+            className="text-[12px] min-[380px]:text-[13px] md:text-[15px]"
+            markClassName="h-7 w-auto md:h-8"
+            showTagline={false}
+          />
+        </Link>
+
+        <div className="flex shrink-0 items-center gap-2 lg:justify-self-end">
           {!searching && (
             <button
               type="button"
               onClick={() => setSearching(true)}
               aria-label={t("Search artworks...")}
-              className="hidden h-8 w-8 items-center justify-center text-ink/70 hover:text-ink lg:inline-flex"
+              className={`${circle} hidden lg:inline-flex`}
             >
-              <Search size={17} />
+              <Search size={16} />
             </button>
           )}
-          <span className="hidden xl:flex">
+          <Link
+            to="/collectors"
+            aria-label={t("Saved works")}
+            title={t("Saved works")}
+            className={`${circle} relative hidden sm:inline-flex`}
+          >
+            <Heart size={16} />
+            {savedCount > 0 && (
+              <span className="absolute -right-1 -top-1 grid h-4 min-w-4 place-items-center rounded-full bg-gold px-1 text-[10px] font-semibold text-on-gold">
+                {savedCount}
+              </span>
+            )}
+          </Link>
+          <span className="hidden 2xl:flex">
             <CurrencySelect compact />
           </span>
-          <span className="hidden sm:flex">
+          <span className="hidden px-1 xl:flex">
             <LanguageSwitch className="text-ink" />
           </span>
           <span className="hidden sm:flex">
-            <ThemeToggle className="text-ink/70 hover:text-ink" />
+            <ThemeToggle className={`${circle} inline-flex !h-9 !w-9`} />
           </span>
           <Link
             to="/commissions"
-            className={`bg-gold px-3 py-2 text-[13px] font-medium text-on-gold transition-colors hover:bg-gold-soft sm:px-4 sm:text-sm ${
+            className={`inline-flex items-center gap-2 rounded-full bg-gold px-3.5 py-2 text-[13px] font-medium text-on-gold transition-colors hover:bg-gold-soft sm:px-4 sm:text-sm ${
               pathname.startsWith("/commissions")
-                ? "underline underline-offset-4"
+                ? "ring-2 ring-gold/30 ring-offset-2 ring-offset-canvas"
                 : ""
             }`}
           >
             {t("Commissions")}
           </Link>
           <button
-            className="px-1 py-2 text-sm text-ink lg:hidden"
+            className={`${circle} inline-flex lg:hidden`}
             onClick={() => setOpen((v) => !v)}
             aria-expanded={open}
             aria-controls="site-menu"
+            aria-label={open ? t("Close") : t("Menu")}
           >
-            {open ? t("Close") : t("Menu")}
+            {open ? <X size={17} /> : <MenuIcon size={17} />}
           </button>
         </div>
       </nav>
@@ -311,7 +332,7 @@ export function Nav() {
         // doorway pattern resting along the bottom.
         <div
           id="site-menu"
-          className="fixed inset-x-0 bottom-0 top-16 z-50 flex flex-col overflow-y-auto bg-canvas md:top-[4.5rem] lg:hidden"
+          className="glass fixed inset-x-2 bottom-2 top-[4.25rem] z-50 flex flex-col overflow-y-auto rounded-2xl sm:inset-x-3 md:top-[5rem] lg:hidden"
         >
           <div className="px-5 pb-8 pt-4">
             <form

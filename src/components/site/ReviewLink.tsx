@@ -44,7 +44,7 @@ export function ReviewLink({
         href={href}
         target="_blank"
         rel="noopener"
-        className="mt-4 inline-flex items-center gap-2 bg-gold px-4 py-2.5 text-[15px] font-medium text-on-gold hover:bg-gold-soft"
+        className="mt-4 inline-flex items-center gap-2 rounded-full bg-gold px-4 py-2.5 text-[15px] font-medium text-on-gold hover:bg-gold-soft"
       >
         <Star size={13} /> {t("Leave a review")}
       </a>

@@ -106,7 +106,7 @@ function Murals() {
             <Link
               to="/commissions"
               search={{ type: "mural-home" }}
-              className="inline-flex items-center gap-2 bg-gold px-7 py-3.5 text-[15px] font-medium text-on-gold hover:bg-gold-soft"
+              className="inline-flex items-center gap-2 rounded-full bg-gold px-7 py-3.5 text-[15px] font-medium text-on-gold hover:bg-gold-soft"
             >
               {t("Commission a mural")}
               <ArrowRight size={15} />
@@ -114,7 +114,7 @@ function Murals() {
             <Link
               to="/faq"
               hash="payment"
-              className="border border-ink/15 px-6 py-3.5 text-[15px] font-medium text-ink/70 hover:text-ink"
+              className="rounded-full border border-ink/15 px-6 py-3.5 text-[15px] font-medium text-ink/70 hover:text-ink"
             >
               {t("How commissions work")}
             </Link>
@@ -197,7 +197,7 @@ function Murals() {
                     <Link
                       to="/contact"
                       search={{ type: "Mural", piece: m.title }}
-                      className="bg-gold px-6 py-3 text-[15px] font-medium text-on-gold hover:bg-gold-soft"
+                      className="rounded-full bg-gold px-6 py-3 text-[15px] font-medium text-on-gold hover:bg-gold-soft"
                     >
                       {t("Commission a wall like this")}
                     </Link>
@@ -225,7 +225,7 @@ function Murals() {
           <Link
             to="/commissions"
             search={{ type: "mural-home" }}
-            className="mt-8 inline-block bg-gold px-8 py-3.5 text-[15px] font-medium text-on-gold hover:bg-gold-soft"
+            className="mt-8 inline-block rounded-full bg-gold px-8 py-3.5 text-[15px] font-medium text-on-gold hover:bg-gold-soft"
           >
             {t("Tell us about your wall")}
           </Link>

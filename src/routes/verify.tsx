@@ -175,7 +175,7 @@ function Verify() {
               </div>
               <div>
                 {result.status === "valid" ? (
-                  <p className="inline-flex items-center gap-2 bg-gold px-3 py-1.5 text-sm font-medium text-on-gold">
+                  <p className="inline-flex items-center gap-2 rounded-full bg-gold px-3 py-1.5 text-sm font-medium text-on-gold">
                     <BadgeCheck size={16} /> {t("Valid certificate")}
                   </p>
                 ) : (

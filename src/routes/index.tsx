@@ -6,6 +6,7 @@ import { Layout } from "@/components/site/Layout";
 import { useCurrency } from "@/components/site/CurrencyProvider";
 import { ArchWindow, BrandMark } from "@/components/site/BrandLogo";
 import { BeforeAfter } from "@/components/site/BeforeAfter";
+import { HomeHero } from "@/components/site/HomeHero";
 import {
   ArtworkCaption,
   btnPrimary,
@@ -148,13 +149,68 @@ function Home() {
       "I'm Miller S.K. Most of my work is charcoal and acrylic: faces close enough to show every tear, East African wildlife, and murals painted straight onto the wall.",
     );
 
+  const rank = (a: Artwork) =>
+    Number(a.status === "available") * 2 + Number(a.featured);
+  // ── The opening slider: the opening piece, then two more for sale or
+  // featured, each with its price (or status) and a link to its page.
+  const slideFor = (a: Artwork) => {
+    const size = formatSizeShort(a.widthCm, a.heightCm, t("cm"));
+    const forSale = a.status === "available" && a.price != null;
+    return {
+      id: a.id,
+      title: t(a.title),
+      kicker: `${t(a.medium)} · ${a.year}`,
+      detail: [size, t(a.categoryLabel)].filter(Boolean).join(" · "),
+      priceLine: forSale
+        ? price(a.price!, a.currency).display
+        : t(STATUS_LABEL[a.status]),
+      isPrice: forSale,
+      image: sized(a.image, 1100),
+      srcSet: srcSetFor(a.image, [640, 960, 1280]),
+      alt: t("{title} — {medium} by Miller S.K.", {
+        title: t(a.title),
+        medium: t(a.medium).trim(),
+      }),
+    };
+  };
+  const openingSlide = heroIsSilenced
+    ? {
+        id: heroRecord?.id ?? null,
+        title: t(hero.title),
+        kicker: `${t(hero.medium)} · ${hero.year}`,
+        detail: heroSize,
+        priceLine: heroStatus.replace(`${t("Available")} · `, ""),
+        isPrice: Boolean(
+          heroRecord?.status === "available" && heroRecord.price != null,
+        ),
+        image: silenced1078,
+        srcSet: `${silenced720} 720w, ${silenced1078} 1078w`,
+        closeUp: silencedDetail,
+        alt: t(
+          "Silenced by Miller S.K. — a charcoal drawing of a young face in tears, two hands pressed over the mouth",
+        ),
+      }
+    : slideFor(chosen!);
+  const heroSlides = [
+    openingSlide,
+    ...[...artworks]
+      .filter(
+        (a) =>
+          a.category !== "mural" &&
+          a.id !== heroRecord?.id &&
+          a.image &&
+          (a.featured || a.status === "available"),
+      )
+      .sort((a, b) => rank(b) - rank(a) || a.sortOrder - b.sortOrder)
+      .slice(0, 2)
+      .map(slideFor),
+  ];
+
   // ── Selected works: the Studio's choice, or pieces for sale then featured.
   const chosenIds = (settings.home_selected_ids ?? "")
     .split(",")
     .map((s) => s.trim())
     .filter(Boolean);
-  const rank = (a: Artwork) =>
-    Number(a.status === "available") * 2 + Number(a.featured);
   const selected = (
     chosenIds.length
       ? chosenIds.map(byId).filter((a): a is Artwork => Boolean(a))
@@ -680,93 +736,7 @@ function Home() {
 
   return (
     <Layout>
-      {/* ── The opening: one piece on the wall ──────────────────────────
-          Phone and tablet: the work first, its label, then the words.
-          Desktop: words on the left, the work at full height, its label to
-          the right of it at the foot — where a gallery puts one. */}
-      <section className="bg-canvas text-ink">
-        <div className="mx-auto grid max-w-[90rem] gap-x-10 px-4 pb-14 pt-4 md:px-8 md:pt-8 lg:min-h-[calc(100svh-4.5rem)] lg:grid-cols-[minmax(0,1fr)_auto_minmax(10rem,14rem)] lg:items-end lg:pb-10 lg:pt-10 xl:gap-x-14">
-          <figure className="contents">
-            <Link
-              to={heroRecord ? "/gallery/$id" : "/gallery"}
-              params={heroRecord ? { id: heroRecord.id } : undefined}
-              className="block lg:col-start-2 lg:row-start-1"
-            >
-              {heroIsSilenced ? (
-                <img
-                  src={silenced1078}
-                  srcSet={`${silenced720} 720w, ${silenced1078} 1078w`}
-                  sizes="(min-width: 1024px) 44vw, (min-width: 768px) 70vw, 100vw"
-                  width={1078}
-                  height={1480}
-                  fetchPriority="high"
-                  alt={t(
-                    "Silenced by Miller S.K. — a charcoal drawing of a young face in tears, two hands pressed over the mouth",
-                  )}
-                  className="mx-auto h-auto max-h-[78svh] w-auto max-w-full md:max-h-[72svh] lg:max-h-[calc(100svh-10rem)]"
-                />
-              ) : (
-                <img
-                  src={sized(hero.image as string, 1280)}
-                  srcSet={srcSetFor(
-                    hero.image as string,
-                    [640, 960, 1280, 1600],
-                  )}
-                  sizes="(min-width: 1024px) 44vw, (min-width: 768px) 70vw, 100vw"
-                  fetchPriority="high"
-                  alt={t(hero.title)}
-                  className="mx-auto h-auto max-h-[78svh] w-auto max-w-full md:max-h-[72svh] lg:max-h-[calc(100svh-10rem)]"
-                />
-              )}
-            </Link>
-            <figcaption className="mt-4 text-sm leading-relaxed text-ink/75 md:text-center lg:col-start-3 lg:row-start-1 lg:mt-0 lg:self-end lg:text-left">
-              <span className="block text-ink">
-                <span className="font-display text-xl italic">
-                  {t(hero.title)}
-                </span>
-                , {hero.year}
-              </span>
-              <span className="block">{t(hero.medium)}</span>
-              {heroSize && <span className="block">{heroSize}</span>}
-              {heroStatus && (
-                <span className="mt-2 block text-ink/90">{heroStatus}</span>
-              )}
-              {heroRecord && (
-                <Link
-                  to="/gallery/$id"
-                  params={{ id: heroRecord.id }}
-                  className={`${textLink} mt-3 text-sm text-gold`}
-                >
-                  {t("About this piece")}
-                  <ArrowRight size={14} />
-                </Link>
-              )}
-            </figcaption>
-          </figure>
-
-          <div className="mt-12 max-w-xl lg:col-start-1 lg:row-start-1 lg:mt-0 lg:pb-1">
-            <BrandMark className="h-10 w-auto text-ink" title="" />
-            <p className="mt-6 text-sm text-ink/70">
-              {t("MillerArtz — Arusha, Tanzania")}
-            </p>
-            <h1 className="mt-3 font-display text-[2.6rem] font-medium leading-[1.02] tracking-[-0.01em] md:text-6xl xl:text-[4.5rem]">
-              {heroTitle}
-            </h1>
-            <p className="mt-6 max-w-md text-base leading-relaxed text-ink/80 md:text-lg">
-              {heroText}
-            </p>
-            <div className="mt-9 flex flex-wrap items-center gap-x-7 gap-y-4">
-              <Link to="/gallery" className={btnPrimary}>
-                {t("Explore the collection")}
-              </Link>
-              <Link to="/commissions" className={`${textLink} text-ink`}>
-                {t("Commission artwork")}
-                <ArrowRight size={15} />
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
+      <HomeHero slides={heroSlides} title={heroTitle} text={heroText} />
 
       {homeSectionOrder(settings.home_sections).map((key) => sections[key]())}
     </Layout>

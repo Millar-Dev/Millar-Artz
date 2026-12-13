@@ -123,13 +123,13 @@ function LearnPost() {
           <div className="mt-6 flex flex-wrap gap-3">
             <Link
               to="/commissions"
-              className="bg-gold px-6 py-3.5 text-[15px] font-medium text-on-gold hover:bg-gold-soft"
+              className="rounded-full bg-gold px-6 py-3.5 text-[15px] font-medium text-on-gold hover:bg-gold-soft"
             >
               {t("Start a commission")}
             </Link>
             <Link
               to="/gallery"
-              className="border border-ink/15 px-5 py-3.5 text-[15px] font-medium text-ink/70 hover:text-ink"
+              className="rounded-full border border-ink/15 px-5 py-3.5 text-[15px] font-medium text-ink/70 hover:text-ink"
             >
               {t("See the work")}
             </Link>

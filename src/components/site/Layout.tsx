@@ -26,7 +26,7 @@ export function Layout({
   const t = useT();
   return (
     <div
-      className={`relative min-h-screen bg-canvas text-ink${dept ? " dept-tinted" : ""}`}
+      className={`relative min-h-screen site-ground text-ink${dept ? " dept-tinted" : ""}`}
       style={
         dept
           ? ({
