@@ -1,6 +1,10 @@
 import { createFileRoute, useRouter } from "@tanstack/react-router";
-import { HomePagePanel, MediaLibraryPanel } from "@/components/studio/HomeEditor";
+import {
+  HomePagePanel,
+  MediaLibraryPanel,
+} from "@/components/studio/HomeEditor";
 import { CertificatesPanel } from "@/components/studio/Certificates";
+import { convertInquiry } from "@/lib/data/crm";
 import { sized } from "@/lib/images";
 import { useEffect, useRef, useState } from "react";
 import { Layout } from "@/components/site/Layout";
@@ -32,7 +36,11 @@ import {
   type ArtworkStatus,
 } from "@/lib/gallery-data";
 import { formatSizeShort } from "@/lib/artwork-size";
-import { adminLogin, adminLogout, checkAdminSession } from "@/lib/data/admin-auth";
+import {
+  adminLogin,
+  adminLogout,
+  checkAdminSession,
+} from "@/lib/data/admin-auth";
 import {
   deleteArtwork,
   listArtworks,
@@ -40,7 +48,11 @@ import {
   uploadArtworkImage,
   upsertArtwork,
 } from "@/lib/data/artworks";
-import { getSiteImage, updateSiteImage, uploadSiteImage } from "@/lib/data/site-images";
+import {
+  getSiteImage,
+  updateSiteImage,
+  uploadSiteImage,
+} from "@/lib/data/site-images";
 import {
   deleteInquiry,
   getAlertStatus,
@@ -89,15 +101,19 @@ export const Route = createFileRoute("/studio")({
     // Lessons and the Studio-written content, drafts included. Each falls
     // back to an empty list so a table that hasn't been created yet shows an
     // empty panel rather than breaking the whole dashboard.
-    const [learnPosts, mediaItems, trainingOffers, aboutEntries] = await Promise.all([
-      listAllLearnPosts().catch(() => []),
-      listAllMediaItems().catch(() => []),
-      listAllTrainingOffers().catch(() => []),
-      listAllAboutEntries().catch(() => []),
-    ]);
+    const [learnPosts, mediaItems, trainingOffers, aboutEntries] =
+      await Promise.all([
+        listAllLearnPosts().catch(() => []),
+        listAllMediaItems().catch(() => []),
+        listAllTrainingOffers().catch(() => []),
+        listAllAboutEntries().catch(() => []),
+      ]);
     // Private settings (the alert inbox) never travel with the public page
     // data, so the Studio asks for them separately.
-    const settingsWithPrivate = { ...settings, ...(await getPrivateSettings()) };
+    const settingsWithPrivate = {
+      ...settings,
+      ...(await getPrivateSettings()),
+    };
     return {
       isAdmin: true as const,
       artworks: rows.map(fromArtworkRow),
@@ -112,7 +128,12 @@ export const Route = createFileRoute("/studio")({
       settings: settingsWithPrivate,
     };
   },
-  head: () => ({ meta: [{ title: "Studio — MillerArtz" }, { name: "robots", content: "noindex" }] }),
+  head: () => ({
+    meta: [
+      { title: "Studio — MillerArtz" },
+      { name: "robots", content: "noindex" },
+    ],
+  }),
   component: Studio,
 });
 
@@ -174,7 +195,9 @@ function LoginScreen({ onSuccess }: { onSuccess: () => void }) {
       }
       onSuccess();
     } catch {
-      setError("Studio isn't connected yet — set ADMIN_PASSWORD and ADMIN_SESSION_SECRET.");
+      setError(
+        "Studio isn't connected yet — set ADMIN_PASSWORD and ADMIN_SESSION_SECRET.",
+      );
     } finally {
       setBusy(false);
     }
@@ -182,11 +205,16 @@ function LoginScreen({ onSuccess }: { onSuccess: () => void }) {
 
   return (
     <section className="flex min-h-[70vh] items-center justify-center px-6 py-20">
-      <form onSubmit={submit} className="w-full max-w-sm border border-ink/10 bg-paper p-8">
+      <form
+        onSubmit={submit}
+        className="w-full max-w-sm border border-ink/10 bg-paper p-8"
+      >
         <h1 className="font-display font-bold text-2xl text-ink">Studio</h1>
         <p className="mt-2 text-sm text-ink/70">Private — for Miller only.</p>
         <label className="mt-8 block">
-          <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-ink/70">Password</span>
+          <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-ink/70">
+            Password
+          </span>
           <input
             type="password"
             autoFocus
@@ -230,7 +258,11 @@ function Dashboard({
 }: {
   initialArtworks: Artwork[];
   initialPortrait: { id: string; image_path: string; caption: string } | null;
-  initialStudioPhoto: { id: string; image_path: string; caption: string } | null;
+  initialStudioPhoto: {
+    id: string;
+    image_path: string;
+    caption: string;
+  } | null;
   initialInquiries: InquiryRow[];
   initialSubscribers: SubscriberRow[];
   initialLearnPosts: LearnPostRow[];
@@ -282,7 +314,19 @@ function Dashboard({
             Changes here go live on the Home and Gallery pages immediately.
           </p>
         </div>
-        <div className="flex gap-3">
+        <div className="flex flex-wrap gap-3">
+          <a
+            href="/studio/commissions"
+            className="inline-flex items-center gap-2 border border-ink/20 px-4 py-2 text-sm text-ink hover:border-ink"
+          >
+            Commissions
+          </a>
+          <a
+            href="/studio/clients"
+            className="inline-flex items-center gap-2 border border-ink/20 px-4 py-2 text-sm text-ink hover:border-ink"
+          >
+            Clients
+          </a>
           <button
             onClick={() => setEditing(emptyDraft())}
             className="inline-flex items-center gap-2 rounded-sm bg-gold px-4 py-2 text-xs font-bold uppercase tracking-[0.15em] text-on-gold"
@@ -340,8 +384,8 @@ function Dashboard({
 
       {/* Artworks table */}
       <p className="mt-10 text-xs text-ink/70">
-        Order here is the order pieces appear in their category row — the top
-        of each category leads the row on the Home page.
+        Order here is the order pieces appear in their category row — the top of
+        each category leads the row on the Home page.
       </p>
       <div className="mt-3 space-y-3">
         {artworks.map((a, i) => (
@@ -367,13 +411,21 @@ function Dashboard({
                 <ChevronDown size={16} />
               </button>
             </div>
-            <img src={sized(a.image, 120)} alt="" className="h-16 w-14 rounded-sm object-cover" />
+            <img
+              src={sized(a.image, 120)}
+              alt=""
+              className="h-16 w-14 rounded-sm object-cover"
+            />
             <div className="min-w-0 flex-1">
-              <p className="truncate font-display font-bold text-lg text-ink">{a.title}</p>
+              <p className="truncate font-display font-bold text-lg text-ink">
+                {a.title}
+              </p>
               <p className="text-xs uppercase tracking-widest text-ink/70">
                 {a.categoryLabel} · {a.medium}
-                {a.widthCm ? ` · ${formatSizeShort(a.widthCm, a.heightCm)}` : ""} ·{" "}
-                {STATUS_LABEL[a.status]}
+                {a.widthCm
+                  ? ` · ${formatSizeShort(a.widthCm, a.heightCm)}`
+                  : ""}{" "}
+                · {STATUS_LABEL[a.status]}
                 {a.featured ? " · ★ featured" : ""}
               </p>
             </div>
@@ -563,7 +615,10 @@ function HeroPicker({
  * Vercel — the line says so plainly, with the one step that turns it on.
  */
 function AlertStatus() {
-  const [status, setStatus] = useState<{ configured: boolean; to: string } | null>(null);
+  const [status, setStatus] = useState<{
+    configured: boolean;
+    to: string;
+  } | null>(null);
   const [sending, setSending] = useState(false);
   const [result, setResult] = useState("");
 
@@ -580,7 +635,11 @@ function AlertStatus() {
     setResult("");
     try {
       const r = await triggerTestAlert();
-      setResult(r.ok ? "Test sent — check your inbox (and spam, the first time)." : r.reason);
+      setResult(
+        r.ok
+          ? "Test sent — check your inbox (and spam, the first time)."
+          : r.reason,
+      );
     } catch {
       setResult("Couldn't send the test.");
     } finally {
@@ -593,23 +652,24 @@ function AlertStatus() {
       {status.configured ? (
         <div className="flex flex-wrap items-center gap-3">
           <span>
-            <span className="font-semibold text-ink">Email alerts are on.</span> Each new
-            enquiry is emailed to {status.to} as it arrives.
+            <span className="font-semibold text-ink">Email alerts are on.</span>{" "}
+            Each new enquiry is emailed to {status.to} as it arrives.
           </span>
           <button
             onClick={test}
             disabled={sending}
             className="inline-flex items-center gap-1.5 rounded-sm border border-ink/15 px-3 py-1.5 font-medium text-ink/75 hover:text-ink disabled:opacity-50"
           >
-            {sending && <Loader2 size={12} className="animate-spin" />} Send test alert
+            {sending && <Loader2 size={12} className="animate-spin" />} Send
+            test alert
           </button>
           {result && <span className="italic text-gold">{result}</span>}
         </div>
       ) : (
         <span>
-          <span className="font-semibold text-ink">Email alerts are off.</span> Add a
-          RESEND_API_KEY in Vercel → Settings → Environment Variables to be emailed
-          whenever an enquiry arrives.
+          <span className="font-semibold text-ink">Email alerts are off.</span>{" "}
+          Add a RESEND_API_KEY in Vercel → Settings → Environment Variables to
+          be emailed whenever an enquiry arrives.
         </span>
       )}
     </div>
@@ -681,6 +741,16 @@ function InquiriesPanel({ initial }: { initial: InquiryRow[] }) {
                 </p>
               </div>
               <div className="flex shrink-0 gap-2">
+                <TrackButton
+                  inquiryId={r.id}
+                  onTracked={() =>
+                    setRows((rs) =>
+                      rs.map((x) =>
+                        x.id === r.id ? { ...x, handled: true } : x,
+                      ),
+                    )
+                  }
+                />
                 <button
                   onClick={() => toggleHandled(r)}
                   className="rounded-sm border border-ink/15 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.15em] text-ink/70 hover:border-gold hover:text-gold"
@@ -744,9 +814,7 @@ function SubscribersPanel({ initial }: { initial: SubscriberRow[] }) {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h2 className="font-display font-bold text-2xl text-ink">
           Collector&rsquo;s Circle{" "}
-          <span className="text-base not- text-ink/70">
-            ({rows.length})
-          </span>
+          <span className="text-base not- text-ink/70">({rows.length})</span>
         </h2>
         {rows.length > 0 && (
           <button
@@ -790,14 +858,20 @@ function SubscribersPanel({ initial }: { initial: SubscriberRow[] }) {
 /** Contact details and social links — editable without a deploy. */
 /** The fields the Contact & social panel owns — and the only ones it saves. */
 const CONTACT_FIELDS = [
-  ...SOCIAL_PROFILES.map((p) => [p.key, `${p.label} URL`, p.placeholder] as const),
+  ...SOCIAL_PROFILES.map(
+    (p) => [p.key, `${p.label} URL`, p.placeholder] as const,
+  ),
   ["whatsapp_number", "WhatsApp number", "255616110100"],
   ["email", "Email (shown on the site)", "millar@millerartz.com"],
   ["alert_email", "Enquiry alerts go to", "millarkitumi04@gmail.com"],
   ["phone_primary", "Phone (primary)", "+255 616 110 100"],
   ["phone_secondary", "Phone (secondary)", "+255 754 300 543"],
   ["location", "Location", "Arusha, Tanzania — visits by appointment."],
-  ["map_url", "Studio map link (Google Maps → Share)", "https://maps.app.goo.gl/…"],
+  [
+    "map_url",
+    "Studio map link (Google Maps → Share)",
+    "https://maps.app.goo.gl/…",
+  ],
   ["payment_mobile", "Payment: mobile money number", "+255 793 730 227"],
   ["payment_lipa_bank", "Payment: Lipa Namba bank", "Equity Bank"],
   ["payment_lipa_namba", "Payment: Lipa Namba", "80025069"],
@@ -805,7 +879,11 @@ const CONTACT_FIELDS = [
   ["paypal_name", "PayPal name", "Miller Kitumi"],
   ["paypal_link", "PayPal link (optional)", "https://paypal.me/…"],
   ["google_profile_url", "Google Business Profile link", "https://g.page/r/…"],
-  ["google_review_url", "Google review link (Ask for reviews)", "https://g.page/r/…/review"],
+  [
+    "google_review_url",
+    "Google review link (Ask for reviews)",
+    "https://g.page/r/…/review",
+  ],
 ] as const;
 
 function SettingsPanel({ initial }: { initial: SiteSettings }) {
@@ -833,7 +911,9 @@ function SettingsPanel({ initial }: { initial: SiteSettings }) {
       setSaved(true);
     } catch (err) {
       // e.g. a map link that isn't Google Maps — say so rather than failing silently.
-      setError(err instanceof Error ? err.message : "Couldn't save these details.");
+      setError(
+        err instanceof Error ? err.message : "Couldn't save these details.",
+      );
     } finally {
       setBusy(false);
     }
@@ -841,11 +921,14 @@ function SettingsPanel({ initial }: { initial: SiteSettings }) {
 
   return (
     <section className="mt-16 border-t border-ink/10 pt-10">
-      <h2 className="font-display font-bold text-2xl text-ink">Contact &amp; social</h2>
+      <h2 className="font-display font-bold text-2xl text-ink">
+        Contact &amp; social
+      </h2>
       <p className="mt-1 text-xs text-ink/70">
         Shown in the footer and on the Contact page. Social icons stay hidden
-        until you add a real profile link. For the map, open your studio's pin in
-        Google Maps, tap Share, and paste the link — leave it empty to hide the map.
+        until you add a real profile link. For the map, open your studio's pin
+        in Google Maps, tap Share, and paste the link — leave it empty to hide
+        the map.
       </p>
 
       <div className="mt-6 grid gap-5 sm:grid-cols-2">
@@ -938,12 +1021,16 @@ function PortraitEditor({
         onClick={() => fileRef.current?.click()}
         className="inline-flex items-center gap-2 rounded-sm border border-ink/15 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.15em] text-ink/70 disabled:opacity-50"
       >
-        {busy ? <Loader2 size={12} className="animate-spin" /> : <Upload size={12} />} Replace photo
+        {busy ? (
+          <Loader2 size={12} className="animate-spin" />
+        ) : (
+          <Upload size={12} />
+        )}{" "}
+        Replace photo
       </button>
     </div>
   );
 }
-
 
 function ArtworkEditor({
   draft,
@@ -1003,12 +1090,23 @@ function ArtworkEditor({
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
-    if (!form.title?.trim() || !form.category || !form.medium?.trim() || !form.image || !form.year || !form.status) {
-      setError("Title, category, medium, year, status and an image are all required.");
+    if (
+      !form.title?.trim() ||
+      !form.category ||
+      !form.medium?.trim() ||
+      !form.image ||
+      !form.year ||
+      !form.status
+    ) {
+      setError(
+        "Title, category, medium, year, status and an image are all required.",
+      );
       return;
     }
     if (form.status === "available" && form.price == null) {
-      setError("A piece that's available needs a price — or set it to “Not for sale”.");
+      setError(
+        "A piece that's available needs a price — or set it to “Not for sale”.",
+      );
       return;
     }
     setBusy(true);
@@ -1061,7 +1159,11 @@ function ArtworkEditor({
           <h2 className="font-display font-bold text-2xl text-ink">
             {draft.id ? "Edit artwork" : "New artwork"}
           </h2>
-          <button type="button" onClick={onClose} className="text-ink/70 hover:text-ink">
+          <button
+            type="button"
+            onClick={onClose}
+            className="text-ink/70 hover:text-ink"
+          >
             <X size={20} />
           </button>
         </div>
@@ -1084,7 +1186,11 @@ function ArtworkEditor({
               className="block h-40 w-full overflow-hidden rounded-sm border border-dashed border-ink/20 bg-ink/5"
             >
               {imagePreview ? (
-                <img src={imagePreview} alt="" className="h-full w-full object-cover" />
+                <img
+                  src={imagePreview}
+                  alt=""
+                  className="h-full w-full object-cover"
+                />
               ) : (
                 <span className="flex h-full items-center justify-center text-xs text-ink/70">
                   {busy ? "Uploading…" : "Upload image"}
@@ -1110,7 +1216,11 @@ function ArtworkEditor({
               className="mt-2 block h-24 w-full overflow-hidden rounded-sm border border-dashed border-ink/20 bg-ink/5"
             >
               {beforePreview ? (
-                <img src={beforePreview} alt="" className="h-full w-full object-cover" />
+                <img
+                  src={beforePreview}
+                  alt=""
+                  className="h-full w-full object-cover"
+                />
               ) : (
                 <span className="flex h-full items-center justify-center px-2 text-center text-[11px] leading-tight text-ink/70">
                   Before photo
@@ -1146,7 +1256,9 @@ function ArtworkEditor({
               <Field label="Category" required>
                 <select
                   value={form.category ?? ""}
-                  onChange={(e) => update("category", e.target.value as Artwork["category"])}
+                  onChange={(e) =>
+                    update("category", e.target.value as Artwork["category"])
+                  }
                   className="w-full border-b border-ink/20 bg-transparent py-2 text-ink focus:border-gold focus:outline-none"
                 >
                   {categories
@@ -1161,7 +1273,9 @@ function ArtworkEditor({
               <Field label="Status" required>
                 <select
                   value={form.status ?? "available"}
-                  onChange={(e) => update("status", e.target.value as ArtworkStatus)}
+                  onChange={(e) =>
+                    update("status", e.target.value as ArtworkStatus)
+                  }
                   className="w-full border-b border-ink/20 bg-transparent py-2 text-ink focus:border-gold focus:outline-none"
                 >
                   {ARTWORK_STATUSES.map((s) => (
@@ -1200,7 +1314,12 @@ function ArtworkEditor({
                 min="0"
                 step="0.1"
                 value={form.widthCm ?? ""}
-                onChange={(e) => update("widthCm", e.target.value === "" ? null : Number(e.target.value))}
+                onChange={(e) =>
+                  update(
+                    "widthCm",
+                    e.target.value === "" ? null : Number(e.target.value),
+                  )
+                }
                 placeholder="W"
                 aria-label="Width in cm"
                 className="w-full border-b border-ink/20 bg-transparent py-2 text-ink placeholder:text-ink/60 focus:border-gold focus:outline-none"
@@ -1211,7 +1330,12 @@ function ArtworkEditor({
                 min="0"
                 step="0.1"
                 value={form.heightCm ?? ""}
-                onChange={(e) => update("heightCm", e.target.value === "" ? null : Number(e.target.value))}
+                onChange={(e) =>
+                  update(
+                    "heightCm",
+                    e.target.value === "" ? null : Number(e.target.value),
+                  )
+                }
                 placeholder="H"
                 aria-label="Height in cm"
                 className="w-full border-b border-ink/20 bg-transparent py-2 text-ink placeholder:text-ink/60 focus:border-gold focus:outline-none"
@@ -1230,7 +1354,11 @@ function ArtworkEditor({
                   e.target.value === "" ? null : Number(e.target.value),
                 )
               }
-              placeholder={form.status === "available" ? "Required for sale" : "Optional — not shown"}
+              placeholder={
+                form.status === "available"
+                  ? "Required for sale"
+                  : "Optional — not shown"
+              }
               className="w-full border-b border-ink/20 bg-transparent py-2 text-ink placeholder:text-ink/60 focus:border-gold focus:outline-none"
             />
           </Field>
@@ -1299,5 +1427,48 @@ function Field({
       </span>
       <div className="mt-1">{children}</div>
     </label>
+  );
+}
+
+/** Turns an enquiry into a tracked commission (client found or created by
+ *  email) and opens it on the Commissions board. */
+function TrackButton({
+  inquiryId,
+  onTracked,
+}: {
+  inquiryId: string;
+  onTracked: () => void;
+}) {
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+  return (
+    <span className="inline-flex flex-col items-end">
+      <button
+        onClick={async () => {
+          setBusy(true);
+          setError("");
+          try {
+            const c = await convertInquiry({ data: inquiryId });
+            onTracked();
+            window.location.href = `/studio/commissions?open=${c.id}`;
+          } catch (e) {
+            setError(e instanceof Error ? e.message : "Couldn't track it.");
+            setBusy(false);
+          }
+        }}
+        disabled={busy}
+        className="bg-gold px-3 py-1.5 text-sm text-on-gold hover:bg-gold-soft disabled:opacity-50"
+      >
+        {busy ? "Opening…" : "Track as commission"}
+      </button>
+      {error && (
+        <span
+          role="alert"
+          className="mt-1 max-w-[16rem] text-right text-xs text-gold"
+        >
+          {error}
+        </span>
+      )}
+    </span>
   );
 }

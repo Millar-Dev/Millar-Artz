@@ -110,6 +110,8 @@ export interface IssueInput {
   signed?: boolean;
   collectorName?: string;
   notes?: string;
+  /** The CRM client it is issued to, if any. */
+  clientId?: string | null;
 }
 
 export const issueCertificate = createServerFn({ method: "POST" })
@@ -163,6 +165,7 @@ export const issueCertificate = createServerFn({ method: "POST" })
           signed: Boolean(input.signed),
           collector_name: (input.collectorName ?? "").trim().slice(0, 160),
           notes: (input.notes ?? "").trim().slice(0, 2000),
+          ...(input.clientId ? { client_id: String(input.clientId) } : {}),
         })
         .select("*")
         .single();

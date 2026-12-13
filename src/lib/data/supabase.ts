@@ -130,6 +130,94 @@ export interface Database {
         new_id: string;
         created_at?: string;
       }>;
+      /** CRM (added 2026-12-13): clients, their commissions and the contact
+       *  history. Studio-only; never read by a public function. */
+      clients: TableConfig<
+        {
+          id: string;
+          name: string;
+          email: string;
+          phone: string;
+          kind: string;
+          organisation: string;
+          location: string;
+          notes: string;
+          archived: boolean;
+          created_at: string;
+          updated_at: string;
+        },
+        {
+          id?: string;
+          name: string;
+          email?: string;
+          phone?: string;
+          kind?: string;
+          organisation?: string;
+          location?: string;
+          notes?: string;
+          archived?: boolean;
+          updated_at?: string;
+        }
+      >;
+      commissions: TableConfig<
+        {
+          id: string;
+          client_id: string;
+          title: string;
+          type: string;
+          description: string;
+          stage: string;
+          stage_changed_at: string;
+          budget: string;
+          quote_amount: number | null;
+          quote_currency: string;
+          quote_sent_on: string | null;
+          deposit_amount: number | null;
+          due_date: string | null;
+          inquiry_id: string | null;
+          artwork_id: string | null;
+          created_at: string;
+          updated_at: string;
+        },
+        {
+          id?: string;
+          client_id: string;
+          title: string;
+          type?: string;
+          description?: string;
+          stage?: string;
+          stage_changed_at?: string;
+          budget?: string;
+          quote_amount?: number | null;
+          quote_currency?: string;
+          quote_sent_on?: string | null;
+          deposit_amount?: number | null;
+          due_date?: string | null;
+          inquiry_id?: string | null;
+          artwork_id?: string | null;
+          updated_at?: string;
+        }
+      >;
+      client_activities: TableConfig<
+        {
+          id: string;
+          client_id: string;
+          commission_id: string | null;
+          kind: string;
+          body: string;
+          amount: number | null;
+          occurred_at: string;
+          created_at: string;
+        },
+        {
+          client_id: string;
+          commission_id?: string | null;
+          kind?: string;
+          body?: string;
+          amount?: number | null;
+          occurred_at?: string;
+        }
+      >;
       /** Certificates of authenticity (added 2026-12-13). The artwork's
        *  details are copied in at issue; collector_name and notes are
        *  studio-only and never leave the server through public functions. */
@@ -153,6 +241,7 @@ export interface Database {
           status: string;
           revoked_on: string | null;
           revoked_reason: string;
+          client_id?: string | null;
           created_at: string;
           updated_at: string;
         },
@@ -171,6 +260,7 @@ export interface Database {
           signed?: boolean;
           collector_name?: string;
           notes?: string;
+          client_id?: string | null;
         }
       >;
       site_images: TableConfig<{

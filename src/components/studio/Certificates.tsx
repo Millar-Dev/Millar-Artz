@@ -25,6 +25,7 @@ import {
   updateSiteImage,
   uploadSiteImage,
 } from "@/lib/data/site-images";
+import { listClientNames } from "@/lib/data/crm";
 
 /**
  * Studio → Certificates of authenticity.
@@ -233,6 +234,13 @@ function IssueForm({
     new Date().toISOString().slice(0, 10),
   );
   const [collector, setCollector] = useState("");
+  const [clientId, setClientId] = useState("");
+  const [clients, setClients] = useState<{ id: string; name: string }[]>([]);
+  useEffect(() => {
+    listClientNames()
+      .then(setClients)
+      .catch(() => setClients([]));
+  }, []);
   const [notes, setNotes] = useState("");
   const [signed, setSigned] = useState(hasSignature);
   const [confirmDuplicate, setConfirmDuplicate] = useState(false);
@@ -264,6 +272,7 @@ function IssueForm({
     try {
       const row = await issueCertificate({
         data: {
+          clientId: clientId || null,
           artworkId,
           edition,
           issuedOn,
@@ -401,6 +410,29 @@ function IssueForm({
             3 · For the studio's records (never printed or shown publicly)
           </p>
           <div className="mt-2 grid max-w-xl gap-4 sm:grid-cols-2">
+            {clients.length > 0 && (
+              <label className="block sm:col-span-2">
+                <span className="text-xs text-ink/70">
+                  Client (from Studio → Clients)
+                </span>
+                <select
+                  value={clientId}
+                  onChange={(e) => {
+                    setClientId(e.target.value);
+                    const c = clients.find((x) => x.id === e.target.value);
+                    if (c && !collector) setCollector(c.name);
+                  }}
+                  className={input}
+                >
+                  <option value="">Not linked</option>
+                  {clients.map((c) => (
+                    <option key={c.id} value={c.id}>
+                      {c.name}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            )}
             <label className="block">
               <span className="text-xs text-ink/70">Collector's name</span>
               <input

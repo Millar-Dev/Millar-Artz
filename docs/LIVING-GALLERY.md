@@ -141,6 +141,38 @@ Commission a piece.
   revoked → stamp on the print. Not yet tested against the production
   database: that needs the migration above.
 
+### Clients and commission management (CRM)
+
+Studio-only. Two new pages sit beside "Site & content" in the Studio bar.
+
+| Part | Where |
+| --- | --- |
+| Tables `clients`, `commissions`, `client_activities`; adds a nullable `client_id` to `certificates` (nothing else altered) | `supabase/migrations/20261213_crm.sql` — **run once in the Supabase SQL editor**; reverse with `…_down.sql`. Until then both pages say so instead of failing. |
+| Commission board: a column per stage (New inquiry → Under review → Consultation → Quotation sent → Awaiting approval → Deposit received → In progress → Awaiting client approval → Completed → Delivered, plus Archived) | `/studio/commissions` |
+| Clients: search, kind (collector / commission client / business / other), profile with commissions, timeline, website enquiries, certificates, contact buttons (email, call, WhatsApp), private notes | `/studio/clients` |
+| "Track as commission" on each website enquiry in the Studio inbox | Studio → enquiries |
+
+- Each commission has a quotation and currency, deposit asked for, due date,
+  brief, the client's own budget wording, and an optional link to the finished
+  artwork in the archive. Paid and balance are worked out from recorded
+  payments, never typed in.
+- Every stage move is written to the timeline automatically and cannot be
+  deleted; notes, calls, WhatsApp messages, meetings, quotations and payments
+  are added by hand. A quotation entry with an amount updates the quotation.
+- The board summary counts active commissions, ones waiting on a yes or a
+  deposit, ones due within 14 days, and money still owed per currency.
+- Tracking an enquiry finds the client by email (or creates one), opens a
+  commission from the request, logs it at the enquiry date and marks the
+  enquiry handled. Tracking it twice opens the same commission.
+- Clients are archived, never deleted. Nothing here is shown on the public
+  site; both pages refuse without sign-in and are never indexed.
+- Tested locally end to end with a temporary in-memory store (removed before
+  commit): 19 checks — create, stage moves, payments and balance, quotation
+  update, undeletable stage entries, summary, enquiry tracking and repeat,
+  client profile, notes, archive, sign-in refusal, phone layout, no page
+  errors. Not yet tested against the production database: that needs the
+  migration above.
+
 ## 5. Not done — needs decisions, accounts or paid services
 
 These were in the brief and were **not** built in this phase. Nothing on the
@@ -150,7 +182,7 @@ site pretends otherwise.
 | --- | --- |
 | Shopping bag, checkout, reservations, receipts, order tracking | A payment provider choice and approval (e.g. Pesapal, Flutterwave, DPO, Stripe — fees vary by provider), new tables (orders, reservations), and webhook verification. Today "Buy this piece" hands over to WhatsApp with the payment details already on the page. |
 | Customer accounts, client portal, commission progress, private viewing rooms | An authentication decision (Supabase Auth is available at no extra cost on the current plan), new tables with row-level security, and invitation flows. |
-| CRM, quotations, project stages, financial reports | Overlaps with Easelbook; recommend designing the Easelbook integration first rather than duplicating it. |
+| Financial reports, invoices and receipts | Built: clients, stages, quotations and payments (above). Not built: formal invoices/receipts and reports, which overlap with Easelbook. |
 | Journal articles written as journal entries (rather than Learn notes) | A `journal_posts` table and Studio panel, or reuse of Learn with a "journal" type. |
 | Draft mode, scheduled publishing and version history for the home-page editor | A settings history table. Today changes are live on save; the device preview shows what is saved. |
 | Privacy policy and terms & conditions | Owner-approved legal wording. Not written, to avoid inventing legal terms. Shipping and payment link to the existing FAQ answers. |
