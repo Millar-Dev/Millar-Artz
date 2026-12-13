@@ -159,7 +159,15 @@ export const PRIVATE_SETTING_KEYS = ["alert_email"] as const satisfies readonly 
 
 export const getSiteSettings = createServerFn({ method: "GET" }).handler(
   async (): Promise<SiteSettings> => {
-    if (!isSupabaseConfigured()) return SETTING_DEFAULTS;
+    // Private keys are blanked on every path — including this one, which
+    // previews without database variables take, or the default alert inbox
+    // would be sent to the browser.
+    const publicDefaults = () => {
+      const s = { ...SETTING_DEFAULTS };
+      for (const key of PRIVATE_SETTING_KEYS) s[key] = "";
+      return s;
+    };
+    if (!isSupabaseConfigured()) return publicDefaults();
     // Private rows (login attempt records) share this table; leave them out.
     const { data, error } = await getSupabaseAdmin()
       .from("site_settings")
@@ -167,7 +175,7 @@ export const getSiteSettings = createServerFn({ method: "GET" }).handler(
       .not("key", "like", "login_guard:%");
     if (error) {
       console.error("getSiteSettings failed:", error.message);
-      return SETTING_DEFAULTS;
+      return publicDefaults();
     }
     const settings = { ...SETTING_DEFAULTS };
     for (const row of (data ?? []) as { key: string; value: string }[]) {
