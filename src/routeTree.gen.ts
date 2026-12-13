@@ -17,6 +17,7 @@ import { Route as CollectorsRouteImport } from './routes/collectors'
 import { Route as CommissionsRouteImport } from './routes/commissions'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as DanceRouteImport } from './routes/dance'
+import { Route as DownloadRouteImport } from './routes/download'
 import { Route as EaselbookRouteImport } from './routes/easelbook'
 import { Route as FaqRouteImport } from './routes/faq'
 import { Route as GalleryRouteImport } from './routes/gallery'
@@ -75,6 +76,11 @@ const ContactRoute = ContactRouteImport.update({
 const DanceRoute = DanceRouteImport.update({
   id: '/dance',
   path: '/dance',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DownloadRoute = DownloadRouteImport.update({
+  id: '/download',
+  path: '/download',
   getParentRoute: () => rootRouteImport,
 } as any)
 const EaselbookRoute = EaselbookRouteImport.update({
@@ -182,6 +188,7 @@ export interface FileRoutesByFullPath {
   '/commissions': typeof CommissionsRoute
   '/contact': typeof ContactRoute
   '/dance': typeof DanceRoute
+  '/download': typeof DownloadRoute
   '/easelbook': typeof EaselbookRoute
   '/faq': typeof FaqRoute
   '/gallery': typeof GalleryRoute
@@ -211,6 +218,7 @@ export interface FileRoutesByTo {
   '/commissions': typeof CommissionsRoute
   '/contact': typeof ContactRoute
   '/dance': typeof DanceRoute
+  '/download': typeof DownloadRoute
   '/easelbook': typeof EaselbookRoute
   '/faq': typeof FaqRoute
   '/gallery': typeof GalleryRoute
@@ -241,6 +249,7 @@ export interface FileRoutesById {
   '/commissions': typeof CommissionsRoute
   '/contact': typeof ContactRoute
   '/dance': typeof DanceRoute
+  '/download': typeof DownloadRoute
   '/easelbook': typeof EaselbookRoute
   '/faq': typeof FaqRoute
   '/gallery': typeof GalleryRoute
@@ -272,6 +281,7 @@ export interface FileRouteTypes {
     | '/commissions'
     | '/contact'
     | '/dance'
+    | '/download'
     | '/easelbook'
     | '/faq'
     | '/gallery'
@@ -301,6 +311,7 @@ export interface FileRouteTypes {
     | '/commissions'
     | '/contact'
     | '/dance'
+    | '/download'
     | '/easelbook'
     | '/faq'
     | '/gallery'
@@ -330,6 +341,7 @@ export interface FileRouteTypes {
     | '/commissions'
     | '/contact'
     | '/dance'
+    | '/download'
     | '/easelbook'
     | '/faq'
     | '/gallery'
@@ -360,6 +372,7 @@ export interface RootRouteChildren {
   CommissionsRoute: typeof CommissionsRoute
   ContactRoute: typeof ContactRoute
   DanceRoute: typeof DanceRoute
+  DownloadRoute: typeof DownloadRoute
   EaselbookRoute: typeof EaselbookRoute
   FaqRoute: typeof FaqRoute
   GalleryRoute: typeof GalleryRoute
@@ -437,6 +450,13 @@ declare module '@tanstack/react-router' {
       path: '/dance'
       fullPath: '/dance'
       preLoaderRoute: typeof DanceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/download': {
+      id: '/download'
+      path: '/download'
+      fullPath: '/download'
+      preLoaderRoute: typeof DownloadRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/easelbook': {
@@ -584,6 +604,7 @@ const rootRouteChildren: RootRouteChildren = {
   CommissionsRoute: CommissionsRoute,
   ContactRoute: ContactRoute,
   DanceRoute: DanceRoute,
+  DownloadRoute: DownloadRoute,
   EaselbookRoute: EaselbookRoute,
   FaqRoute: FaqRoute,
   GalleryRoute: GalleryRoute,

@@ -69,27 +69,32 @@ export const Route = createFileRoute("/easelbook")({
   head: ({ matches }) => {
     const lang = langOf(matches);
     const t = translator(lang);
-    const title = t("Easelbook — the studio app for artists | MillerArtz");
+    const title = t(
+      "Easelbook — Art Business App for Artists: Price, Invoice & Get Paid | Free Download",
+    );
     const description = t(
-      "Price commissions, track payments, and build your art portfolio. Download Easelbook free for Android, iPhone, Windows, Mac or any browser.",
+      "Easelbook is the studio business app for artists: price commissions and murals, send quotes and invoices, track payments, expenses and profit. Free download for Android, iPhone, Windows, Mac and the web.",
     );
     return {
       meta: [
         {
           name: "keywords",
           content: t(
-            "Easelbook, MillerArtz app, artist app, art business app, commission pricing, mural pricing calculator, invoices for artists, art portfolio, Tanzania artists, Arusha, download Easelbook",
+            "Easelbook, Easelbook app, download Easelbook, Easelbook download, Easel book, art business app, app for artists, studio business app, artist invoice app, invoices for artists, quotes for artists, commission pricing calculator, how to price artwork, how to price a mural, mural pricing calculator, art pricing app, artist payment tracker, artist expense tracker, art business reports, profit and loss for artists, art business management, art studio management software, art logistics, client management for artists, art portfolio app, artist community app, creative business app, freelance artist app, muralist app, painter app, art business Tanzania, Arusha, Kenya, East Africa artists, MillerArtz app, programu ya wasanii, ankara kwa wasanii",
           ),
         },
+        { name: "application-name", content: "Easelbook" },
         ...seoMeta(
           title,
           description,
           "/easelbook",
           {
-            url: absoluteUrl(`${A}/walkthrough-poster.jpg`),
-            alt: "Easelbook",
-            width: 1280,
-            height: 720,
+            url: absoluteUrl(`${A}/easelbook-banner.jpg`),
+            alt: t(
+              "Easelbook — the studio business app for artists. Projects, quotes, invoices and money in one place.",
+            ),
+            width: 1024,
+            height: 500,
           },
           lang,
         ),
@@ -99,11 +104,41 @@ export const Route = createFileRoute("/easelbook")({
         jsonLd({
           "@context": "https://schema.org",
           "@type": "SoftwareApplication",
+          "@id": `${SITE_URL}/easelbook#app`,
           name: "Easelbook",
+          alternateName: [
+            "Easelbook app",
+            "Easel book",
+            "Easelbook by MillerArtz",
+          ],
           url: `${SITE_URL}/easelbook`,
+          sameAs: ["https://www.easelbookapp.com"],
+          image: absoluteUrl(`${A}/icon.svg`),
           applicationCategory: "BusinessApplication",
+          applicationSubCategory: "Art business and studio management",
           operatingSystem: "Android, iOS, Windows, macOS, Web",
+          inLanguage: ["en", "sw"],
+          isAccessibleForFree: true,
           description,
+          downloadUrl: [FILES.android, FILES.windows, FILES.mac],
+          installUrl: `${SITE_URL}/easelbook#download`,
+          featureList: appFeatureList,
+          screenshot: [
+            absoluteUrl(`${A}/easelbook-banner.jpg`),
+            ...[
+              "dashboard",
+              "price-a-job",
+              "invoice",
+              "record-payment",
+              "community",
+            ].map((n) => absoluteUrl(`${A}/${n}.webp`)),
+          ],
+          audience: {
+            "@type": "Audience",
+            audienceType:
+              "Painters, muralists, illustrators and other artists who sell their work",
+          },
+          author: { "@id": `${SITE_URL}/#artist` },
           publisher: { "@id": `${SITE_URL}/#studio` },
           offers: [
             {
@@ -128,6 +163,24 @@ export const Route = createFileRoute("/easelbook")({
         }),
         jsonLd({
           "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          itemListElement: [
+            {
+              "@type": "ListItem",
+              position: 1,
+              name: "MillerArtz",
+              item: SITE_URL,
+            },
+            {
+              "@type": "ListItem",
+              position: 2,
+              name: "Easelbook",
+              item: `${SITE_URL}/easelbook`,
+            },
+          ],
+        }),
+        jsonLd({
+          "@context": "https://schema.org",
           "@type": "VideoObject",
           name: t("How to use Easelbook"),
           description: t(
@@ -144,6 +197,23 @@ export const Route = createFileRoute("/easelbook")({
   },
   component: EaselbookPage,
 });
+
+// What the app does, in the words people search with. Used in the page's
+// structured data (featureList) and in the "Who it's for" section.
+const appFeatureList = [
+  "Pricing calculator for paintings, commissions and murals",
+  "Quotes that turn into invoices with deposits and instalments",
+  "Invoices shared as PDF, on WhatsApp or by email",
+  "Payment tracking: invoiced, pending, collected and drafts",
+  "Income and expense tracking",
+  "Reports and analytics: revenue, expenses, net profit and profit margin, exported as PDF",
+  "Prices in Tanzanian shillings and other currencies",
+  "Projects and client records",
+  "Public artist portfolio page",
+  "Artist community for feedback and sharing work",
+  "English and Kiswahili",
+  "Sign in with email or Google",
+];
 
 const features = [
   {
@@ -164,7 +234,7 @@ const features = [
   {
     img: "mural-jobs",
     title: "Know your numbers",
-    body: "Revenue, cash collected, artist pay and profit for every job — on a card that fits your phone.",
+    body: "Revenue, expenses, net profit and margin for every job and every year — in Reports and Analytics, ready to export as a PDF.",
   },
   {
     img: "community",
@@ -257,6 +327,30 @@ const plans = [
 
 const faqs = [
   {
+    q: "What is Easelbook?",
+    a: "Easelbook is a studio business app for artists, made by MillerArtz in Arusha, Tanzania. It keeps the business side of art in one place: pricing a job, quotes, invoices, payments, expenses, clients, projects and reports.",
+  },
+  {
+    q: "Where can I download Easelbook?",
+    a: "Right here on this page. There are downloads for Android, Windows and Mac, iPhone users add it from Safari, and the web app opens in any browser. One account works on all of them.",
+  },
+  {
+    q: "How do I price a painting, commission or mural?",
+    a: "Open Price a Piece and choose Artwork or Mural. For a painting, enter the size, hours and materials; for a mural, the walls, days, team rates and materials. Easelbook shows your cost, your margin and the price to quote, and saves it as a quote for your client.",
+  },
+  {
+    q: "Can I send invoices and track payments?",
+    a: "Yes. Turn a quote into an invoice with a deposit and instalments, share it as a PDF, on WhatsApp or by email, and record each payment as it arrives. Your invoices are sorted into invoiced, pending, collected and drafts, for artworks and murals separately.",
+  },
+  {
+    q: "Does Easelbook show my profit?",
+    a: "Yes. Reports and Analytics shows revenue invoiced, total expenses, net profit and profit margin, with Financial, Sales, Profitability and Operations views and a Year in art summary. You can export the report as a PDF.",
+  },
+  {
+    q: "Is Easelbook only for painters?",
+    a: "No. It was built first for painters and muralists, but anyone who sells creative work and needs to quote, invoice and keep track of money can use it.",
+  },
+  {
     q: "Is Easelbook free?",
     a: "Right now, completely: every Pro feature is free for everyone until 1 February 2027, and everyone who joins before then keeps Pro at half price for good - TZS 10,000 a month. After the launch the free plan stays free: it covers pricing, clients, income and expenses, up to 10 projects and up to 10 community posts and comments. Pro adds invoices, mural quotes, email, a portfolio page and unlimited projects and community.",
   },
@@ -298,9 +392,7 @@ function Phone({
   className?: string;
 }) {
   return (
-    <div
-      className={`bg-black p-2 ${className}`}
-    >
+    <div className={`bg-black p-2 ${className}`}>
       <img
         src={`${A}/${img}.webp`}
         alt={alt}
@@ -315,9 +407,7 @@ function Phone({
 
 function Eyebrow({ children }: { children: ReactNode }) {
   return (
-    <span className="text-sm font-semibold text-[#d9b05e]">
-      {children}
-    </span>
+    <span className="text-sm font-semibold text-[#d9b05e]">{children}</span>
   );
 }
 
@@ -452,9 +542,7 @@ function OptionCard({ o, primary }: { o: Option; primary: boolean }) {
         </span>
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-2">
-            <h3 className="font-display text-lg text-white">
-              {o.name}
-            </h3>
+            <h3 className="font-display text-lg text-white">{o.name}</h3>
             {primary && (
               <span className="bg-[#d9b05e] px-2 py-0.5 text-sm font-medium text-[#16171f]">
                 {t("Your device")}
@@ -553,10 +641,14 @@ function EaselbookPage() {
                   height={56}
                   className="h-14 w-14"
                 />
-                <Eyebrow>{t("A MillerArtz app")}</Eyebrow>
+                <Eyebrow>{t("The studio business app for artists")}</Eyebrow>
               </div>
               <h1 className="mt-7 font-display text-5xl leading-[1.02] text-white md:text-7xl">
                 Easelbook
+                <span className="sr-only">
+                  {" "}
+                  — {t("download the art business app")}
+                </span>
               </h1>
               <p className="mt-5 max-w-xl text-xl text-[#efe4d0]/80 md:text-2xl">
                 {t(
@@ -607,6 +699,47 @@ function EaselbookPage() {
                 className="absolute -right-24 top-16 hidden w-[78%] rotate-[6deg] opacity-80 lg:block"
               />
             </div>
+          </div>
+        </section>
+
+        {/* Who it's for — plain words for people searching for an art business app */}
+        <section
+          className="border-t border-white/15 py-16 md:py-20"
+          id="what-is-easelbook"
+        >
+          <div className="mx-auto grid max-w-6xl gap-10 px-6 md:grid-cols-[.9fr_1.1fr] md:gap-16">
+            <div>
+              <Eyebrow>{t("The art business app")}</Eyebrow>
+              <h2 className="mt-4 font-display text-3xl text-white md:text-5xl">
+                {t("Projects, quotes, invoices and money — in one place.")}
+              </h2>
+              <p className="mt-5 text-[#efe4d0]/75">
+                {t(
+                  "Easelbook handles the business and logistics of being an artist: what to charge, what the client owes, what you spent and what you kept. It is for painters, muralists and every artist who sells their work — and for the people who manage a studio's money.",
+                )}
+              </p>
+              <img
+                src={`${A}/easelbook-banner.webp`}
+                alt={t(
+                  "Easelbook — the studio business app for artists. Projects, quotes, invoices and money in one place.",
+                )}
+                width={1024}
+                height={500}
+                loading="lazy"
+                className="mt-8 w-full rounded-2xl"
+              />
+            </div>
+            <ul className="grid content-start gap-3 sm:grid-cols-2">
+              {appFeatureList.map((f) => (
+                <li
+                  key={f}
+                  className="flex gap-3 border border-white/10 bg-white/[0.03] p-4 text-sm text-[#efe4d0]/85"
+                >
+                  <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#d9b05e]" />
+                  {t(f)}
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
 

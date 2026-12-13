@@ -1,0 +1,26 @@
+# MillerArtz
+
+> MillerArtz is the Arusha, Tanzania studio of artist Miller S.K.: original paintings, murals and commissions, plus Easelbook, a studio business app for artists.
+
+## Easelbook — the art business app for artists
+
+Easelbook is a free-to-start studio business app for artists, made by MillerArtz. It handles the business and logistics of selling art:
+
+- Pricing calculator for paintings, commissions and murals (size, hours, materials; walls, days, team rates)
+- Quotes that turn into invoices with deposits and instalments, shared as PDF, on WhatsApp or by email
+- Payment tracking (invoiced, pending, collected, drafts), income and expenses
+- Reports and analytics: revenue, expenses, net profit, profit margin, exportable as PDF
+- Projects, clients, a public portfolio page and an artist community
+- English and Kiswahili; prices in Tanzanian shillings and other currencies
+- Android, iPhone (from Safari), Windows, Mac and any web browser
+
+Download Easelbook: https://www.millerartz.com/easelbook
+Kiswahili: https://www.millerartz.com/sw/easelbook
+
+## The studio
+
+- Gallery: https://www.millerartz.com/gallery
+- Murals: https://www.millerartz.com/murals
+- Commissions: https://www.millerartz.com/commissions
+- About: https://www.millerartz.com/about
+- Contact: https://www.millerartz.com/contact
