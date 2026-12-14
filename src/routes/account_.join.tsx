@@ -6,6 +6,8 @@ import { Layout } from "@/components/site/Layout";
 import { btnPrimary, container } from "@/components/site/Editorial";
 import {
   card,
+  GoogleButton,
+  OrDivider,
   PasswordInput,
   privateHeaders,
   privateMeta,
@@ -13,7 +15,7 @@ import {
 } from "@/components/site/AccountParts";
 import { acceptInvite, checkInvite } from "@/lib/data/portal";
 import { markAccountSignedIn } from "@/lib/saved";
-import { langOf, translator, useT } from "@/lib/i18n";
+import { langOf, translator, useLang, useT } from "@/lib/i18n";
 
 /**
  * Where a client lands from the studio's invitation (or password-reset)
@@ -49,6 +51,11 @@ function Join() {
   const navigate = useNavigate();
   const invite = Route.useLoaderData();
   const { t: token = "" } = Route.useSearch();
+  const lang = useLang();
+  const googleHref = `/account/google?${new URLSearchParams({
+    invite: token,
+    ...(lang === "sw" ? { lang: "sw" } : {}),
+  })}`;
   const [password, setPassword] = useState("");
   const [confirm, setConfirm] = useState("");
   const [busy, setBusy] = useState(false);
@@ -91,13 +98,25 @@ function Join() {
                 { email: invite.email },
               )}
             </p>
-            <div className="mt-6 space-y-4">
+            {invite.google && (
+              <div className="mt-6">
+                <GoogleButton
+                  href={googleHref}
+                  label={t("Continue with Google")}
+                />
+                <p className="mt-2 text-center text-sm text-ink/65">
+                  {t("No password needed.")}
+                </p>
+                <OrDivider label={t("or choose a password")} />
+              </div>
+            )}
+            <div className={`${invite.google ? "" : "mt-6 "}space-y-4`}>
               <PasswordInput
                 label={t("Password (at least 10 characters)")}
                 value={password}
                 onChange={setPassword}
                 autoComplete="new-password"
-                autoFocus
+                autoFocus={!invite.google}
               />
               <PasswordInput
                 label={t("The same password again")}

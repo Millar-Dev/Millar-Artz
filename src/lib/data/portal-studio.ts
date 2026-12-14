@@ -55,6 +55,9 @@ export interface ClientPortalInfo {
     notifyNews: boolean;
     lang: string;
     createdAt: string;
+    /** The Google address the client signs in with, if connected. */
+    googleEmail: string;
+    hasPassword: boolean;
   } | null;
   openInvite: { createdAt: string; expiresAt: string } | null;
   messages: {
@@ -127,13 +130,15 @@ export const getClientPortal = createServerFn({ method: "GET" })
       lang: string;
       created_at: string;
       password_hash: string;
+      google_sub?: string | null;
+      google_email?: string;
     } | null;
     const invite = (
       (invites.data ?? []) as { created_at: string; expires_at: string }[]
     )[0];
     return {
       account:
-        a && a.password_hash
+        a && (a.password_hash || a.google_sub)
           ? {
               disabled: a.disabled,
               lastLoginAt: a.last_login_at,
@@ -143,6 +148,8 @@ export const getClientPortal = createServerFn({ method: "GET" })
               notifyNews: a.notify_news,
               lang: a.lang,
               createdAt: a.created_at,
+              googleEmail: a.google_sub ? a.google_email || "Google" : "",
+              hasPassword: Boolean(a.password_hash),
             }
           : null,
       openInvite: invite
@@ -585,10 +592,7 @@ export const getRoomDetail = createServerFn({ method: "GET" })
     const [{ data: clients }, { data: accounts }] = nameIds.length
       ? await Promise.all([
           db.from("clients").select("id,name").in("id", nameIds),
-          db
-            .from("client_accounts")
-            .select("client_id,password_hash,disabled")
-            .in("client_id", nameIds),
+          db.from("client_accounts").select("*").in("client_id", nameIds),
         ])
       : [{ data: [] }, { data: [] }];
     const names = new Map(
@@ -602,10 +606,11 @@ export const getRoomDetail = createServerFn({ method: "GET" })
         (accounts ?? []) as {
           client_id: string;
           password_hash: string;
+          google_sub?: string | null;
           disabled: boolean;
         }[]
       )
-        .filter((a) => a.password_hash && !a.disabled)
+        .filter((a) => (a.password_hash || a.google_sub) && !a.disabled)
         .map((a) => a.client_id),
     );
     return {

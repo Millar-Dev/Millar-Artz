@@ -114,7 +114,7 @@ export function PortalPanel({
   const wa = client.phone.replace(/[^\d]/g, "");
   const first = client.name.split(/\s+/)[0] || client.name;
   const inviteMessage = invite
-    ? `Hello ${first}, here is your private MillerArtz account: ${invite.url}\nOpen it to choose your password. The link works once and expires on ${new Date(invite.expiresAt).toLocaleDateString("en-GB", { day: "numeric", month: "long" })}.`
+    ? `Hello ${first}, here is your private MillerArtz account: ${invite.url}\nOpen it to set up your account. The link works once and expires on ${new Date(invite.expiresAt).toLocaleDateString("en-GB", { day: "numeric", month: "long" })}.`
     : "";
 
   if (error && !info)
@@ -281,6 +281,18 @@ export function PortalPanel({
 
       {a && (
         <p className="mt-4 text-sm text-ink/75">
+          Signs in with{" "}
+          {[
+            a.hasPassword ? "email and password" : "",
+            a.googleEmail ? `Google (${a.googleEmail})` : "",
+          ]
+            .filter(Boolean)
+            .join(" or ")}
+          .
+        </p>
+      )}
+      {a && (
+        <p className="mt-1 text-sm text-ink/75">
           Prefers{" "}
           {a.contactPref === "phone"
             ? "a phone call"

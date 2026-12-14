@@ -1,5 +1,6 @@
 import { createServerFn } from "@tanstack/react-start";
 import { isAdminRequest } from "./admin-session";
+import { googleConfigured } from "./portal-google";
 import { sendOwnerNotice } from "./enquiry-alerts";
 import { clearFailures, lockedMinutes, recordFailure } from "./login-guard";
 import {
@@ -9,6 +10,7 @@ import {
   clientIp,
   currentClient,
   fail,
+  findInvite,
   hashPassword,
   keyedHash,
   normaliseCode,
@@ -107,6 +109,9 @@ export interface PortalData {
     notifyRooms: boolean;
     notifyNews: boolean;
     lang: string;
+    /** The Google address connected to the account, if any. */
+    googleEmail: string;
+    hasPassword: boolean;
   };
   commissions: PortalCommission[];
   messages: PortalMessage[];
@@ -231,36 +236,19 @@ export const portalSignOut = createServerFn({ method: "POST" }).handler(
 
 // ── Invitations ──────────────────────────────────────────────────────────
 
-async function findInvite(token: string) {
-  if (!token || token.length < 20 || token.length > 100) return null;
-  const { data, error } = await pdb()
-    .from("client_invites")
-    .select("id,client_id,expires_at,used_at,revoked_at")
-    .eq("token_hash", await sha256(token))
-    .maybeSingle();
-  fail(error);
-  const row = data as {
-    id: string;
-    client_id: string;
-    expires_at: string;
-    used_at: string | null;
-    revoked_at: string | null;
-  } | null;
-  if (
-    !row ||
-    row.used_at ||
-    row.revoked_at ||
-    Date.parse(row.expires_at) < Date.now()
-  )
-    return null;
-  return row;
-}
+/** Which ways to sign in are switched on. */
+export const signInOptions = createServerFn({ method: "GET" }).handler(
+  async () => ({
+    google: googleConfigured(),
+  }),
+);
 
 export const checkInvite = createServerFn({ method: "GET" })
   .validator((token: string) => String(token ?? "").slice(0, 100))
   .handler(async ({ data: token }) => {
     const invite = await findInvite(token);
-    if (!invite) return { valid: false as const, firstName: "", email: "" };
+    if (!invite)
+      return { valid: false as const, firstName: "", email: "", google: false };
     const { data } = await pdb()
       .from("clients")
       .select("name,email")
@@ -274,6 +262,7 @@ export const checkInvite = createServerFn({ method: "GET" })
       valid: true as const,
       firstName: c.name.split(/\s+/)[0] ?? "",
       email: c.email,
+      google: googleConfigured(),
     };
   });
 
@@ -499,6 +488,8 @@ export const getPortal = createServerFn({ method: "GET" }).handler(
         notifyRooms: account.notify_rooms,
         notifyNews: account.notify_news,
         lang: account.lang,
+        googleEmail: account.google_sub ? account.google_email || "Google" : "",
+        hasPassword: Boolean(account.password_hash),
       },
       commissions: commissionRows.map((r) => ({
         id: r.id,

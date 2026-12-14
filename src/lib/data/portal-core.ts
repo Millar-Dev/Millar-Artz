@@ -224,6 +224,32 @@ export async function writeClientSession(data: ClientSessionData) {
   await session.update(data);
 }
 
+/** An invitation that can still be used, or null. */
+export async function findInvite(token: string) {
+  if (!token || token.length < 20 || token.length > 100) return null;
+  const { data, error } = await pdb()
+    .from("client_invites")
+    .select("id,client_id,expires_at,used_at,revoked_at")
+    .eq("token_hash", await sha256(token))
+    .maybeSingle();
+  fail(error);
+  const row = data as {
+    id: string;
+    client_id: string;
+    expires_at: string;
+    used_at: string | null;
+    revoked_at: string | null;
+  } | null;
+  if (
+    !row ||
+    row.used_at ||
+    row.revoked_at ||
+    Date.parse(row.expires_at) < Date.now()
+  )
+    return null;
+  return row;
+}
+
 export interface AccountRow {
   client_id: string;
   password_hash: string;
@@ -235,6 +261,9 @@ export interface AccountRow {
   notify_news: boolean;
   lang: string;
   last_login_at: string | null;
+  /** Added by 20261215_client_google.sql; absent before it runs. */
+  google_sub?: string | null;
+  google_email?: string;
 }
 
 /** The signed-in client, or null. Checks the account on every call, so a
