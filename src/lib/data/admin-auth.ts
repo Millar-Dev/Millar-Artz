@@ -1,11 +1,12 @@
 import { createServerFn } from "@tanstack/react-start";
 import {
+  getCookie,
   getRequestHeader,
   getRequestIP,
   getSession,
   useSession,
 } from "@tanstack/react-start/server";
-import { adminSessionConfig, type AdminSessionData } from "./admin-session";
+import { ADMIN_COOKIE, adminSessionConfig, type AdminSessionData } from "./admin-session";
 import {
   clearFailures,
   lockedMinutes,
@@ -69,6 +70,7 @@ export const checkAdminSession = createServerFn({ method: "GET" }).handler(async
   // Not configured yet → treat as logged out rather than crashing the
   // /studio route; the login form itself explains what's missing.
   if (!process.env.ADMIN_SESSION_SECRET) return { isAdmin: false as const };
+  if (!getCookie(ADMIN_COOKIE)) return { isAdmin: false as const };
   const session = await getSession<AdminSessionData>(adminSessionConfig());
   return { isAdmin: session.data.isAdmin === true };
 });
