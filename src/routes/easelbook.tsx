@@ -126,11 +126,11 @@ export const Route = createFileRoute("/easelbook")({
           screenshot: [
             absoluteUrl(`${A}/easelbook-banner.jpg`),
             ...[
-              "dashboard",
+              "app-reports",
+              "app-invoices",
+              "app-sign-in",
               "price-a-job",
-              "invoice",
               "record-payment",
-              "community",
             ].map((n) => absoluteUrl(`${A}/${n}.webp`)),
           ],
           audience: {
@@ -222,7 +222,7 @@ const features = [
     body: "Paintings by size and hours, murals by walls, days, team rates and materials. See your cost, margin and the price to quote.",
   },
   {
-    img: "invoice",
+    img: "app-invoices",
     title: "Quotes and invoices",
     body: "Turn a saved quote into an invoice with instalments. Share it as a PDF, on WhatsApp or by email.",
   },
@@ -232,7 +232,7 @@ const features = [
     body: "Record deposits as they come in. Easelbook shows what is still due and keeps withholding tax separate from cash.",
   },
   {
-    img: "mural-jobs",
+    img: "app-reports",
     title: "Know your numbers",
     body: "Revenue, expenses, net profit and margin for every job and every year — in Reports and Analytics, ready to export as a PDF.",
   },
@@ -250,7 +250,7 @@ const features = [
 
 const steps = [
   {
-    img: "sign-in",
+    img: "app-sign-in",
     title: "Open Easelbook",
     body: "Install it from the download section below, then tap the Easelbook icon. On a computer you can also open it in your browser.",
   },
@@ -262,7 +262,7 @@ const steps = [
   {
     img: "dashboard",
     title: "Find your way around",
-    body: "The bottom bar takes you Home, to today's Spark prompt, Projects and Invoices. The gold + button adds anything new.",
+    body: "The bottom bar takes you Home, to the Community, Projects and Invoices. The round Create button in the middle adds anything new.",
   },
   {
     img: "price-a-job",
@@ -270,7 +270,7 @@ const steps = [
     body: "Tap Price a Piece. Choose Artwork or Mural, fill in the job, and save the price as a quote for your client.",
   },
   {
-    img: "invoice",
+    img: "app-invoices",
     title: "Invoice the client",
     body: "Open the quote and convert it to an invoice. Set the deposit and instalments, then share it.",
   },

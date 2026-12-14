@@ -916,8 +916,8 @@ export const sw: Record<string, string> = {
   "Tap Sign up, enter your name, email and a password, then type the confirmation code sent to your email.":
     "Gusa Jisajili, weka jina, barua pepe na nenosiri, kisha andika msimbo wa uthibitisho uliotumwa kwenye barua pepe yako.",
   "Find your way around": "Jifunze kuzunguka",
-  "The bottom bar takes you Home, to today's Spark prompt, Projects and Invoices. The gold + button adds anything new.":
-    "Upau wa chini unakupeleka Nyumbani, kwenye wazo la leo la Spark, Miradi na Ankara. Kitufe cha dhahabu + kinaongeza chochote kipya.",
+  "The bottom bar takes you Home, to the Community, Projects and Invoices. The round Create button in the middle adds anything new.":
+    "Upau wa chini unakupeleka Nyumbani, kwenye Jumuiya, Miradi na Ankara. Kitufe cha mviringo cha Create katikati kinaongeza chochote kipya.",
   "Price a job": "Panga bei ya kazi",
   "Tap Price a Piece. Choose Artwork or Mural, fill in the job, and save the price as a quote for your client.":
     "Gusa Panga Bei. Chagua Kazi ya sanaa au Mural, jaza taarifa za kazi, na hifadhi bei kama nukuu kwa mteja wako.",

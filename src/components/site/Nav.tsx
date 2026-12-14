@@ -76,11 +76,16 @@ export function Nav() {
 
   useEffect(() => {
     if (!open) return;
-    document.body.style.overflow = "hidden";
+    // Lock the page on <html>, not <body>: with overflow-x: clip on both,
+    // a hidden <body> becomes its own scroller and the sticky bar loses
+    // its place at the top of the screen.
+    const root = document.documentElement;
+    const before = root.style.overflow;
+    root.style.overflow = "hidden";
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
     document.addEventListener("keydown", onKey);
     return () => {
-      document.body.style.overflow = "";
+      root.style.overflow = before;
       document.removeEventListener("keydown", onKey);
     };
   }, [open]);
@@ -194,6 +199,12 @@ export function Nav() {
 
   return (
     <header className="sticky top-0 z-50 px-2 pt-2 text-ink sm:px-3 sm:pt-3">
+      {/* Behind the bar: the page fades and blurs out just below it, so
+          nothing scrolls through the gap above the floating bar. */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[calc(100%+1.25rem)] bg-gradient-to-b from-canvas via-canvas/80 to-transparent backdrop-blur-md [mask-image:linear-gradient(to_bottom,black_55%,transparent)]"
+      />
       <nav
         className={`glass mx-auto flex h-14 w-full max-w-[90rem] items-center justify-between gap-4 rounded-2xl px-3 transition-shadow md:h-16 md:px-5 lg:grid lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] ${
           scrolled ? "shadow-[0_10px_30px_-18px_rgba(8,19,15,0.45)]" : ""
@@ -333,6 +344,15 @@ export function Nav() {
         </div>
       </nav>
 
+      {open && (
+        // The page behind the open menu: covered, so nothing shows around
+        // the bar or the sheet wherever the visitor had scrolled to.
+        <div
+          aria-hidden="true"
+          onClick={() => setOpen(false)}
+          className="fixed inset-0 -z-10 bg-canvas/95 backdrop-blur-lg lg:hidden"
+        />
+      )}
       {open && (
         // A full-height sheet under the bar: search first, the five words in
         // large type with their lists, then preferences — and the brand's
