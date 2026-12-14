@@ -916,8 +916,8 @@ export const sw: Record<string, string> = {
   "Tap Sign up, enter your name, email and a password, then type the confirmation code sent to your email.":
     "Gusa Jisajili, weka jina, barua pepe na nenosiri, kisha andika msimbo wa uthibitisho uliotumwa kwenye barua pepe yako.",
   "Find your way around": "Jifunze kuzunguka",
-  "The bottom bar takes you Home, to the Community, Projects and Invoices. The round Create button in the middle adds anything new.":
-    "Upau wa chini unakupeleka Nyumbani, kwenye Jumuiya, Miradi na Ankara. Kitufe cha mviringo cha Create katikati kinaongeza chochote kipya.",
+  "The bottom bar takes you Home, to the Community, Projects, Invoices and More. The pink + button adds anything new.":
+    "Upau wa chini unakupeleka Nyumbani, kwenye Jumuiya, Miradi, Ankara na Zaidi. Kitufe cha waridi + kinaongeza chochote kipya.",
   "Price a job": "Panga bei ya kazi",
   "Tap Price a Piece. Choose Artwork or Mural, fill in the job, and save the price as a quote for your client.":
     "Gusa Panga Bei. Chagua Kazi ya sanaa au Mural, jaza taarifa za kazi, na hifadhi bei kama nukuu kwa mteja wako.",
@@ -1012,7 +1012,8 @@ export const sw: Record<string, string> = {
   "Easelbook handles the business and logistics of being an artist: what to charge, what the client owes, what you spent and what you kept. It is for painters, muralists and every artist who sells their work — and for the people who manage a studio's money.": "Easelbook inashughulikia biashara na mipango ya kuwa msanii: utoze kiasi gani, mteja anadaiwa nini, umetumia nini na umebaki na nini. Ni kwa wachoraji, wasanii wa mural na kila msanii anayeuza kazi zake — na kwa wanaosimamia fedha za studio.",
   "The studio business app for artists": "Programu ya biashara ya studio kwa wasanii",
   "download the art business app": "pakua programu ya biashara ya sanaa",
-  "Revenue, expenses, net profit and margin for every job and every year — in Reports and Analytics, ready to export as a PDF.": "Mapato, matumizi, faida halisi na kiwango cha faida kwa kila kazi na kila mwaka — kwenye Ripoti na Uchambuzi, tayari kutolewa kama PDF.",
+  "What you were paid this month, what you're still owed and what's due next — plus Reports and Analytics with profit and margin, ready to export as a PDF.":
+    "Ulicholipwa mwezi huu, unachodai bado na kinachofuata — pamoja na Ripoti na Uchambuzi zenye faida na kiwango chake, tayari kutolewa kama PDF.",
   "What is Easelbook?": "Easelbook ni nini?",
   "Easelbook is a studio business app for artists, made by MillerArtz in Arusha, Tanzania. It keeps the business side of art in one place: pricing a job, quotes, invoices, payments, expenses, clients, projects and reports.": "Easelbook ni programu ya biashara ya studio kwa wasanii, iliyotengenezwa na MillerArtz huko Arusha, Tanzania. Inaweka upande wa biashara wa sanaa mahali pamoja: kupanga bei ya kazi, nukuu, ankara, malipo, matumizi, wateja, miradi na ripoti.",
   "Where can I download Easelbook?": "Ninaweza kupakua Easelbook wapi?",
@@ -1156,4 +1157,20 @@ export const sw: Record<string, string> = {
   "Free calculators and guides for pricing commissions and murals, invoicing and getting paid — and Easelbook, the studio app that does it for every job.": "Vikokotoo na miongozo ya bure ya kupanga bei za kazi za kuagizwa na mural, kutoa ankara na kulipwa — na Easelbook, programu ya studio inayofanya hivyo kwa kila kazi.",
   "All tools and guides": "Zana na miongozo yote",
   "How to price, invoice and get paid": "Jinsi ya kupanga bei, kutoa ankara na kulipwa",
+  "Tap Sign up with Google, or enter your name, email and a password and type the confirmation code sent to your email.": "Gusa Sign up with Google, au weka jina lako, barua pepe na nenosiri kisha andika msimbo wa uthibitisho uliotumwa kwenye barua pepe yako.",
+  "A look inside Easelbook": "Ndani ya Easelbook",
+  "A look inside": "Ndani ya programu",
+  "What you'll see when you open it": "Utakachoona ukiifungua",
+  "Your whole studio at a glance": "Studio yako yote kwa mtazamo mmoja",
+  "Know what your art is worth": "Jua thamani ya sanaa yako",
+  "Price murals wall by wall": "Panga bei ya mural ukuta kwa ukuta",
+  "Pay yourself and your team": "Jilipe wewe na timu yako",
+  "Get paid in stages": "Lipwa kwa awamu",
+  "Record a payment in seconds": "Rekodi malipo kwa sekunde",
+  "Every client, remembered": "Kila mteja, anakumbukwa",
+  "A portfolio that finds you clients": "Portfolio inayokuletea wateja",
+  "Meet artists everywhere": "Kutana na wasanii kila mahali",
+  "Become a Founding Artist": "Kuwa Msanii Mwanzilishi",
+  "Pay your way with Lipa Namba": "Lipa kwa njia yako kwa Lipa Namba",
+  "Start free in under a minute": "Anza bure chini ya dakika moja",
 };
