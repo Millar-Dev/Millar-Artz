@@ -30,6 +30,9 @@ import {
 import {
   card,
   fieldCls,
+  GOOGLE_RESULT,
+  GoogleButton,
+  OrDivider,
   PasswordInput,
   pill,
   privateHeaders,
@@ -46,6 +49,7 @@ import {
   respondToUpdate,
   savePortalSettings,
   sendClientMessage,
+  signInOptions,
   signOutEverywhere,
   syncSaved,
   type PortalCommission,
@@ -86,11 +90,15 @@ export const Route = createFileRoute("/account")({
   validateSearch: z.object({
     tab: z.enum(TABS).optional(),
     next: z.string().max(200).optional(),
+    google: z.string().max(20).optional(),
   }),
   loader: async () => {
-    const portal = await getPortal().catch(() => null);
+    const [portal, options] = await Promise.all([
+      getPortal().catch(() => null),
+      signInOptions().catch(() => ({ google: false })),
+    ]);
     const artworks = portal ? (await listArtworks()).map(fromArtworkRow) : [];
-    return { portal, artworks };
+    return { portal, artworks, google: options.google };
   },
   // Always fresh: the page belongs to whoever is signed in right now.
   staleTime: 0,
@@ -114,6 +122,33 @@ function AccountPage() {
   return <Layout>{portal ? <Portal data={portal} /> : <SignIn />}</Layout>;
 }
 
+/** Where "Continue with Google" starts, keeping the language and the page
+ *  to come back to. */
+function useGoogleHref(extra: Record<string, string> = {}) {
+  const lang = useLang();
+  const params = new URLSearchParams(extra);
+  if (lang === "sw") params.set("lang", "sw");
+  const q = params.toString();
+  return `/account/google${q ? `?${q}` : ""}`;
+}
+
+/** The note a `?google=` result leaves on the page, if any. */
+function GoogleNote() {
+  const t = useT();
+  const { google } = Route.useSearch();
+  const text = google ? GOOGLE_RESULT[google] : undefined;
+  if (!text) return null;
+  const good = google === "connected";
+  return (
+    <p
+      role={good ? "status" : "alert"}
+      className={`mb-5 rounded-xl px-4 py-3 text-sm text-ink ${good ? "bg-ink/5" : "bg-gold/10"}`}
+    >
+      {t(text)}
+    </p>
+  );
+}
+
 // ── Signed out ───────────────────────────────────────────────────────────
 
 function SignIn() {
@@ -122,6 +157,8 @@ function SignIn() {
   const router = useRouter();
   const navigate = useNavigate();
   const { next } = Route.useSearch();
+  const { google } = Route.useLoaderData();
+  const googleHref = useGoogleHref(next ? { next } : {});
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [busy, setBusy] = useState(false);
@@ -220,8 +257,15 @@ function SignIn() {
         className={`${card} self-start`}
         aria-label={t("Sign in")}
       >
-        <h2 className="font-display text-3xl text-ink">{t("Sign in")}</h2>
-        <label className="mt-6 block">
+        <h2 className="mb-6 font-display text-3xl text-ink">{t("Sign in")}</h2>
+        <GoogleNote />
+        {google && (
+          <>
+            <GoogleButton href={googleHref} label={t("Continue with Google")} />
+            <OrDivider label={t("or with your email")} />
+          </>
+        )}
+        <label className="block">
           <span className="text-sm text-ink/75">{t("Email")}</span>
           <input
             type="email"
@@ -303,7 +347,7 @@ function Portal({ data: initial }: { data: PortalData }) {
   const search = Route.useSearch();
   const [data, setData] = useState(initial);
   useEffect(() => setData(initial), [initial]);
-  const tab: Tab = search.tab ?? "overview";
+  const tab: Tab = search.tab ?? (search.google ? "settings" : "overview");
   const setTab = (next: Tab) =>
     navigate({
       to: "/account",
@@ -1312,42 +1356,45 @@ function SettingsTab({
       </section>
 
       <div className="space-y-6">
-        <form
-          onSubmit={changePassword}
-          className={card}
-          aria-label={t("Change password")}
-        >
-          <h2 className="font-display text-3xl text-ink">
-            {t("Change password")}
-          </h2>
-          <div className="mt-5 space-y-4">
-            <PasswordInput
-              label={t("Current password")}
-              value={pw.current}
-              onChange={(v) => setPw({ ...pw, current: v })}
-              autoComplete="current-password"
-            />
-            <PasswordInput
-              label={t("New password (at least 10 characters)")}
-              value={pw.next}
-              onChange={(v) => setPw({ ...pw, next: v })}
-              autoComplete="new-password"
-            />
-          </div>
-          <button
-            type="submit"
-            disabled={pwBusy}
-            className={`${btnPrimary} mt-5 disabled:opacity-60`}
+        <GoogleCard data={data} />
+        {data.me.hasPassword && (
+          <form
+            onSubmit={changePassword}
+            className={card}
+            aria-label={t("Change password")}
           >
-            {pwBusy && <Loader2 size={16} className="animate-spin" />}{" "}
-            {t("Change password")}
-          </button>
-          {pwState && (
-            <p role="status" className="mt-3 text-sm text-ink/85">
-              {pwState}
-            </p>
-          )}
-        </form>
+            <h2 className="font-display text-3xl text-ink">
+              {t("Change password")}
+            </h2>
+            <div className="mt-5 space-y-4">
+              <PasswordInput
+                label={t("Current password")}
+                value={pw.current}
+                onChange={(v) => setPw({ ...pw, current: v })}
+                autoComplete="current-password"
+              />
+              <PasswordInput
+                label={t("New password (at least 10 characters)")}
+                value={pw.next}
+                onChange={(v) => setPw({ ...pw, next: v })}
+                autoComplete="new-password"
+              />
+            </div>
+            <button
+              type="submit"
+              disabled={pwBusy}
+              className={`${btnPrimary} mt-5 disabled:opacity-60`}
+            >
+              {pwBusy && <Loader2 size={16} className="animate-spin" />}{" "}
+              {t("Change password")}
+            </button>
+            {pwState && (
+              <p role="status" className="mt-3 text-sm text-ink/85">
+                {pwState}
+              </p>
+            )}
+          </form>
+        )}
         <section className={card} aria-label={t("Sign out everywhere")}>
           <h2 className="font-display text-2xl text-ink">
             {t("Sign out everywhere")}
@@ -1370,5 +1417,32 @@ function SettingsTab({
         </section>
       </div>
     </div>
+  );
+}
+
+function GoogleCard({ data }: { data: PortalData }) {
+  const t = useT();
+  const { google } = Route.useLoaderData();
+  const href = useGoogleHref({ mode: "link" });
+  if (!google && !data.me.googleEmail) return null;
+  return (
+    <section className={card} aria-label={t("Google sign-in")}>
+      <GoogleNote />
+      <h2 className="font-display text-2xl text-ink">{t("Google sign-in")}</h2>
+      {data.me.googleEmail ? (
+        <p className="mt-2 text-[15px] text-ink/75">
+          {t("Connected to {email}. Tap Continue with Google to sign in.", {
+            email: data.me.googleEmail,
+          })}
+        </p>
+      ) : (
+        <>
+          <p className="mt-2 mb-4 text-[15px] text-ink/75">
+            {t("Connect your Google account to sign in with one tap.")}
+          </p>
+          <GoogleButton href={href} label={t("Connect Google")} />
+        </>
+      )}
+    </section>
   );
 }

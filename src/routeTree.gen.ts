@@ -34,6 +34,7 @@ import { Route as StudioRouteImport } from './routes/studio'
 import { Route as SubscriptionRouteImport } from './routes/subscription'
 import { Route as ToolsRouteImport } from './routes/tools'
 import { Route as VerifyRouteImport } from './routes/verify'
+import { Route as AccountGoogleRouteImport } from './routes/account_.google'
 import { Route as AccountJoinRouteImport } from './routes/account_.join'
 import { Route as GalleryIdRouteImport } from './routes/gallery_.$id'
 import { Route as GuidesSlugRouteImport } from './routes/guides_.$slug'
@@ -45,6 +46,7 @@ import { Route as StudioCommissionsRouteImport } from './routes/studio_.commissi
 import { Route as StudioRoomsRouteImport } from './routes/studio_.rooms'
 import { Route as ToolsCommissionPriceCalculatorRouteImport } from './routes/tools_.commission-price-calculator'
 import { Route as ToolsMuralPriceCalculatorRouteImport } from './routes/tools_.mural-price-calculator'
+import { Route as AccountGoogleCallbackRouteImport } from './routes/account_.google_.callback'
 import { Route as StudioCertificateNumberRouteImport } from './routes/studio_.certificate.$number'
 
 const IndexRoute = IndexRouteImport.update({
@@ -172,6 +174,11 @@ const VerifyRoute = VerifyRouteImport.update({
   path: '/verify',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AccountGoogleRoute = AccountGoogleRouteImport.update({
+  id: '/account_/google',
+  path: '/account/google',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AccountJoinRoute = AccountJoinRouteImport.update({
   id: '/account_/join',
   path: '/account/join',
@@ -229,6 +236,11 @@ const ToolsMuralPriceCalculatorRoute =
     path: '/tools/mural-price-calculator',
     getParentRoute: () => rootRouteImport,
   } as any)
+const AccountGoogleCallbackRoute = AccountGoogleCallbackRouteImport.update({
+  id: '/account_/google_/callback',
+  path: '/account/google/callback',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const StudioCertificateNumberRoute = StudioCertificateNumberRouteImport.update({
   id: '/studio_/certificate/$number',
   path: '/studio/certificate/$number',
@@ -261,6 +273,7 @@ export interface FileRoutesByFullPath {
   '/subscription': typeof SubscriptionRoute
   '/tools': typeof ToolsRoute
   '/verify': typeof VerifyRoute
+  '/account/google': typeof AccountGoogleRoute
   '/account/join': typeof AccountJoinRoute
   '/gallery/$id': typeof GalleryIdRoute
   '/guides/$slug': typeof GuidesSlugRoute
@@ -272,6 +285,7 @@ export interface FileRoutesByFullPath {
   '/studio/rooms': typeof StudioRoomsRoute
   '/tools/commission-price-calculator': typeof ToolsCommissionPriceCalculatorRoute
   '/tools/mural-price-calculator': typeof ToolsMuralPriceCalculatorRoute
+  '/account/google/callback': typeof AccountGoogleCallbackRoute
   '/studio/certificate/$number': typeof StudioCertificateNumberRoute
 }
 export interface FileRoutesByTo {
@@ -300,6 +314,7 @@ export interface FileRoutesByTo {
   '/subscription': typeof SubscriptionRoute
   '/tools': typeof ToolsRoute
   '/verify': typeof VerifyRoute
+  '/account/google': typeof AccountGoogleRoute
   '/account/join': typeof AccountJoinRoute
   '/gallery/$id': typeof GalleryIdRoute
   '/guides/$slug': typeof GuidesSlugRoute
@@ -311,6 +326,7 @@ export interface FileRoutesByTo {
   '/studio/rooms': typeof StudioRoomsRoute
   '/tools/commission-price-calculator': typeof ToolsCommissionPriceCalculatorRoute
   '/tools/mural-price-calculator': typeof ToolsMuralPriceCalculatorRoute
+  '/account/google/callback': typeof AccountGoogleCallbackRoute
   '/studio/certificate/$number': typeof StudioCertificateNumberRoute
 }
 export interface FileRoutesById {
@@ -340,6 +356,7 @@ export interface FileRoutesById {
   '/subscription': typeof SubscriptionRoute
   '/tools': typeof ToolsRoute
   '/verify': typeof VerifyRoute
+  '/account_/google': typeof AccountGoogleRoute
   '/account_/join': typeof AccountJoinRoute
   '/gallery_/$id': typeof GalleryIdRoute
   '/guides_/$slug': typeof GuidesSlugRoute
@@ -351,6 +368,7 @@ export interface FileRoutesById {
   '/studio_/rooms': typeof StudioRoomsRoute
   '/tools_/commission-price-calculator': typeof ToolsCommissionPriceCalculatorRoute
   '/tools_/mural-price-calculator': typeof ToolsMuralPriceCalculatorRoute
+  '/account_/google_/callback': typeof AccountGoogleCallbackRoute
   '/studio_/certificate/$number': typeof StudioCertificateNumberRoute
 }
 export interface FileRouteTypes {
@@ -381,6 +399,7 @@ export interface FileRouteTypes {
     | '/subscription'
     | '/tools'
     | '/verify'
+    | '/account/google'
     | '/account/join'
     | '/gallery/$id'
     | '/guides/$slug'
@@ -392,6 +411,7 @@ export interface FileRouteTypes {
     | '/studio/rooms'
     | '/tools/commission-price-calculator'
     | '/tools/mural-price-calculator'
+    | '/account/google/callback'
     | '/studio/certificate/$number'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -420,6 +440,7 @@ export interface FileRouteTypes {
     | '/subscription'
     | '/tools'
     | '/verify'
+    | '/account/google'
     | '/account/join'
     | '/gallery/$id'
     | '/guides/$slug'
@@ -431,6 +452,7 @@ export interface FileRouteTypes {
     | '/studio/rooms'
     | '/tools/commission-price-calculator'
     | '/tools/mural-price-calculator'
+    | '/account/google/callback'
     | '/studio/certificate/$number'
   id:
     | '__root__'
@@ -459,6 +481,7 @@ export interface FileRouteTypes {
     | '/subscription'
     | '/tools'
     | '/verify'
+    | '/account_/google'
     | '/account_/join'
     | '/gallery_/$id'
     | '/guides_/$slug'
@@ -470,6 +493,7 @@ export interface FileRouteTypes {
     | '/studio_/rooms'
     | '/tools_/commission-price-calculator'
     | '/tools_/mural-price-calculator'
+    | '/account_/google_/callback'
     | '/studio_/certificate/$number'
   fileRoutesById: FileRoutesById
 }
@@ -499,6 +523,7 @@ export interface RootRouteChildren {
   SubscriptionRoute: typeof SubscriptionRoute
   ToolsRoute: typeof ToolsRoute
   VerifyRoute: typeof VerifyRoute
+  AccountGoogleRoute: typeof AccountGoogleRoute
   AccountJoinRoute: typeof AccountJoinRoute
   GalleryIdRoute: typeof GalleryIdRoute
   GuidesSlugRoute: typeof GuidesSlugRoute
@@ -510,6 +535,7 @@ export interface RootRouteChildren {
   StudioRoomsRoute: typeof StudioRoomsRoute
   ToolsCommissionPriceCalculatorRoute: typeof ToolsCommissionPriceCalculatorRoute
   ToolsMuralPriceCalculatorRoute: typeof ToolsMuralPriceCalculatorRoute
+  AccountGoogleCallbackRoute: typeof AccountGoogleCallbackRoute
   StudioCertificateNumberRoute: typeof StudioCertificateNumberRoute
 }
 
@@ -690,6 +716,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof VerifyRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/account_/google': {
+      id: '/account_/google'
+      path: '/account/google'
+      fullPath: '/account/google'
+      preLoaderRoute: typeof AccountGoogleRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/account_/join': {
       id: '/account_/join'
       path: '/account/join'
@@ -767,6 +800,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ToolsMuralPriceCalculatorRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/account_/google_/callback': {
+      id: '/account_/google_/callback'
+      path: '/account/google/callback'
+      fullPath: '/account/google/callback'
+      preLoaderRoute: typeof AccountGoogleCallbackRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/studio_/certificate/$number': {
       id: '/studio_/certificate/$number'
       path: '/studio/certificate/$number'
@@ -803,6 +843,7 @@ const rootRouteChildren: RootRouteChildren = {
   SubscriptionRoute: SubscriptionRoute,
   ToolsRoute: ToolsRoute,
   VerifyRoute: VerifyRoute,
+  AccountGoogleRoute: AccountGoogleRoute,
   AccountJoinRoute: AccountJoinRoute,
   GalleryIdRoute: GalleryIdRoute,
   GuidesSlugRoute: GuidesSlugRoute,
@@ -814,6 +855,7 @@ const rootRouteChildren: RootRouteChildren = {
   StudioRoomsRoute: StudioRoomsRoute,
   ToolsCommissionPriceCalculatorRoute: ToolsCommissionPriceCalculatorRoute,
   ToolsMuralPriceCalculatorRoute: ToolsMuralPriceCalculatorRoute,
+  AccountGoogleCallbackRoute: AccountGoogleCallbackRoute,
   StudioCertificateNumberRoute: StudioCertificateNumberRoute,
 }
 export const routeTree = rootRouteImport
