@@ -126,11 +126,12 @@ export const Route = createFileRoute("/easelbook")({
           screenshot: [
             absoluteUrl(`${A}/easelbook-banner.jpg`),
             ...[
-              "app-reports",
-              "app-invoices",
-              "app-sign-in",
-              "price-a-job",
-              "record-payment",
+              "screens/dashboard",
+              "screens/price-artwork",
+              "screens/price-mural",
+              "screens/invoice",
+              "screens/record-payment",
+              "screens/community",
             ].map((n) => absoluteUrl(`${A}/${n}.webp`)),
           ],
           audience: {
@@ -215,34 +216,49 @@ const appFeatureList = [
   "Sign in with email or Google",
 ];
 
+const showcase = [
+  { img: "dashboard", alt: "Your whole studio at a glance" },
+  { img: "price-artwork", alt: "Know what your art is worth" },
+  { img: "price-mural", alt: "Price murals wall by wall" },
+  { img: "price-mural-team", alt: "Pay yourself and your team" },
+  { img: "invoice", alt: "Get paid in stages" },
+  { img: "record-payment", alt: "Record a payment in seconds" },
+  { img: "customers", alt: "Every client, remembered" },
+  { img: "portfolio", alt: "A portfolio that finds you clients" },
+  { img: "community", alt: "Meet artists everywhere" },
+  { img: "pro", alt: "Become a Founding Artist" },
+  { img: "pro-pay", alt: "Pay your way with Lipa Namba" },
+  { img: "sign-up", alt: "Start free in under a minute" },
+];
+
 const features = [
   {
-    img: "price-a-job",
+    img: "screens/price-artwork",
     title: "Price any job",
     body: "Paintings by size and hours, murals by walls, days, team rates and materials. See your cost, margin and the price to quote.",
   },
   {
-    img: "app-invoices",
+    img: "screens/invoice",
     title: "Quotes and invoices",
     body: "Turn a saved quote into an invoice with instalments. Share it as a PDF, on WhatsApp or by email.",
   },
   {
-    img: "record-payment",
+    img: "screens/record-payment",
     title: "Track every payment",
     body: "Record deposits as they come in. Easelbook shows what is still due and keeps withholding tax separate from cash.",
   },
   {
-    img: "app-reports",
+    img: "screens/dashboard",
     title: "Know your numbers",
-    body: "Revenue, expenses, net profit and margin for every job and every year — in Reports and Analytics, ready to export as a PDF.",
+    body: "What you were paid this month, what you're still owed and what's due next — plus Reports and Analytics with profit and margin, ready to export as a PDF.",
   },
   {
-    img: "community",
+    img: "screens/community",
     title: "Artist community",
     body: "Share progress, ask other artists for feedback, and find questions that still need an answer.",
   },
   {
-    img: "customers",
+    img: "screens/customers",
     title: "Clients and portfolio",
     body: "Keep every client in one place and build a public portfolio page you can send to anyone.",
   },
@@ -250,37 +266,37 @@ const features = [
 
 const steps = [
   {
-    img: "app-sign-in",
+    img: "showcase/sign-up",
     title: "Open Easelbook",
     body: "Install it from the download section below, then tap the Easelbook icon. On a computer you can also open it in your browser.",
   },
   {
-    img: "sign-up",
+    img: "screens/sign-up",
     title: "Create your studio",
-    body: "Tap Sign up, enter your name, email and a password, then type the confirmation code sent to your email.",
+    body: "Tap Sign up with Google, or enter your name, email and a password and type the confirmation code sent to your email.",
   },
   {
-    img: "dashboard",
+    img: "screens/dashboard",
     title: "Find your way around",
-    body: "The bottom bar takes you Home, to the Community, Projects and Invoices. The round Create button in the middle adds anything new.",
+    body: "The bottom bar takes you Home, to the Community, Projects, Invoices and More. The pink + button adds anything new.",
   },
   {
-    img: "price-a-job",
+    img: "screens/price-artwork",
     title: "Price a job",
     body: "Tap Price a Piece. Choose Artwork or Mural, fill in the job, and save the price as a quote for your client.",
   },
   {
-    img: "app-invoices",
+    img: "screens/invoice",
     title: "Invoice the client",
     body: "Open the quote and convert it to an invoice. Set the deposit and instalments, then share it.",
   },
   {
-    img: "record-payment",
+    img: "screens/record-payment",
     title: "Record payments",
     body: "When money arrives, tap Record payment. The balance updates everywhere, and the invoice is marked paid when it is settled.",
   },
   {
-    img: "community",
+    img: "screens/community",
     title: "Join the Community",
     body: "Tap Ask for feedback to post a question with a photo, or share progress and finished work.",
   },
@@ -396,8 +412,8 @@ function Phone({
       <img
         src={`${A}/${img}.webp`}
         alt={alt}
-        width={585}
-        height={1266}
+        width={720}
+        height={1280}
         loading="lazy"
         className="block w-full"
       />
@@ -407,7 +423,7 @@ function Phone({
 
 function Eyebrow({ children }: { children: ReactNode }) {
   return (
-    <span className="text-sm font-semibold text-[#d9b05e]">{children}</span>
+    <span className="text-sm font-semibold text-[#af93fb]">{children}</span>
   );
 }
 
@@ -532,24 +548,24 @@ function OptionCard({ o, primary }: { o: Option; primary: boolean }) {
     <div
       className={`border p-5 transition ${
         primary
-          ? "border-[#d9b05e] bg-[#d9b05e]/10"
+          ? "border-[#af93fb] bg-[#af93fb]/10"
           : "border-white/10 bg-white/[0.03]"
       }`}
     >
       <div className="flex items-start gap-4">
-        <span className="grid h-12 w-12 shrink-0 place-items-center bg-white/[0.06] text-[#d9b05e]">
+        <span className="grid h-12 w-12 shrink-0 place-items-center bg-white/[0.06] text-[#af93fb]">
           {o.icon}
         </span>
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-2">
             <h3 className="font-display text-lg text-white">{o.name}</h3>
             {primary && (
-              <span className="bg-[#d9b05e] px-2 py-0.5 text-sm font-medium text-[#16171f]">
+              <span className="bg-[#af93fb] px-2 py-0.5 text-sm font-medium text-[#140e20]">
                 {t("Your device")}
               </span>
             )}
           </div>
-          <p className="mt-0.5 text-sm text-[#efe4d0]/60">{o.detail}</p>
+          <p className="mt-0.5 text-sm text-[#e9e6f5]/60">{o.detail}</p>
         </div>
       </div>
       <a
@@ -559,7 +575,7 @@ function OptionCard({ o, primary }: { o: Option; primary: boolean }) {
           : { target: "_blank", rel: "noopener" })}
         className={`mt-4 flex items-center justify-center gap-2 px-4 py-3 text-sm font-semibold transition ${
           primary
-            ? "bg-[#d9b05e] text-[#16171f] hover:bg-[#e6c27a]"
+            ? "bg-[#af93fb] text-[#140e20] hover:bg-[#c4b1fc]"
             : "bg-white/10 text-white hover:bg-white/15"
         }`}
       >
@@ -569,7 +585,7 @@ function OptionCard({ o, primary }: { o: Option; primary: boolean }) {
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
-        className="mt-3 flex w-full items-center justify-between text-left text-xs font-semibold text-[#efe4d0]/60 hover:text-[#efe4d0]"
+        className="mt-3 flex w-full items-center justify-between text-left text-xs font-semibold text-[#e9e6f5]/60 hover:text-[#e9e6f5]"
         aria-expanded={open}
       >
         {t("How to install")}
@@ -578,10 +594,10 @@ function OptionCard({ o, primary }: { o: Option; primary: boolean }) {
         />
       </button>
       {open && (
-        <ol className="mt-3 space-y-2 text-sm text-[#efe4d0]/80">
+        <ol className="mt-3 space-y-2 text-sm text-[#e9e6f5]/80">
           {o.steps.map((s, i) => (
             <li key={s} className="flex gap-3">
-              <span className="grid h-5 w-5 shrink-0 place-items-center bg-white/10 text-sm font-medium text-[#d9b05e]">
+              <span className="grid h-5 w-5 shrink-0 place-items-center bg-white/10 text-sm font-medium text-[#af93fb]">
                 {i + 1}
               </span>
               <span>{s}</span>
@@ -605,10 +621,10 @@ function Faq({ q, a }: { q: string; a: string }) {
       >
         {q}
         <ChevronDown
-          className={`h-5 w-5 shrink-0 text-[#d9b05e] transition ${open ? "rotate-180" : ""}`}
+          className={`h-5 w-5 shrink-0 text-[#af93fb] transition ${open ? "rotate-180" : ""}`}
         />
       </button>
-      {open && <p className="-mt-1 pb-5 text-[#efe4d0]/75">{a}</p>}
+      {open && <p className="-mt-1 pb-5 text-[#e9e6f5]/75">{a}</p>}
     </div>
   );
 }
@@ -627,10 +643,10 @@ function EaselbookPage() {
 
   return (
     <Layout>
-      <div className="bg-[#0e0f15] text-[#efe4d0]">
+      <div className="bg-[#0d0d12] text-[#e9e6f5]">
         {/* Hero */}
         <section className="relative overflow-hidden">
-          <div className="pointer-events-none absolute -right-40 top-0 h-[640px] w-[640px] bg-[radial-gradient(circle,rgba(217,176,94,.22),transparent_65%)]" />
+          <div className="pointer-events-none absolute -right-40 top-0 h-[640px] w-[640px] bg-[radial-gradient(circle,rgba(175,147,251,.22),transparent_65%)]" />
           <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-6 pb-16 pt-14 md:grid-cols-[1.1fr_.9fr] md:pb-24 md:pt-20">
             <div>
               <div className="flex items-center gap-3">
@@ -650,12 +666,12 @@ function EaselbookPage() {
                   — {t("download the art business app")}
                 </span>
               </h1>
-              <p className="mt-5 max-w-xl text-xl text-[#efe4d0]/80 md:text-2xl">
+              <p className="mt-5 max-w-xl text-xl text-[#e9e6f5]/80 md:text-2xl">
                 {t(
                   "Price commissions, track payments, and build your art portfolio.",
                 )}
               </p>
-              <p className="mt-4 max-w-xl text-[#efe4d0]/60">
+              <p className="mt-4 max-w-xl text-[#e9e6f5]/60">
                 {t(
                   "The studio and business app made by an artist, for artists — in English and Kiswahili, priced in shillings, and free to start.",
                 )}
@@ -666,7 +682,7 @@ function EaselbookPage() {
                   {...(mine.download
                     ? { download: "" }
                     : { target: "_blank", rel: "noopener" })}
-                  className="inline-flex items-center gap-2 bg-[#d9b05e] px-6 py-3.5 font-semibold text-[#16171f] transition hover:bg-[#e6c27a]"
+                  className="inline-flex items-center gap-2 bg-[#af93fb] px-6 py-3.5 font-semibold text-[#140e20] transition hover:bg-[#c4b1fc]"
                 >
                   <Download className="h-5 w-5" />
                   {mine.cta}
@@ -679,7 +695,7 @@ function EaselbookPage() {
                   <ArrowDown className="h-4 w-4" />
                 </a>
               </div>
-              <p className="mt-5 text-sm text-[#efe4d0]/50">
+              <p className="mt-5 text-sm text-[#e9e6f5]/50">
                 {STORES.play
                   ? t("Available on Google Play.")
                   : t(
@@ -689,17 +705,48 @@ function EaselbookPage() {
             </div>
             <div className="relative mx-auto w-full max-w-[300px] md:max-w-[340px]">
               <Phone
-                img="dashboard"
+                img="screens/dashboard"
                 alt={t("Easelbook home screen")}
                 className="relative z-10 rotate-[-3deg]"
               />
               <Phone
-                img="price-a-job"
+                img="screens/price-mural"
                 alt={t("Pricing a mural in Easelbook")}
                 className="absolute -right-24 top-16 hidden w-[78%] rotate-[6deg] opacity-80 lg:block"
               />
             </div>
           </div>
+        </section>
+
+        {/* A look inside: the app's own showcase images, so the screens are
+            familiar once it's installed. */}
+        <section
+          className="border-t border-white/15 py-14 md:py-20"
+          aria-label={t("A look inside Easelbook")}
+        >
+          <div className="mx-auto max-w-6xl px-6">
+            <Eyebrow>{t("A look inside")}</Eyebrow>
+            <h2 className="mt-4 font-display text-3xl text-white md:text-5xl">
+              {t("What you'll see when you open it")}
+            </h2>
+          </div>
+          <ul className="mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto px-6 pb-4 [scrollbar-width:thin] md:gap-6 lg:px-[max(1.5rem,calc((100vw_-_72rem)/2_+_1.5rem))]">
+            {showcase.map((n) => (
+              <li
+                key={n.img}
+                className="w-[62vw] max-w-[260px] shrink-0 snap-start"
+              >
+                <img
+                  src={`${A}/showcase/${n.img}.webp`}
+                  alt={t(n.alt)}
+                  width={720}
+                  height={1280}
+                  loading="lazy"
+                  className="w-full rounded-3xl"
+                />
+              </li>
+            ))}
+          </ul>
         </section>
 
         {/* Who it's for — plain words for people searching for an art business app */}
@@ -713,7 +760,7 @@ function EaselbookPage() {
               <h2 className="mt-4 font-display text-3xl text-white md:text-5xl">
                 {t("Projects, quotes, invoices and money — in one place.")}
               </h2>
-              <p className="mt-5 text-[#efe4d0]/75">
+              <p className="mt-5 text-[#e9e6f5]/75">
                 {t(
                   "Easelbook handles the business and logistics of being an artist: what to charge, what the client owes, what you spent and what you kept. It is for painters, muralists and every artist who sells their work — and for the people who manage a studio's money.",
                 )}
@@ -733,9 +780,9 @@ function EaselbookPage() {
               {appFeatureList.map((f) => (
                 <li
                   key={f}
-                  className="flex gap-3 border border-white/10 bg-white/[0.03] p-4 text-sm text-[#efe4d0]/85"
+                  className="flex gap-3 border border-white/10 bg-white/[0.03] p-4 text-sm text-[#e9e6f5]/85"
                 >
-                  <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#d9b05e]" />
+                  <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#af93fb]" />
                   {t(f)}
                 </li>
               ))}
@@ -745,7 +792,7 @@ function EaselbookPage() {
 
         {/* Video */}
         <section
-          className="border-y border-white/15 bg-[#13151d] py-16 md:py-24"
+          className="border-y border-white/15 bg-[#131318] py-16 md:py-24"
           id="video"
         >
           <div className="mx-auto max-w-5xl px-6 text-center">
@@ -753,7 +800,7 @@ function EaselbookPage() {
             <h2 className="mt-4 font-display text-3xl text-white md:text-5xl">
               {t("Easelbook in one minute")}
             </h2>
-            <p className="mx-auto mt-4 max-w-2xl text-[#efe4d0]/70">
+            <p className="mx-auto mt-4 max-w-2xl text-[#e9e6f5]/70">
               {t(
                 "How to open the app, sign up, upgrade to Pro, price a job, send an invoice, record payments and use the Community.",
               )}
@@ -788,13 +835,13 @@ function EaselbookPage() {
                   key={f.title}
                   className="overflow-hidden border border-white/10 bg-white/[0.03]"
                 >
-                  <div className="h-56 overflow-hidden bg-gradient-to-b from-[#1c1f2a] to-[#0e0f15] px-10 pt-6">
+                  <div className="h-56 overflow-hidden bg-gradient-to-b from-[#1d1a2b] to-[#0d0d12] px-10 pt-6">
                     <img
                       src={`${A}/${f.img}.webp`}
                       alt={t(f.title)}
                       loading="lazy"
-                      width={585}
-                      height={1266}
+                      width={720}
+                      height={1280}
                       className="w-full rounded-t-2xl"
                     />
                   </div>
@@ -802,25 +849,25 @@ function EaselbookPage() {
                     <h3 className="font-display text-xl text-white">
                       {t(f.title)}
                     </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-[#efe4d0]/70">
+                    <p className="mt-2 text-sm leading-relaxed text-[#e9e6f5]/70">
                       {t(f.body)}
                     </p>
                   </div>
                 </article>
               ))}
             </div>
-            <p className="mt-8 text-sm text-[#efe4d0]/70">
+            <p className="mt-8 text-sm text-[#e9e6f5]/70">
               {t("Want to try the numbers first?")}{" "}
               <Link
                 to="/tools/commission-price-calculator"
-                className="text-[#d9b05e] underline underline-offset-4"
+                className="text-[#af93fb] underline underline-offset-4"
               >
                 {t("Commission price calculator")}
               </Link>
               {" · "}
               <Link
                 to="/tools/mural-price-calculator"
-                className="text-[#d9b05e] underline underline-offset-4"
+                className="text-[#af93fb] underline underline-offset-4"
               >
                 {t("Mural price calculator")}
               </Link>
@@ -828,13 +875,13 @@ function EaselbookPage() {
               <Link
                 to="/tools"
                 hash="guides"
-                className="text-[#d9b05e] underline underline-offset-4"
+                className="text-[#af93fb] underline underline-offset-4"
               >
                 {t("Guides")}
               </Link>
             </p>
-            <p className="mt-8 flex items-center gap-2 text-sm text-[#efe4d0]/60">
-              <WifiOff className="h-4 w-4 text-[#d9b05e]" />
+            <p className="mt-8 flex items-center gap-2 text-sm text-[#e9e6f5]/60">
+              <WifiOff className="h-4 w-4 text-[#af93fb]" />
               {t(
                 "Works offline for viewing and notes; payments and email need internet.",
               )}
@@ -845,14 +892,14 @@ function EaselbookPage() {
         {/* Download */}
         <section
           id="download"
-          className="scroll-mt-24 border-y border-white/15 bg-[#13151d] py-16 md:py-24"
+          className="scroll-mt-24 border-y border-white/15 bg-[#131318] py-16 md:py-24"
         >
           <div className="mx-auto max-w-6xl px-6">
             <Eyebrow>{t("Download")}</Eyebrow>
             <h2 className="mt-4 font-display text-3xl text-white md:text-5xl">
               {t("Get Easelbook on any device")}
             </h2>
-            <p className="mt-4 max-w-2xl text-[#efe4d0]/70">
+            <p className="mt-4 max-w-2xl text-[#e9e6f5]/70">
               {t(
                 "One account works everywhere — sign in with the same email on your phone, tablet and computer.",
               )}
@@ -882,13 +929,13 @@ function EaselbookPage() {
                     <Phone img={s.img} alt={t(s.title)} />
                   </div>
                   <div>
-                    <span className="font-display text-6xl text-[#d9b05e]/30">
+                    <span className="font-display text-6xl text-[#af93fb]/30">
                       {String(i + 1).padStart(2, "0")}
                     </span>
                     <h3 className="mt-2 font-display text-2xl text-white md:text-3xl">
                       {t(s.title)}
                     </h3>
-                    <p className="mt-3 max-w-md text-lg text-[#efe4d0]/75">
+                    <p className="mt-3 max-w-md text-lg text-[#e9e6f5]/75">
                       {t(s.body)}
                     </p>
                   </div>
@@ -900,7 +947,7 @@ function EaselbookPage() {
 
         {/* Plans and upgrading */}
         <section
-          className="border-y border-white/15 bg-[#13151d] py-16 md:py-24"
+          className="border-y border-white/15 bg-[#131318] py-16 md:py-24"
           id="pro"
         >
           <div className="mx-auto max-w-6xl px-6">
@@ -909,13 +956,13 @@ function EaselbookPage() {
               {t("Free to start. Pro when you're ready.")}
             </h2>
             {LAUNCH_OPEN && (
-              <div className="mt-8 border border-[#d9b05e] bg-[#d9b05e]/10 p-6">
+              <div className="mt-8 border border-[#af93fb] bg-[#af93fb]/10 p-6">
                 <p className="font-display text-xl text-white md:text-2xl">
                   {t(
                     "Launch offer: every Pro feature is free until 1 February 2027.",
                   )}
                 </p>
-                <p className="mt-2 text-[#efe4d0]/80">
+                <p className="mt-2 text-[#e9e6f5]/80">
                   {t(
                     "Join before then and you're a founding artist: Pro stays half price for you, for good - TZS 10,000 a month or 100,000 a year.",
                   )}
@@ -926,19 +973,19 @@ function EaselbookPage() {
               {plans.map((p) => (
                 <div
                   key={p.name}
-                  className={`border p-7 ${p.name === "Pro" ? "border-[#d9b05e] bg-[#d9b05e]/[0.07]" : "border-white/10 bg-white/[0.03]"}`}
+                  className={`border p-7 ${p.name === "Pro" ? "border-[#af93fb] bg-[#af93fb]/[0.07]" : "border-white/10 bg-white/[0.03]"}`}
                 >
                   <h3 className="font-display text-2xl text-white">
                     {t(p.name)}
                   </h3>
-                  <p className="mt-3 font-display text-4xl text-[#d9b05e]">
+                  <p className="mt-3 font-display text-4xl text-[#af93fb]">
                     {p.price}
                   </p>
-                  <p className="mt-1 text-sm text-[#efe4d0]/60">{t(p.note)}</p>
+                  <p className="mt-1 text-sm text-[#e9e6f5]/60">{t(p.note)}</p>
                   <ul className="mt-6 space-y-3">
                     {p.items.map((it) => (
-                      <li key={it} className="flex gap-3 text-[#efe4d0]/85">
-                        <Check className="mt-0.5 h-5 w-5 shrink-0 text-[#d9b05e]" />
+                      <li key={it} className="flex gap-3 text-[#e9e6f5]/85">
+                        <Check className="mt-0.5 h-5 w-5 shrink-0 text-[#af93fb]" />
                         {t(it)}
                       </li>
                     ))}
@@ -952,7 +999,7 @@ function EaselbookPage() {
                   {t("How to upgrade to Pro")}
                 </h3>
                 {LAUNCH_OPEN && (
-                  <p className="mt-3 text-[#efe4d0]/75">
+                  <p className="mt-3 text-[#e9e6f5]/75">
                     {t(
                       "Until 1 February 2027 Pro is free for everyone - there's nothing to pay. After that:",
                     )}
@@ -960,8 +1007,8 @@ function EaselbookPage() {
                 )}
                 <ol className="mt-5 space-y-4">
                   {proSteps.map((s, i) => (
-                    <li key={s} className="flex gap-4 text-[#efe4d0]/85">
-                      <span className="grid h-8 w-8 shrink-0 place-items-center bg-[#d9b05e] font-medium text-[#16171f]">
+                    <li key={s} className="flex gap-4 text-[#e9e6f5]/85">
+                      <span className="grid h-8 w-8 shrink-0 place-items-center bg-[#af93fb] font-medium text-[#140e20]">
                         {i + 1}
                       </span>
                       <span className="pt-1">{t(s)}</span>
@@ -970,7 +1017,10 @@ function EaselbookPage() {
                 </ol>
               </div>
               <div className="mx-auto w-full max-w-[240px]">
-                <Phone img="pro-pay" alt={t("Paying for Easelbook Pro")} />
+                <Phone
+                  img="screens/pro-pay"
+                  alt={t("Paying for Easelbook Pro")}
+                />
               </div>
             </div>
           </div>
@@ -994,7 +1044,7 @@ function EaselbookPage() {
         {/* Closing call */}
         <section className="pb-20">
           <div className="mx-auto max-w-4xl px-6">
-            <div className="bg-gradient-to-br from-[#1c1f2a] to-[#0e0f15] p-10 text-center md:p-14">
+            <div className="bg-gradient-to-br from-[#1d1a2b] to-[#0d0d12] p-10 text-center md:p-14">
               <img
                 src={`${A}/icon.svg`}
                 alt=""
@@ -1005,7 +1055,7 @@ function EaselbookPage() {
               <h2 className="mt-6 font-display text-3xl text-white md:text-4xl">
                 {t("Run your studio like a business.")}
               </h2>
-              <p className="mx-auto mt-3 max-w-xl text-[#efe4d0]/70">
+              <p className="mx-auto mt-3 max-w-xl text-[#e9e6f5]/70">
                 {t("Free for every artist. Install it in a minute.")}
               </p>
               <a
@@ -1013,7 +1063,7 @@ function EaselbookPage() {
                 {...(mine.download
                   ? { download: "" }
                   : { target: "_blank", rel: "noopener" })}
-                className="mt-8 inline-flex items-center gap-2 bg-[#d9b05e] px-7 py-3.5 font-semibold text-[#16171f] transition hover:bg-[#e6c27a]"
+                className="mt-8 inline-flex items-center gap-2 bg-[#af93fb] px-7 py-3.5 font-semibold text-[#140e20] transition hover:bg-[#c4b1fc]"
               >
                 <Download className="h-5 w-5" />
                 {mine.cta}
