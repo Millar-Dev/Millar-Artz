@@ -5,6 +5,7 @@ import { clearFailures, lockedMinutes, recordFailure } from "./login-guard";
 import {
   addrTag,
   audit,
+  clearClientSession,
   clientIp,
   currentClient,
   fail,
@@ -21,6 +22,7 @@ import {
   verifyPassword,
   writeClientSession,
   type AccountRow,
+  type ClientSessionData,
   type RoomGrant,
 } from "./portal-core";
 
@@ -216,8 +218,11 @@ export const portalSignIn = createServerFn({ method: "POST" })
 
 export const portalSignOut = createServerFn({ method: "POST" }).handler(
   async () => {
-    const s = await readClientSession().catch(() => ({}) as { cid?: string });
-    await writeClientSession({ cid: undefined, sv: undefined });
+    const s = await readClientSession().catch(() => ({}) as ClientSessionData);
+    // Keep the cookie only while it still opens a viewing room.
+    if ((s.rooms ?? []).some((g) => g.e > Date.now()))
+      await writeClientSession({ cid: undefined, sv: undefined });
+    else await clearClientSession();
     if (s.cid)
       await audit({ actor: "client", action: "signed_out", clientId: s.cid });
     return { ok: true as const };
@@ -902,11 +907,7 @@ export const signOutEverywhere = createServerFn({ method: "POST" }).handler(
         updated_at: new Date().toISOString(),
       })
       .eq("client_id", account.client_id);
-    await writeClientSession({
-      cid: undefined,
-      sv: undefined,
-      rooms: undefined,
-    });
+    await clearClientSession();
     await audit({
       actor: "client",
       action: "signed_out_everywhere",

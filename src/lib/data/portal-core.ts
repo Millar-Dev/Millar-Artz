@@ -2,6 +2,7 @@
 // only from other src/lib/data/*.ts files, and call it only inside a
 // createServerFn handler — never from a route or component.
 import {
+  getCookie,
   getRequestHeader,
   getRequestIP,
   getSession,
@@ -183,12 +184,14 @@ export interface ClientSessionData {
   rooms?: RoomGrant[];
 }
 
+const CLIENT_COOKIE = "miller_client";
+
 export function clientSessionConfig() {
   return {
     // A different cookie and key from the Studio's, so neither session can
     // stand in for the other.
     password: `${secret()}|client-portal-v1`,
-    name: "miller_client",
+    name: CLIENT_COOKIE,
     maxAge: 60 * 60 * 24 * 30,
     cookie: {
       httpOnly: true,
@@ -199,9 +202,19 @@ export function clientSessionConfig() {
   };
 }
 
-export async function readClientSession() {
+export async function readClientSession(): Promise<ClientSessionData> {
+  // Reading a session that doesn't exist yet would create one and set a
+  // cookie; a visitor who hasn't signed in or opened a room gets none.
+  if (!getCookie(CLIENT_COOKIE)) return {};
   const session = await getSession<ClientSessionData>(clientSessionConfig());
   return session.data;
+}
+
+/** Removes the session cookie altogether. */
+export async function clearClientSession() {
+  if (!getCookie(CLIENT_COOKIE)) return;
+  const session = await openSession<ClientSessionData>(clientSessionConfig());
+  await session.clear();
 }
 
 /** Merges into the session; pass a field as undefined to drop it. */
