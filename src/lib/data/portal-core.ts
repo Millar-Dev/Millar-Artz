@@ -10,6 +10,7 @@ import {
 } from "@tanstack/react-start/server";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { getSupabaseAdmin } from "./supabase";
+import { checkedImage } from "./upload-check";
 
 /**
  * The portal's tables are new (supabase/migrations/20261214_client_portal.sql)
@@ -321,25 +322,14 @@ export async function audit(entry: {
 
 // ── Private files ────────────────────────────────────────────────────────
 
-const IMAGE_TYPES: Record<string, string> = {
-  "image/jpeg": "jpg",
-  "image/png": "png",
-  "image/webp": "webp",
-  "image/avif": "avif",
-};
-
 /** Stores an image in the private bucket and returns its storage path. */
-export async function storePrivateImage(file: unknown, folder: string) {
-  if (!(file instanceof File)) throw new Error("No photo was attached.");
-  const ext = IMAGE_TYPES[file.type];
-  if (!ext) throw new Error("Use a JPEG, PNG, WebP or AVIF photo.");
-  if (file.size > 15 * 1024 * 1024)
-    throw new Error("That photo is over 15 MB.");
+export async function storePrivateImage(raw: unknown, folder: string) {
+  const { file, ext, contentType } = checkedImage(raw);
   const path = `${folder}/${crypto.randomUUID()}.${ext}`;
   const { error } = await pdb()
     .storage.from(PRIVATE_BUCKET)
     .upload(path, new Uint8Array(await file.arrayBuffer()), {
-      contentType: file.type,
+      contentType,
     });
   fail(error);
   return path;

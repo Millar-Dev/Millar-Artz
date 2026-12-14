@@ -1,3 +1,9 @@
+import {
+  IMAGE_ACCEPT,
+  prepareImage,
+  uploadErrorText,
+} from "@/lib/image-prep";
+import { dropRing, useImageDrop } from "@/components/ImageDrop";
 import { Link } from "@tanstack/react-router";
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
@@ -465,6 +471,21 @@ function Updates({
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const fileRef = useRef<HTMLInputElement>(null);
+  const [preparing, setPreparing] = useState(false);
+  // Converted as soon as it's chosen, so HEIC and other formats preview too.
+  async function pick(raw: File | null | undefined) {
+    if (!raw) return;
+    setPreparing(true);
+    setError("");
+    try {
+      setFile(await prepareImage(raw));
+    } catch (e) {
+      setError(uploadErrorText(e));
+    } finally {
+      setPreparing(false);
+    }
+  }
+  const drop = useImageDrop((f) => void pick(f));
 
   useEffect(() => {
     if (!file) return setPreview("");
@@ -502,7 +523,7 @@ function Updates({
       setApproval(false);
       if (fileRef.current) fileRef.current.value = "";
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Couldn't share.");
+      setError(uploadErrorText(err));
     } finally {
       setBusy(false);
     }
@@ -539,10 +560,13 @@ function Updates({
           <button
             type="button"
             onClick={() => fileRef.current?.click()}
-            className="grid h-28 w-28 shrink-0 place-items-center overflow-hidden border border-dashed border-ink/40 text-ink/70 hover:border-ink"
+            {...drop.dropProps}
+            className={`grid h-28 w-28 shrink-0 place-items-center overflow-hidden border border-dashed border-ink/40 text-ink/70 hover:border-ink ${dropRing(drop.dragging)}`}
             aria-label={file ? "Change photo" : "Add a photo"}
           >
-            {preview ? (
+            {preparing ? (
+              <Loader2 size={20} className="animate-spin" />
+            ) : preview ? (
               <img
                 src={preview}
                 alt=""
@@ -555,9 +579,9 @@ function Updates({
           <input
             ref={fileRef}
             type="file"
-            accept="image/jpeg,image/png,image/webp,image/avif"
+            accept={IMAGE_ACCEPT}
             className="hidden"
-            onChange={(e) => setFile(e.target.files?.[0] ?? null)}
+            onChange={(e) => void pick(e.target.files?.[0])}
           />
           <div className="min-w-0 flex-1 space-y-2">
             <input

@@ -1,3 +1,9 @@
+import {
+  IMAGE_ACCEPT,
+  imageFormData,
+  uploadErrorText,
+} from "@/lib/image-prep";
+import { dropRing, useImageDrop } from "@/components/ImageDrop";
 import { useEffect, useMemo, useState } from "react";
 import {
   Check,
@@ -153,15 +159,11 @@ function SignatureControl({
   const [error, setError] = useState("");
   async function upload(file: File | undefined) {
     if (!file) return;
-    if (!file.type.startsWith("image/"))
-      return setError(
-        "Choose an image — a PNG with a transparent background prints best.",
-      );
     setBusy(true);
     setError("");
     try {
-      const fd = new FormData();
-      fd.append("file", file);
+      // A signature needn't be huge; transparency is kept.
+      const fd = await imageFormData(file, { maxEdge: 1600 });
       const { imagePath } = await uploadSiteImage({ data: fd });
       await updateSiteImage({
         data: {
@@ -172,11 +174,12 @@ function SignatureControl({
       });
       onChange(imagePath);
     } catch (e) {
-      setError(e instanceof Error ? e.message : "Upload failed.");
+      setError(uploadErrorText(e));
     } finally {
       setBusy(false);
     }
   }
+  const drop = useImageDrop((f) => void upload(f));
   return (
     <div className="mt-6 flex flex-wrap items-center gap-4 text-sm">
       <span className="text-ink/70">Signature for printed certificates:</span>
@@ -191,7 +194,10 @@ function SignatureControl({
           none uploaded — certificates print a line to sign by hand
         </span>
       )}
-      <label className="inline-flex cursor-pointer items-center gap-2 border border-ink/30 px-3 py-1.5 hover:border-ink">
+      <label
+        {...drop.dropProps}
+        className={`inline-flex cursor-pointer items-center gap-2 border border-ink/30 px-3 py-1.5 hover:border-ink ${dropRing(drop.dragging)}`}
+      >
         {busy ? (
           <Loader2 size={14} className="animate-spin" />
         ) : (
@@ -200,7 +206,7 @@ function SignatureControl({
         {signature ? "Replace" : "Upload signature"}
         <input
           type="file"
-          accept="image/*"
+          accept={IMAGE_ACCEPT}
           className="sr-only"
           onChange={(e) => upload(e.target.files?.[0])}
         />

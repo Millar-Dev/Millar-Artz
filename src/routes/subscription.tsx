@@ -4,6 +4,7 @@ import { Check, Loader2 } from "lucide-react";
 import { Layout } from "@/components/site/Layout";
 import { btnPrimary, btnSecondary, container, PageHeader } from "@/components/site/Editorial";
 import { subscribe } from "@/lib/data/subscribers";
+import { friendlyError, withRetry } from "@/lib/net";
 import { canonical, seoMeta } from "@/lib/seo";
 import { translator, useT, langOf } from "@/lib/i18n";
 
@@ -67,12 +68,12 @@ function Subscription() {
     setError("");
     setStatus("sending");
     try {
-      await subscribe({ data: { email, tier } });
+      await withRetry(() => subscribe({ data: { email, tier } }));
       setStatus("sent");
       setEmail("");
     } catch (err) {
       setStatus("idle");
-      setError(err instanceof Error ? err.message : t("Something went wrong. Please try again."));
+      setError(t(friendlyError(err, "Something went wrong. Please try again.")));
     }
   }
 

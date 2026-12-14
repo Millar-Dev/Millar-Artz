@@ -1,3 +1,9 @@
+import {
+  IMAGE_ACCEPT,
+  imageFormData,
+  uploadErrorText,
+} from "@/lib/image-prep";
+import { dropRing, useImageDrop } from "@/components/ImageDrop";
 import { useState } from "react";
 import { Loader2, Pencil, Plus, Trash2, Upload, X } from "lucide-react";
 import {
@@ -133,17 +139,18 @@ function LearnEditor({
 
   async function onCover(file: File) {
     setBusy(true);
+    setError("");
     try {
-      const data = new FormData();
-      data.set("file", file);
+      const data = await imageFormData(file);
       const { imagePath } = await uploadArtworkImage({ data });
       set("cover", imagePath);
-    } catch {
-      setError("Upload failed.");
+    } catch (e) {
+      setError(uploadErrorText(e));
     } finally {
       setBusy(false);
     }
   }
+  const coverDrop = useImageDrop(onCover);
 
   async function save(e: React.FormEvent) {
     e.preventDefault();
@@ -277,12 +284,15 @@ function LearnEditor({
           {form.cover && (
             <img src={sized(form.cover, 160)} alt="" className="h-16 w-24 rounded-sm object-cover" />
           )}
-          <label className="inline-flex cursor-pointer items-center gap-2 rounded-sm border border-ink/15 px-4 py-2 text-xs font-bold uppercase tracking-[0.15em] text-ink/70 hover:text-ink">
+          <label
+            {...coverDrop.dropProps}
+            className={`inline-flex cursor-pointer items-center gap-2 rounded-sm border border-ink/15 px-4 py-2 text-xs font-bold uppercase tracking-[0.15em] text-ink/70 hover:text-ink ${dropRing(coverDrop.dragging)}`}
+          >
             {busy ? <Loader2 size={13} className="animate-spin" /> : <Upload size={13} />}
             {form.cover ? "Replace cover photo" : "Add cover photo"}
             <input
               type="file"
-              accept="image/*"
+              accept={IMAGE_ACCEPT}
               className="hidden"
               onChange={(e) => {
                 const f = e.target.files?.[0];
