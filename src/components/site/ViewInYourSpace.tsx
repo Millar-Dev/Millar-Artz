@@ -4,6 +4,7 @@ import { sized } from "@/lib/images";
 import { formatSizeShort } from "@/lib/artwork-size";
 import type { Artwork } from "@/lib/gallery-data";
 import { useT } from "@/lib/i18n";
+import { IMAGE_ACCEPT, prepareImage, uploadErrorText } from "@/lib/image-prep";
 
 /**
  * View in Your Space — a lightweight 2D preview.
@@ -104,8 +105,21 @@ export function ViewInYourSpace({
     );
   }, [art]);
 
-  function pickPhoto(file: File | undefined) {
-    if (!file || !file.type.startsWith("image/")) return;
+  const [photoError, setPhotoError] = useState("");
+  async function pickPhoto(raw: File | undefined) {
+    if (!raw) return;
+    setPhotoError("");
+    let file: File;
+    try {
+      // Opens iPhone HEIC and other formats; stays on this device.
+      file = await prepareImage(raw, {
+        maxEdge: 2400,
+        maxBytes: 40 * 1024 * 1024,
+      });
+    } catch (e) {
+      setPhotoError(t(uploadErrorText(e)));
+      return;
+    }
     const url = URL.createObjectURL(file);
     const img = new Image();
     img.onload = () =>
@@ -250,9 +264,9 @@ export function ViewInYourSpace({
                   <ImagePlus size={16} /> {t("Choose a photo")}
                   <input
                     type="file"
-                    accept="image/*"
+                    accept={IMAGE_ACCEPT}
                     className="sr-only"
-                    onChange={(e) => pickPhoto(e.target.files?.[0])}
+                    onChange={(e) => void pickPhoto(e.target.files?.[0])}
                   />
                 </label>
                 <button
@@ -263,6 +277,11 @@ export function ViewInYourSpace({
                   {t("Try a plain wall")}
                 </button>
               </div>
+              {photoError && (
+                <p role="alert" className="mt-4 text-sm text-gold">
+                  {photoError}
+                </p>
+              )}
             </div>
           ) : (
             <div

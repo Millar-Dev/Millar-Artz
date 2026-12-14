@@ -1,3 +1,8 @@
+import {
+  IMAGE_ACCEPT,
+  imageFormData,
+  uploadErrorText,
+} from "@/lib/image-prep";
 import { useRef, useState } from "react";
 import { Loader2, Pencil, Plus, Trash2, Upload, X } from "lucide-react";
 import { uploadArtworkImage } from "@/lib/data/artworks";
@@ -174,12 +179,11 @@ function RecordEditor<T extends { id?: string }>({
     setBusy(true);
     setError("");
     try {
-      const data = new FormData();
-      data.set("file", file);
+      const data = await imageFormData(file);
       const { imagePath } = await uploadArtworkImage({ data });
       set(key, imagePath);
-    } catch {
-      setError("Upload failed.");
+    } catch (e) {
+      setError(uploadErrorText(e));
     } finally {
       setBusy(false);
     }
@@ -293,7 +297,7 @@ function RecordEditor<T extends { id?: string }>({
                         fileRefs.current[f.key] = el;
                       }}
                       type="file"
-                      accept="image/*"
+                      accept={IMAGE_ACCEPT}
                       className="hidden"
                       onChange={(e) => {
                         const file = e.target.files?.[0];

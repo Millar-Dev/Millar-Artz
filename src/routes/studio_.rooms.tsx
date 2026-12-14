@@ -1,3 +1,9 @@
+import {
+  IMAGE_ACCEPT,
+  prepareImage,
+  uploadErrorText,
+} from "@/lib/image-prep";
+import { dropRing, useImageDrop } from "@/components/ImageDrop";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { z } from "zod";
@@ -907,6 +913,20 @@ function PrivatePieceForm({
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const ref = useRef<HTMLInputElement>(null);
+  const [preparing, setPreparing] = useState(false);
+  async function pick(raw: File | null | undefined) {
+    if (!raw) return;
+    setPreparing(true);
+    setError("");
+    try {
+      setFile(await prepareImage(raw));
+    } catch (e) {
+      setError(uploadErrorText(e));
+    } finally {
+      setPreparing(false);
+    }
+  }
+  const drop = useImageDrop((f) => void pick(f), { paste: true });
   useEffect(() => {
     if (!file) return setPreview("");
     const u = URL.createObjectURL(file);
@@ -926,7 +946,7 @@ function PrivatePieceForm({
       await addRoomPrivatePiece({ data: fd });
       await onAdded();
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Couldn't add.");
+      setError(uploadErrorText(err));
     } finally {
       setBusy(false);
     }
@@ -956,10 +976,13 @@ function PrivatePieceForm({
         <button
           type="button"
           onClick={() => ref.current?.click()}
-          className="grid h-32 w-32 shrink-0 place-items-center overflow-hidden border border-dashed border-ink/40 text-ink/70 hover:border-ink"
+          {...drop.dropProps}
+          className={`grid h-32 w-32 shrink-0 place-items-center overflow-hidden border border-dashed border-ink/40 text-ink/70 hover:border-ink ${dropRing(drop.dragging)}`}
           aria-label={file ? "Change photo" : "Add a photo"}
         >
-          {preview ? (
+          {preparing ? (
+            <Loader2 size={20} className="animate-spin" />
+          ) : preview ? (
             <img src={preview} alt="" className="h-full w-full object-cover" />
           ) : (
             <ImagePlus size={22} />
@@ -968,9 +991,9 @@ function PrivatePieceForm({
         <input
           ref={ref}
           type="file"
-          accept="image/jpeg,image/png,image/webp,image/avif"
+          accept={IMAGE_ACCEPT}
           className="hidden"
-          onChange={(e) => setFile(e.target.files?.[0] ?? null)}
+          onChange={(e) => void pick(e.target.files?.[0])}
         />
         <div className="grid min-w-0 flex-1 gap-3 sm:grid-cols-2">
           {input("title", "Title")}

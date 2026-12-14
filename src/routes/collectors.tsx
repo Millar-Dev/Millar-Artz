@@ -13,6 +13,7 @@ import { BrandMark } from "@/components/site/BrandLogo";
 import { fromArtworkRow } from "@/lib/gallery-data";
 import { listArtworks } from "@/lib/data/artworks";
 import { subscribe } from "@/lib/data/subscribers";
+import { friendlyError, withRetry } from "@/lib/net";
 import { useSavedArtworks } from "@/lib/saved";
 import { canonical, seoMeta } from "@/lib/seo";
 import { langOf, translator, useT } from "@/lib/i18n";
@@ -64,15 +65,12 @@ function Collectors() {
     setStatus("sending");
     setError("");
     try {
-      await subscribe({ data: { email, tier: "free" } });
+      // Joining twice is harmless, so a dropped connection is retried.
+      await withRetry(() => subscribe({ data: { email, tier: "free" } }));
       setStatus("sent");
     } catch (err) {
       setStatus("idle");
-      setError(
-        err instanceof Error
-          ? err.message
-          : t("Something went wrong — please try again."),
-      );
+      setError(t(friendlyError(err, "Something went wrong — please try again.")));
     }
   }
 

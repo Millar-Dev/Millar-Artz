@@ -1,4 +1,5 @@
 import { createServerFn } from "@tanstack/react-start";
+import { checkedImage } from "./upload-check";
 import { requireAdmin } from "./admin-session";
 import { ARTWORK_BUCKET, getSupabaseAdmin, isSupabaseConfigured } from "./supabase";
 
@@ -47,17 +48,13 @@ export const uploadSiteImage = createServerFn({ method: "POST" })
   .validator((formData: FormData) => formData)
   .handler(async ({ data: formData }) => {
     await requireAdmin();
-    const file = formData.get("file");
-    if (!(file instanceof File)) {
-      throw new Error("No file provided.");
-    }
-    const ext = file.name.split(".").pop()?.toLowerCase() || "jpg";
+    const { file, ext, contentType } = checkedImage(formData.get("file"));
     const path = `site/${crypto.randomUUID()}.${ext}`;
     const bytes = new Uint8Array(await file.arrayBuffer());
     const supabase = getSupabaseAdmin();
     const { error } = await supabase.storage
       .from(ARTWORK_BUCKET)
-      .upload(path, bytes, { contentType: file.type || "image/jpeg" });
+      .upload(path, bytes, { contentType });
     if (error) throw new Error(error.message);
     const { data } = supabase.storage.from(ARTWORK_BUCKET).getPublicUrl(path);
     return { imagePath: data.publicUrl };

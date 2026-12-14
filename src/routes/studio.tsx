@@ -1,4 +1,6 @@
 import { createFileRoute, useRouter } from "@tanstack/react-router";
+import { IMAGE_ACCEPT, imageFormData, uploadErrorText } from "@/lib/image-prep";
+import { dropRing, useImageDrop } from "@/components/ImageDrop";
 import {
   HomePagePanel,
   MediaLibraryPanel,
@@ -990,17 +992,21 @@ function PortraitEditor({
     }
   }
 
+  const [error, setError] = useState("");
   async function onFile(file: File) {
     setBusy(true);
+    setError("");
     try {
-      const formData = new FormData();
-      formData.set("file", file);
+      const formData = await imageFormData(file);
       const { imagePath } = await uploadSiteImage({ data: formData });
       await save(imagePath);
+    } catch (e) {
+      setError(uploadErrorText(e));
     } finally {
       setBusy(false);
     }
   }
+  const drop = useImageDrop(onFile);
 
   return (
     <div className="mt-2 flex flex-wrap items-center gap-3">
@@ -1014,7 +1020,7 @@ function PortraitEditor({
       <input
         ref={fileRef}
         type="file"
-        accept="image/*"
+        accept={IMAGE_ACCEPT}
         className="hidden"
         onChange={(e) => {
           const f = e.target.files?.[0];
@@ -1025,7 +1031,8 @@ function PortraitEditor({
         type="button"
         disabled={busy}
         onClick={() => fileRef.current?.click()}
-        className="inline-flex items-center gap-2 rounded-sm rounded-full border border-ink/15 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.15em] text-ink/70 disabled:opacity-50"
+        {...drop.dropProps}
+        className={`inline-flex items-center gap-2 rounded-sm rounded-full border border-ink/15 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.15em] text-ink/70 disabled:opacity-50 ${dropRing(drop.dragging)}`}
       >
         {busy ? (
           <Loader2 size={12} className="animate-spin" />
@@ -1034,6 +1041,11 @@ function PortraitEditor({
         )}{" "}
         Replace photo
       </button>
+      {error && (
+        <span role="alert" className="text-xs text-red-500">
+          {error}
+        </span>
+      )}
     </div>
   );
 }
@@ -1065,13 +1077,12 @@ function ArtworkEditor({
     setBusy(true);
     setError("");
     try {
-      const formData = new FormData();
-      formData.set("file", file);
+      const formData = await imageFormData(file);
       const { imagePath } = await uploadArtworkImage({ data: formData });
       update("image", imagePath);
       setImagePreview(imagePath);
-    } catch {
-      setError("Upload failed.");
+    } catch (e) {
+      setError(uploadErrorText(e));
     } finally {
       setBusy(false);
     }
@@ -1082,17 +1093,20 @@ function ArtworkEditor({
     setBusy(true);
     setError("");
     try {
-      const formData = new FormData();
-      formData.set("file", file);
+      const formData = await imageFormData(file);
       const { imagePath } = await uploadArtworkImage({ data: formData });
       update("beforeImage", imagePath);
       setBeforePreview(imagePath);
-    } catch {
-      setError("Upload failed.");
+    } catch (e) {
+      setError(uploadErrorText(e));
     } finally {
       setBusy(false);
     }
   }
+
+  // Drop a photo on either box, or paste one anywhere in the editor.
+  const mainDrop = useImageDrop(onFile, { paste: true });
+  const beforeDrop = useImageDrop(onBeforeFile);
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
@@ -1179,7 +1193,7 @@ function ArtworkEditor({
             <input
               ref={fileRef}
               type="file"
-              accept="image/*"
+              accept={IMAGE_ACCEPT}
               className="hidden"
               onChange={(e) => {
                 const f = e.target.files?.[0];
@@ -1189,7 +1203,8 @@ function ArtworkEditor({
             <button
               type="button"
               onClick={() => fileRef.current?.click()}
-              className="block h-40 w-full overflow-hidden rounded-sm border border-dashed border-ink/20 bg-ink/5"
+              {...mainDrop.dropProps}
+              className={`block h-40 w-full overflow-hidden rounded-sm border border-dashed border-ink/20 bg-ink/5 ${dropRing(mainDrop.dragging)}`}
             >
               {imagePreview ? (
                 <img
@@ -1198,8 +1213,17 @@ function ArtworkEditor({
                   className="h-full w-full object-cover"
                 />
               ) : (
-                <span className="flex h-full items-center justify-center text-xs text-ink/70">
-                  {busy ? "Uploading…" : "Upload image"}
+                <span className="flex h-full flex-col items-center justify-center gap-1 px-2 text-center text-xs text-ink/70">
+                  {busy ? (
+                    "Preparing & uploading…"
+                  ) : (
+                    <>
+                      <span>Upload image</span>
+                      <span className="text-[10px] text-ink/55">
+                        Tap, drop or paste · any photo format
+                      </span>
+                    </>
+                  )}
                 </span>
               )}
             </button>
@@ -1209,7 +1233,7 @@ function ArtworkEditor({
             <input
               ref={beforeRef}
               type="file"
-              accept="image/*"
+              accept={IMAGE_ACCEPT}
               className="hidden"
               onChange={(e) => {
                 const f = e.target.files?.[0];
@@ -1219,7 +1243,8 @@ function ArtworkEditor({
             <button
               type="button"
               onClick={() => beforeRef.current?.click()}
-              className="mt-2 block h-24 w-full overflow-hidden rounded-sm border border-dashed border-ink/20 bg-ink/5"
+              {...beforeDrop.dropProps}
+              className={`mt-2 block h-24 w-full overflow-hidden rounded-sm border border-dashed border-ink/20 bg-ink/5 ${dropRing(beforeDrop.dragging)}`}
             >
               {beforePreview ? (
                 <img
