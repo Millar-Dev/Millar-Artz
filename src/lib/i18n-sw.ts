@@ -916,8 +916,8 @@ export const sw: Record<string, string> = {
   "Tap Sign up, enter your name, email and a password, then type the confirmation code sent to your email.":
     "Gusa Jisajili, weka jina, barua pepe na nenosiri, kisha andika msimbo wa uthibitisho uliotumwa kwenye barua pepe yako.",
   "Find your way around": "Jifunze kuzunguka",
-  "The bottom bar takes you Home, to today's Spark prompt, Projects and Invoices. The gold + button adds anything new.":
-    "Upau wa chini unakupeleka Nyumbani, kwenye wazo la leo la Spark, Miradi na Ankara. Kitufe cha dhahabu + kinaongeza chochote kipya.",
+  "The bottom bar takes you Home, to the Community, Projects and Invoices. The round Create button in the middle adds anything new.":
+    "Upau wa chini unakupeleka Nyumbani, kwenye Jumuiya, Miradi na Ankara. Kitufe cha mviringo cha Create katikati kinaongeza chochote kipya.",
   "Price a job": "Panga bei ya kazi",
   "Tap Price a Piece. Choose Artwork or Mural, fill in the job, and save the price as a quote for your client.":
     "Gusa Panga Bei. Chagua Kazi ya sanaa au Mural, jaza taarifa za kazi, na hifadhi bei kama nukuu kwa mteja wako.",
@@ -1152,4 +1152,8 @@ export const sw: Record<string, string> = {
   "Want to try the numbers first?": "Unataka kujaribu hesabu kwanza?",
   "Pricing tools & guides": "Zana za bei na miongozo",
   "Rounded up": "Imezungushwa juu",
+  "For artists": "Kwa wasanii",
+  "Free calculators and guides for pricing commissions and murals, invoicing and getting paid — and Easelbook, the studio app that does it for every job.": "Vikokotoo na miongozo ya bure ya kupanga bei za kazi za kuagizwa na mural, kutoa ankara na kulipwa — na Easelbook, programu ya studio inayofanya hivyo kwa kila kazi.",
+  "All tools and guides": "Zana na miongozo yote",
+  "How to price, invoice and get paid": "Jinsi ya kupanga bei, kutoa ankara na kulipwa",
 };

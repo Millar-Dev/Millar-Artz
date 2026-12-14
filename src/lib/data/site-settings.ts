@@ -127,6 +127,7 @@ export const HOME_SECTIONS = [
   { key: "disciplines", label: "Beyond the canvas — the five departments" },
   { key: "artist", label: "Meet the artist" },
   { key: "journal", label: "From the journal" },
+  { key: "tools", label: "For artists — pricing tools, guides and Easelbook" },
   { key: "circle", label: "Collector's Circle" },
   { key: "commission", label: "Commission a piece" },
 ] as const;

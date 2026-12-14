@@ -676,6 +676,75 @@ function Home() {
       );
     },
 
+    tools: () => (
+      <section key="tools" className="border-t border-ink/15 py-16 md:py-24">
+        <div
+          className={`${container} grid gap-10 lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)] lg:gap-16`}
+        >
+          <div>
+            <p className="text-sm text-ink/70">{t("For artists")}</p>
+            <h2 className="mt-2 font-display text-[2.4rem] leading-tight text-ink md:text-6xl">
+              {t("Run your art like a business.")}
+            </h2>
+            <p className="mt-4 text-base leading-relaxed text-ink/80">
+              {t(
+                "Free calculators and guides for pricing commissions and murals, invoicing and getting paid — and Easelbook, the studio app that does it for every job.",
+              )}
+            </p>
+            <Link to="/tools" className={`${textLink} mt-6 text-gold`}>
+              {t("All tools and guides")}
+              <ArrowRight size={15} />
+            </Link>
+          </div>
+          <div className="grid gap-4 sm:grid-cols-2">
+            {[
+              {
+                to: "/tools/commission-price-calculator" as const,
+                kicker: t("Free tool"),
+                title: t("Commission price calculator"),
+              },
+              {
+                to: "/tools/mural-price-calculator" as const,
+                kicker: t("Free tool"),
+                title: t("Mural price calculator"),
+              },
+              {
+                to: "/tools" as const,
+                hash: "guides",
+                kicker: t("Guides"),
+                title: t("How to price, invoice and get paid"),
+              },
+              {
+                to: "/easelbook" as const,
+                kicker: t("Free app"),
+                title: t("Download Easelbook"),
+              },
+            ].map((c) => (
+              <Link
+                key={c.title}
+                to={c.to}
+                hash={c.hash}
+                className="glass group flex items-center justify-between gap-4 rounded-3xl p-5 transition hover:border-gold md:p-6"
+              >
+                <span>
+                  <span className="block text-xs uppercase tracking-[0.14em] text-ink/55">
+                    {c.kicker}
+                  </span>
+                  <span className="mt-1 block font-display text-2xl leading-snug text-ink">
+                    {c.title}
+                  </span>
+                </span>
+                <ArrowRight
+                  size={18}
+                  className="shrink-0 text-ink/50 transition group-hover:translate-x-0.5 group-hover:text-gold"
+                />
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+    ),
+
     circle: () => (
       <section key="circle" className="border-t border-ink/15 bg-paper">
         <div
