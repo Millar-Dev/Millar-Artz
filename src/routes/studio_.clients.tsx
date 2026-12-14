@@ -1,9 +1,10 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { z } from "zod";
 import { Check, Loader2, Search, UserPlus } from "lucide-react";
 import { checkAdminSession } from "@/lib/data/admin-auth";
 import { listArtworks } from "@/lib/data/artworks";
+import { portalInbox } from "@/lib/data/portal-studio";
 import {
   CLIENT_KINDS,
   listClients,
@@ -90,6 +91,13 @@ function Clients({ artworks }: { artworks: { id: string; title: string }[] }) {
     preset?: string;
   } | null>(null);
   const [profileKey, setProfileKey] = useState(0);
+  // Clients with messages from their account that haven't been read yet.
+  const [unread, setUnread] = useState<Map<string, number>>(new Map());
+  useEffect(() => {
+    portalInbox()
+      .then((rows) => setUnread(new Map(rows.map((r) => [r.clientId, r.unread]))))
+      .catch(() => undefined);
+  }, [selected]);
 
   const list = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -199,7 +207,14 @@ function Clients({ artworks }: { artworks: { id: string; title: string }[] }) {
                         className={`block w-full px-2 py-3 text-left ${selected === c.id ? "bg-paper" : "hover:bg-paper/60"}`}
                       >
                         <span className="flex items-baseline justify-between gap-3">
-                          <span className="text-[15px] text-ink">{c.name}</span>
+                          <span className="text-[15px] text-ink">
+                            {c.name}
+                            {(unread.get(c.id) ?? 0) > 0 && selected !== c.id && (
+                              <span className="ml-2 rounded-full bg-gold px-1.5 py-0.5 text-[10px] font-semibold text-on-gold">
+                                {unread.get(c.id)} new
+                              </span>
+                            )}
+                          </span>
                           {c.active > 0 && (
                             <span className="text-xs text-gold">
                               {c.active} active

@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as AccessibilityRouteImport } from './routes/accessibility'
+import { Route as AccountRouteImport } from './routes/account'
 import { Route as AcrobaticsRouteImport } from './routes/acrobatics'
 import { Route as CollectorsRouteImport } from './routes/collectors'
 import { Route as CommissionsRouteImport } from './routes/commissions'
@@ -33,12 +34,15 @@ import { Route as StudioRouteImport } from './routes/studio'
 import { Route as SubscriptionRouteImport } from './routes/subscription'
 import { Route as ToolsRouteImport } from './routes/tools'
 import { Route as VerifyRouteImport } from './routes/verify'
+import { Route as AccountJoinRouteImport } from './routes/account_.join'
 import { Route as GalleryIdRouteImport } from './routes/gallery_.$id'
 import { Route as GuidesSlugRouteImport } from './routes/guides_.$slug'
 import { Route as LearnSlugRouteImport } from './routes/learn_.$slug'
 import { Route as LearnTrainingRouteImport } from './routes/learn_.training'
+import { Route as RoomsIdRouteImport } from './routes/rooms.$id'
 import { Route as StudioClientsRouteImport } from './routes/studio_.clients'
 import { Route as StudioCommissionsRouteImport } from './routes/studio_.commissions'
+import { Route as StudioRoomsRouteImport } from './routes/studio_.rooms'
 import { Route as ToolsCommissionPriceCalculatorRouteImport } from './routes/tools_.commission-price-calculator'
 import { Route as ToolsMuralPriceCalculatorRouteImport } from './routes/tools_.mural-price-calculator'
 import { Route as StudioCertificateNumberRouteImport } from './routes/studio_.certificate.$number'
@@ -56,6 +60,11 @@ const AboutRoute = AboutRouteImport.update({
 const AccessibilityRoute = AccessibilityRouteImport.update({
   id: '/accessibility',
   path: '/accessibility',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AccountRoute = AccountRouteImport.update({
+  id: '/account',
+  path: '/account',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AcrobaticsRoute = AcrobaticsRouteImport.update({
@@ -163,6 +172,11 @@ const VerifyRoute = VerifyRouteImport.update({
   path: '/verify',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AccountJoinRoute = AccountJoinRouteImport.update({
+  id: '/account_/join',
+  path: '/account/join',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const GalleryIdRoute = GalleryIdRouteImport.update({
   id: '/gallery_/$id',
   path: '/gallery/$id',
@@ -183,6 +197,11 @@ const LearnTrainingRoute = LearnTrainingRouteImport.update({
   path: '/learn/training',
   getParentRoute: () => rootRouteImport,
 } as any)
+const RoomsIdRoute = RoomsIdRouteImport.update({
+  id: '/rooms/$id',
+  path: '/rooms/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const StudioClientsRoute = StudioClientsRouteImport.update({
   id: '/studio_/clients',
   path: '/studio/clients',
@@ -191,6 +210,11 @@ const StudioClientsRoute = StudioClientsRouteImport.update({
 const StudioCommissionsRoute = StudioCommissionsRouteImport.update({
   id: '/studio_/commissions',
   path: '/studio/commissions',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StudioRoomsRoute = StudioRoomsRouteImport.update({
+  id: '/studio_/rooms',
+  path: '/studio/rooms',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ToolsCommissionPriceCalculatorRoute =
@@ -215,6 +239,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/accessibility': typeof AccessibilityRoute
+  '/account': typeof AccountRoute
   '/acrobatics': typeof AcrobaticsRoute
   '/collectors': typeof CollectorsRoute
   '/commissions': typeof CommissionsRoute
@@ -236,12 +261,15 @@ export interface FileRoutesByFullPath {
   '/subscription': typeof SubscriptionRoute
   '/tools': typeof ToolsRoute
   '/verify': typeof VerifyRoute
+  '/account/join': typeof AccountJoinRoute
   '/gallery/$id': typeof GalleryIdRoute
   '/guides/$slug': typeof GuidesSlugRoute
   '/learn/$slug': typeof LearnSlugRoute
   '/learn/training': typeof LearnTrainingRoute
+  '/rooms/$id': typeof RoomsIdRoute
   '/studio/clients': typeof StudioClientsRoute
   '/studio/commissions': typeof StudioCommissionsRoute
+  '/studio/rooms': typeof StudioRoomsRoute
   '/tools/commission-price-calculator': typeof ToolsCommissionPriceCalculatorRoute
   '/tools/mural-price-calculator': typeof ToolsMuralPriceCalculatorRoute
   '/studio/certificate/$number': typeof StudioCertificateNumberRoute
@@ -250,6 +278,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/accessibility': typeof AccessibilityRoute
+  '/account': typeof AccountRoute
   '/acrobatics': typeof AcrobaticsRoute
   '/collectors': typeof CollectorsRoute
   '/commissions': typeof CommissionsRoute
@@ -271,12 +300,15 @@ export interface FileRoutesByTo {
   '/subscription': typeof SubscriptionRoute
   '/tools': typeof ToolsRoute
   '/verify': typeof VerifyRoute
+  '/account/join': typeof AccountJoinRoute
   '/gallery/$id': typeof GalleryIdRoute
   '/guides/$slug': typeof GuidesSlugRoute
   '/learn/$slug': typeof LearnSlugRoute
   '/learn/training': typeof LearnTrainingRoute
+  '/rooms/$id': typeof RoomsIdRoute
   '/studio/clients': typeof StudioClientsRoute
   '/studio/commissions': typeof StudioCommissionsRoute
+  '/studio/rooms': typeof StudioRoomsRoute
   '/tools/commission-price-calculator': typeof ToolsCommissionPriceCalculatorRoute
   '/tools/mural-price-calculator': typeof ToolsMuralPriceCalculatorRoute
   '/studio/certificate/$number': typeof StudioCertificateNumberRoute
@@ -286,6 +318,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/accessibility': typeof AccessibilityRoute
+  '/account': typeof AccountRoute
   '/acrobatics': typeof AcrobaticsRoute
   '/collectors': typeof CollectorsRoute
   '/commissions': typeof CommissionsRoute
@@ -307,12 +340,15 @@ export interface FileRoutesById {
   '/subscription': typeof SubscriptionRoute
   '/tools': typeof ToolsRoute
   '/verify': typeof VerifyRoute
+  '/account_/join': typeof AccountJoinRoute
   '/gallery_/$id': typeof GalleryIdRoute
   '/guides_/$slug': typeof GuidesSlugRoute
   '/learn_/$slug': typeof LearnSlugRoute
   '/learn_/training': typeof LearnTrainingRoute
+  '/rooms/$id': typeof RoomsIdRoute
   '/studio_/clients': typeof StudioClientsRoute
   '/studio_/commissions': typeof StudioCommissionsRoute
+  '/studio_/rooms': typeof StudioRoomsRoute
   '/tools_/commission-price-calculator': typeof ToolsCommissionPriceCalculatorRoute
   '/tools_/mural-price-calculator': typeof ToolsMuralPriceCalculatorRoute
   '/studio_/certificate/$number': typeof StudioCertificateNumberRoute
@@ -323,6 +359,7 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/accessibility'
+    | '/account'
     | '/acrobatics'
     | '/collectors'
     | '/commissions'
@@ -344,12 +381,15 @@ export interface FileRouteTypes {
     | '/subscription'
     | '/tools'
     | '/verify'
+    | '/account/join'
     | '/gallery/$id'
     | '/guides/$slug'
     | '/learn/$slug'
     | '/learn/training'
+    | '/rooms/$id'
     | '/studio/clients'
     | '/studio/commissions'
+    | '/studio/rooms'
     | '/tools/commission-price-calculator'
     | '/tools/mural-price-calculator'
     | '/studio/certificate/$number'
@@ -358,6 +398,7 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/accessibility'
+    | '/account'
     | '/acrobatics'
     | '/collectors'
     | '/commissions'
@@ -379,12 +420,15 @@ export interface FileRouteTypes {
     | '/subscription'
     | '/tools'
     | '/verify'
+    | '/account/join'
     | '/gallery/$id'
     | '/guides/$slug'
     | '/learn/$slug'
     | '/learn/training'
+    | '/rooms/$id'
     | '/studio/clients'
     | '/studio/commissions'
+    | '/studio/rooms'
     | '/tools/commission-price-calculator'
     | '/tools/mural-price-calculator'
     | '/studio/certificate/$number'
@@ -393,6 +437,7 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/accessibility'
+    | '/account'
     | '/acrobatics'
     | '/collectors'
     | '/commissions'
@@ -414,12 +459,15 @@ export interface FileRouteTypes {
     | '/subscription'
     | '/tools'
     | '/verify'
+    | '/account_/join'
     | '/gallery_/$id'
     | '/guides_/$slug'
     | '/learn_/$slug'
     | '/learn_/training'
+    | '/rooms/$id'
     | '/studio_/clients'
     | '/studio_/commissions'
+    | '/studio_/rooms'
     | '/tools_/commission-price-calculator'
     | '/tools_/mural-price-calculator'
     | '/studio_/certificate/$number'
@@ -429,6 +477,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
   AccessibilityRoute: typeof AccessibilityRoute
+  AccountRoute: typeof AccountRoute
   AcrobaticsRoute: typeof AcrobaticsRoute
   CollectorsRoute: typeof CollectorsRoute
   CommissionsRoute: typeof CommissionsRoute
@@ -450,12 +499,15 @@ export interface RootRouteChildren {
   SubscriptionRoute: typeof SubscriptionRoute
   ToolsRoute: typeof ToolsRoute
   VerifyRoute: typeof VerifyRoute
+  AccountJoinRoute: typeof AccountJoinRoute
   GalleryIdRoute: typeof GalleryIdRoute
   GuidesSlugRoute: typeof GuidesSlugRoute
   LearnSlugRoute: typeof LearnSlugRoute
   LearnTrainingRoute: typeof LearnTrainingRoute
+  RoomsIdRoute: typeof RoomsIdRoute
   StudioClientsRoute: typeof StudioClientsRoute
   StudioCommissionsRoute: typeof StudioCommissionsRoute
+  StudioRoomsRoute: typeof StudioRoomsRoute
   ToolsCommissionPriceCalculatorRoute: typeof ToolsCommissionPriceCalculatorRoute
   ToolsMuralPriceCalculatorRoute: typeof ToolsMuralPriceCalculatorRoute
   StudioCertificateNumberRoute: typeof StudioCertificateNumberRoute
@@ -482,6 +534,13 @@ declare module '@tanstack/react-router' {
       path: '/accessibility'
       fullPath: '/accessibility'
       preLoaderRoute: typeof AccessibilityRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/account': {
+      id: '/account'
+      path: '/account'
+      fullPath: '/account'
+      preLoaderRoute: typeof AccountRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/acrobatics': {
@@ -631,6 +690,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof VerifyRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/account_/join': {
+      id: '/account_/join'
+      path: '/account/join'
+      fullPath: '/account/join'
+      preLoaderRoute: typeof AccountJoinRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/gallery_/$id': {
       id: '/gallery_/$id'
       path: '/gallery/$id'
@@ -659,6 +725,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LearnTrainingRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/rooms/$id': {
+      id: '/rooms/$id'
+      path: '/rooms/$id'
+      fullPath: '/rooms/$id'
+      preLoaderRoute: typeof RoomsIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/studio_/clients': {
       id: '/studio_/clients'
       path: '/studio/clients'
@@ -671,6 +744,13 @@ declare module '@tanstack/react-router' {
       path: '/studio/commissions'
       fullPath: '/studio/commissions'
       preLoaderRoute: typeof StudioCommissionsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/studio_/rooms': {
+      id: '/studio_/rooms'
+      path: '/studio/rooms'
+      fullPath: '/studio/rooms'
+      preLoaderRoute: typeof StudioRoomsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/tools_/commission-price-calculator': {
@@ -701,6 +781,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
   AccessibilityRoute: AccessibilityRoute,
+  AccountRoute: AccountRoute,
   AcrobaticsRoute: AcrobaticsRoute,
   CollectorsRoute: CollectorsRoute,
   CommissionsRoute: CommissionsRoute,
@@ -722,12 +803,15 @@ const rootRouteChildren: RootRouteChildren = {
   SubscriptionRoute: SubscriptionRoute,
   ToolsRoute: ToolsRoute,
   VerifyRoute: VerifyRoute,
+  AccountJoinRoute: AccountJoinRoute,
   GalleryIdRoute: GalleryIdRoute,
   GuidesSlugRoute: GuidesSlugRoute,
   LearnSlugRoute: LearnSlugRoute,
   LearnTrainingRoute: LearnTrainingRoute,
+  RoomsIdRoute: RoomsIdRoute,
   StudioClientsRoute: StudioClientsRoute,
   StudioCommissionsRoute: StudioCommissionsRoute,
+  StudioRoomsRoute: StudioRoomsRoute,
   ToolsCommissionPriceCalculatorRoute: ToolsCommissionPriceCalculatorRoute,
   ToolsMuralPriceCalculatorRoute: ToolsMuralPriceCalculatorRoute,
   StudioCertificateNumberRoute: StudioCertificateNumberRoute,

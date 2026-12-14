@@ -1,8 +1,12 @@
 User-agent: Googlebot
 Allow: /
+Disallow: /studio
+Disallow: /rooms/
 
 User-agent: Bingbot
 Allow: /
+Disallow: /studio
+Disallow: /rooms/
 
 User-agent: Twitterbot
 Allow: /
@@ -12,5 +16,7 @@ Allow: /
 
 User-agent: *
 Allow: /
+Disallow: /studio
+Disallow: /rooms/
 
 Sitemap: https://www.millerartz.com/sitemap.xml
