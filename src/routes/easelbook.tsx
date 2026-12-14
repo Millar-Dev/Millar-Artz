@@ -1,5 +1,13 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useEffect, useState, type ReactNode } from "react";
+import { createServerFn } from "@tanstack/react-start";
+import { getRequestHeader } from "@tanstack/react-start/server";
+import {
+  createContext,
+  useContext,
+  useEffect,
+  useState,
+  type ReactNode,
+} from "react";
 import {
   Apple,
   ArrowDown,
@@ -65,7 +73,36 @@ function detectDevice(): Device {
   return "other";
 }
 
+/**
+ * Which set of app screenshots to show. The app's own screenshots exist in
+ * shillings and in dollars: visitors in Tanzania see shillings, everyone
+ * else dollars. Decided on the server from Vercel's country header, so the
+ * first paint is already right; a currency the visitor picked on this site
+ * wins once the page is live.
+ */
+type Shots = "tzs" | "usd";
+
+const visitorShots = createServerFn({ method: "GET" }).handler(
+  async (): Promise<Shots> => {
+    const country = (
+      getRequestHeader("x-vercel-ip-country") ?? ""
+    ).toUpperCase();
+    // Unknown (local preview, privacy relays): the studio's home currency.
+    return country === "" || country === "TZ" ? "tzs" : "usd";
+  },
+);
+
+const ShotsContext = createContext<Shots>("tzs");
+
+/** "screens/invoice" → the file in the visitor's currency. */
+function useShot() {
+  const set = useContext(ShotsContext);
+  return (path: string) =>
+    `${A}/${set === "usd" ? path.replace(/^(screens|showcase)\//, "$1-usd/") : path}.webp`;
+}
+
 export const Route = createFileRoute("/easelbook")({
+  loader: async () => ({ shots: await visitorShots() }),
   head: ({ matches }) => {
     const lang = langOf(matches);
     const t = translator(lang);
@@ -407,10 +444,11 @@ function Phone({
   alt: string;
   className?: string;
 }) {
+  const shot = useShot();
   return (
     <div className={`bg-black p-2 ${className}`}>
       <img
-        src={`${A}/${img}.webp`}
+        src={shot(img)}
         alt={alt}
         width={720}
         height={1280}
@@ -632,7 +670,27 @@ function Faq({ q, a }: { q: string; a: string }) {
 /* ── Page ────────────────────────────────────────────────────────────────── */
 
 function EaselbookPage() {
+  const { shots: fromServer } = Route.useLoaderData();
+  const [shots, setShots] = useState<Shots>(fromServer);
+  // A currency chosen on this site beats the visitor's location.
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem("millerartz:currency");
+      if (saved) setShots(saved === "TZS" ? "tzs" : "usd");
+    } catch {
+      /* storage blocked: keep the location's choice */
+    }
+  }, []);
+  return (
+    <ShotsContext.Provider value={shots}>
+      <EaselbookBody />
+    </ShotsContext.Provider>
+  );
+}
+
+function EaselbookBody() {
   const t = useT();
+  const shot = useShot();
   const options = useOptions();
   const [device, setDevice] = useState<Device>("other");
   useEffect(() => setDevice(detectDevice()), []);
@@ -737,7 +795,7 @@ function EaselbookPage() {
                 className="w-[62vw] max-w-[260px] shrink-0 snap-start"
               >
                 <img
-                  src={`${A}/showcase/${n.img}.webp`}
+                  src={shot(`showcase/${n.img}`)}
                   alt={t(n.alt)}
                   width={720}
                   height={1280}
@@ -837,7 +895,7 @@ function EaselbookPage() {
                 >
                   <div className="h-56 overflow-hidden bg-gradient-to-b from-[#1d1a2b] to-[#0d0d12] px-10 pt-6">
                     <img
-                      src={`${A}/${f.img}.webp`}
+                      src={shot(f.img)}
                       alt={t(f.title)}
                       loading="lazy"
                       width={720}
