@@ -5,7 +5,7 @@ import {
   useRouterState,
 } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
-import { ChevronDown, Heart, Menu as MenuIcon, Search, X } from "lucide-react";
+import { ChevronDown, Heart, Menu as MenuIcon, Search, UserRound, X } from "lucide-react";
 import { useSavedArtworks } from "@/lib/saved";
 import { categories, disciplines } from "@/lib/gallery-data";
 import { ThemeToggle } from "./ThemeToggle";
@@ -313,6 +313,14 @@ export function Nav() {
               </span>
             )}
           </Link>
+          <Link
+            to="/account"
+            aria-label={t("Your account")}
+            title={t("Your account")}
+            className={`${circle} hidden md:inline-flex`}
+          >
+            <UserRound size={16} />
+          </Link>
           <span className="hidden 2xl:flex">
             <CurrencySelect compact />
           </span>
@@ -404,6 +412,12 @@ export function Nav() {
                 </li>
               ))}
             </ul>
+            <Link
+              to="/account"
+              className="mt-6 inline-flex items-center gap-2 text-[15px] text-ink/85 hover:text-gold"
+            >
+              <UserRound size={17} /> {t("Your account")}
+            </Link>
             <div className="mt-8 flex flex-wrap items-center justify-between gap-4">
               <LanguageSwitch className="text-base text-ink" />
               <CurrencySelect />

@@ -31,6 +31,7 @@ import {
   type CommissionCard,
   type StageKey,
 } from "@/lib/data/crm";
+import { PortalPanel } from "./Portal";
 
 /**
  * Shared pieces of the Studio's CRM: the bar across the top of the Studio
@@ -112,7 +113,7 @@ export function useCachedLoad<T>(key: string, load: () => Promise<T>) {
 export function StudioBar({
   current,
 }: {
-  current: "studio" | "commissions" | "clients";
+  current: "studio" | "commissions" | "clients" | "rooms";
 }) {
   const item = (key: typeof current, to: string, label: string) => (
     <Link
@@ -136,6 +137,7 @@ export function StudioBar({
           {item("studio", "/studio", "Site & content")}
           {item("commissions", "/studio/commissions", "Commissions")}
           {item("clients", "/studio/clients", "Clients")}
+          {item("rooms", "/studio/rooms", "Viewing rooms")}
         </div>
         <a
           href="/"
@@ -1038,6 +1040,8 @@ export function ClientProfilePanel({
           </ul>
         )}
       </section>
+
+      <PortalPanel client={c} commissions={p.commissions} />
 
       <section className="mt-8">
         <h3 className="font-display text-2xl text-ink">Timeline</h3>

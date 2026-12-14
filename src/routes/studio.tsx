@@ -327,6 +327,12 @@ function Dashboard({
           >
             Clients
           </a>
+          <a
+            href="/studio/rooms"
+            className="inline-flex items-center gap-2 rounded-full border border-ink/20 px-4 py-2 text-sm text-ink hover:border-ink"
+          >
+            Viewing rooms
+          </a>
           <button
             onClick={() => setEditing(emptyDraft())}
             className="inline-flex items-center gap-2 rounded-sm rounded-full bg-gold px-4 py-2 text-xs font-bold uppercase tracking-[0.15em] text-on-gold"
