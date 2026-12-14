@@ -1346,4 +1346,11 @@ export const sw: Record<string, string> = {
   "That Google account is already connected to another MillerArtz account.": "Akaunti hiyo ya Google tayari imeunganishwa na akaunti nyingine ya MillerArtz.",
   "There's no MillerArtz account for that Google account. Accounts are by invitation — ask the studio, or sign in with your email and password.": "Hakuna akaunti ya MillerArtz kwa akaunti hiyo ya Google. Akaunti ni kwa mwaliko — uliza studio, au ingia kwa barua pepe na nenosiri lako.",
   "Google is connected. Next time, just tap Continue with Google.": "Google imeunganishwa. Wakati ujao, gusa tu Endelea na Google.",
+  "We couldn't reach the server — check your connection and try again.": "Hatukuweza kufikia seva — angalia mtandao wako kisha jaribu tena.",
+  "This file couldn't be opened as a picture. Try saving it as a JPEG or PNG, then upload it again.": "Faili hili halikuweza kufunguliwa kama picha. Jaribu kulihifadhi kama JPEG au PNG, kisha ulipakie tena.",
+  "That file is empty. Choose another picture.": "Faili hilo ni tupu. Chagua picha nyingine.",
+  "This picture is too large to upload, even after shrinking it.": "Picha hii ni kubwa mno kupakiwa, hata baada ya kuipunguza.",
+  "The upload didn't reach the server — check your connection and try again.": "Upakiaji haukufika kwenye seva — angalia mtandao wako kisha jaribu tena.",
+  "That picture is too large to upload.": "Picha hiyo ni kubwa mno kupakiwa.",
+  "Upload failed — please try again.": "Upakiaji umeshindikana — tafadhali jaribu tena.",
 };
