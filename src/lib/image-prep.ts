@@ -19,10 +19,12 @@
  * The HEIC and TIFF decoders load only when such a file is chosen.
  */
 
-/** For `<input type="file" accept=…>`: every image, plus the extensions
- *  some phones and file pickers don't map to an image type. */
-export const IMAGE_ACCEPT =
-  "image/*,.heic,.heif,.hif,.avif,.tif,.tiff,.bmp,.gif,.jfif,.pjpeg,.pjp,.webp,.ico,.svg";
+/** For `<input type="file" accept=…>`. Plain "image/*" on purpose: phones
+ *  open their photo gallery and camera only for a pure image type, and
+ *  listing extensions (.heic, .tiff…) makes Android show a file browser
+ *  instead. HEIC and TIFF still arrive under image/*, and the type is
+ *  read from the file itself below. */
+export const IMAGE_ACCEPT = "image/*";
 
 export class ImagePrepError extends Error {}
 

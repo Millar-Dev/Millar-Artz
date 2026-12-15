@@ -324,11 +324,11 @@ export async function audit(entry: {
 
 /** Stores an image in the private bucket and returns its storage path. */
 export async function storePrivateImage(raw: unknown, folder: string) {
-  const { file, ext, contentType } = checkedImage(raw);
+  const { bytes, ext, contentType } = await checkedImage(raw);
   const path = `${folder}/${crypto.randomUUID()}.${ext}`;
   const { error } = await pdb()
     .storage.from(PRIVATE_BUCKET)
-    .upload(path, new Uint8Array(await file.arrayBuffer()), {
+    .upload(path, bytes, {
       contentType,
     });
   fail(error);
