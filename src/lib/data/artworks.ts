@@ -205,9 +205,8 @@ export const uploadArtworkImage = createServerFn({ method: "POST" })
   .validator((formData: FormData) => formData)
   .handler(async ({ data: formData }) => {
     await requireAdmin();
-    const { file, ext, contentType } = checkedImage(formData.get("file"));
+    const { bytes, ext, contentType } = await checkedImage(formData.get("file"));
     const path = `artworks/${crypto.randomUUID()}.${ext}`;
-    const bytes = new Uint8Array(await file.arrayBuffer());
     const supabase = getSupabaseAdmin();
     const { error } = await supabase.storage
       .from(ARTWORK_BUCKET)
