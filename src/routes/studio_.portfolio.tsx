@@ -1014,6 +1014,9 @@ function WordsTab({
 
 /** Upload a photo (any format, prepared in the browser) or choose one already
  *  in storage from the media library. */
+const noRoomNote = (over: number) =>
+  `${over} photo${over === 1 ? " wasn't" : "s weren't"} added: there's no room for more here.`;
+
 function useUpload() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
@@ -1046,37 +1049,48 @@ function useUpload() {
   );
   /** Several photos, one after another. Every one that fails is reported,
    *  not only the last, and so is any that didn't fit under the limit. */
+  // Batches run one after another (a photo dropped mid-upload waits its
+  // turn), each working out the room left when it starts, and each adding
+  // its notes to the message rather than replacing an earlier batch's.
+  const queue = useRef<Promise<void>>(Promise.resolve());
+  const pending = useRef(0);
   const uploadMany = useCallback(
-    async (files: File[], room: number, onEach: (url: string) => void) => {
+    (files: File[], room: () => number, onEach: (url: string) => void) => {
+      if (pending.current === 0) setError("");
+      pending.current += 1;
       setBusy(true);
-      setError("");
-      const failed: string[] = [];
-      let reason = "";
-      for (const f of files.slice(0, Math.max(0, room))) {
-        const r = await send(f);
-        if ("error" in r) {
-          failed.push(f.name || "a photo");
-          reason = r.error;
-        } else onEach(r.url);
-      }
-      setBusy(false);
-      const notes: string[] = [];
-      if (failed.length)
-        notes.push(
-          files.length === 1
-            ? reason
-            : `${failed.length} of ${files.length} photos couldn't be added (${failed.join(", ")}): ${reason}`,
-        );
-      const over = files.length - Math.max(0, room);
-      if (over > 0)
-        notes.push(
-          `${over} photo${over === 1 ? "" : "s"} weren't added: there's no room for more here.`,
-        );
-      setError(notes.join(" "));
+      const run = async () => {
+        const fits = Math.max(0, room());
+        const failed: string[] = [];
+        let reason = "";
+        for (const f of files.slice(0, fits)) {
+          const r = await send(f);
+          if ("error" in r) {
+            failed.push(f.name || "a photo");
+            reason = r.error;
+          } else onEach(r.url);
+        }
+        const notes: string[] = [];
+        if (failed.length)
+          notes.push(
+            files.length === 1
+              ? reason
+              : `${failed.length} of ${files.length} photos couldn't be added (${failed.join(", ")}): ${reason}`,
+          );
+        const over = files.length - fits;
+        if (over > 0) notes.push(noRoomNote(over));
+        if (notes.length)
+          setError((prev) => [prev, ...notes].filter(Boolean).join(" "));
+      };
+      queue.current = queue.current.then(run).finally(() => {
+        pending.current -= 1;
+        if (pending.current === 0) setBusy(false);
+      });
+      return queue.current;
     },
     [send],
   );
-  return { busy, error, upload, uploadMany };
+  return { busy, error, setError, upload, uploadMany };
 }
 
 function LibraryPicker({
@@ -1253,17 +1267,21 @@ function ImageList({
   onChange: (l: PortfolioImage[]) => void;
   max?: number;
 }) {
-  const { busy, error, uploadMany } = useUpload();
+  const { busy, error, setError, uploadMany } = useUpload();
   const [library, setLibrary] = useState(false);
   const input = useRef<HTMLInputElement>(null);
   const latest = useRef(list);
   latest.current = list;
   const addFiles = (files: File[]) =>
-    uploadMany(files, max - latest.current.length, (url) => {
-      const next = [...latest.current, { image: url, caption: "" }];
-      latest.current = next;
-      onChange(next);
-    });
+    uploadMany(
+      files,
+      () => max - latest.current.length,
+      (url) => {
+        const next = [...latest.current, { image: url, caption: "" }];
+        latest.current = next;
+        onChange(next);
+      },
+    );
   const { dragging, dropProps } = useImageDrop((f) => void addFiles([f]));
   return (
     <div
@@ -1369,14 +1387,16 @@ function ImageList({
       {library && (
         <LibraryPicker
           multiple
-          onPick={(urls) =>
-            onChange(
-              [...list, ...urls.map((image) => ({ image, caption: "" }))].slice(
-                0,
-                max,
-              ),
-            )
-          }
+          onPick={(urls) => {
+            const room = Math.max(0, max - latest.current.length);
+            const next = [
+              ...latest.current,
+              ...urls.slice(0, room).map((image) => ({ image, caption: "" })),
+            ];
+            latest.current = next;
+            onChange(next);
+            setError(urls.length > room ? noRoomNote(urls.length - room) : "");
+          }}
           onClose={() => setLibrary(false)}
         />
       )}
@@ -1551,6 +1571,13 @@ function ProjectEditor({
       return;
     onClose();
   };
+  // …and the same for leaving the page while the editor is open.
+  useBlocker({
+    shouldBlockFn: () =>
+      !window.confirm("Leave without saving this project's changes?"),
+    enableBeforeUnload: true,
+    disabled: !dirty,
+  });
   const text = (key: keyof ProjectData) => ({
     value: d[key] as string,
     onChange: (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
@@ -1575,9 +1602,11 @@ function ProjectEditor({
   }
   const saveDraft = async () => {
     const sent = revision.current;
+    const sentSlug = slug;
     const res = await saveProject({ data: { id, slug, data: d } });
     setId(res.id);
-    setSlug(res.slug);
+    // Keep an address typed while the save was in flight.
+    setSlug((cur) => (cur === sentSlug ? res.slug : cur));
     if (revision.current === sent) {
       // Show what was stored (a link the server couldn't use is cleared,
       // a pasted youtu.be link gains its https://), not what was typed.
@@ -1840,6 +1869,8 @@ function ProjectEditor({
                   const res = await saveDraft();
                   await publishProject({ data: res.id });
                   setIsLive(true);
+                  // Now fixed: show the address that is actually live.
+                  setSlug(res.slug);
                 },
                 "Published — the project page is live.",
               )
