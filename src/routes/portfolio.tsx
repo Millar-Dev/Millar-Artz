@@ -765,6 +765,10 @@ function WorkLabel({
 
 // ── D. Projects ────────────────────────────────────────────────────────────
 
+/** While the owner previews, links between portfolio pages stay in preview
+ *  (the server still checks it is the owner before showing drafts). */
+const previewSearch = (preview: boolean) => (preview ? { preview: true } : {});
+
 function Projects({ n, view }: { n: number; view: PortfolioView }) {
   const t = useT();
   const [lead, ...rest] = view.projects;
@@ -781,6 +785,7 @@ function Projects({ n, view }: { n: number; view: PortfolioView }) {
       <Link
         to="/portfolio/projects/$slug"
         params={{ slug: lead.slug }}
+        search={previewSearch(view.preview)}
         className="group mt-12 grid gap-8 md:grid-cols-12 md:items-end md:gap-12"
       >
         {lead.cover && (
@@ -820,6 +825,7 @@ function Projects({ n, view }: { n: number; view: PortfolioView }) {
               <Link
                 to="/portfolio/projects/$slug"
                 params={{ slug: p.slug }}
+                search={previewSearch(view.preview)}
                 className="group grid grid-cols-[5rem_1fr_auto] items-center gap-5 py-5 md:grid-cols-[8rem_1fr_14rem_auto] md:gap-8"
               >
                 {p.cover ? (

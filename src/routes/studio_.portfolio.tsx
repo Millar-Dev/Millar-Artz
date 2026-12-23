@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, useBlocker } from "@tanstack/react-router";
 import {
   useCallback,
   useEffect,
@@ -50,10 +50,15 @@ import {
   collectionFor,
   DISCIPLINE_CHOICES,
   emptyProject,
+  MAX_PROCESS,
+  MAX_PROJECT_ARTWORKS,
+  MAX_PROJECT_PHOTOS,
+  MAX_WORKS,
   PORTFOLIO_SECTIONS,
   projectPath,
   type PortfolioData,
   type PortfolioImage,
+  type ProcessStep,
   type ProjectData,
 } from "@/lib/portfolio";
 import { fromArtworkRow, STATUS_LABEL, type Artwork } from "@/lib/gallery-data";
@@ -171,14 +176,20 @@ function Manager({ artworks }: { artworks: Artwork[] }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [data]);
 
-  useEffect(() => {
-    if (!dirty) return;
-    const warn = (e: BeforeUnloadEvent) => e.preventDefault();
-    window.addEventListener("beforeunload", warn);
-    return () => window.removeEventListener("beforeunload", warn);
-  }, [dirty]);
+  // Unsaved edits: ask before leaving, whether by closing the tab or by a
+  // link inside the site (the Studio bar).
+  useBlocker({
+    shouldBlockFn: () =>
+      !window.confirm("Leave without saving your portfolio changes?"),
+    enableBeforeUnload: true,
+    disabled: !dirty,
+  });
 
+  // Counts edits, so a save that was in flight while more was typed doesn't
+  // replace those newer edits with its older copy.
+  const revision = useRef(0);
   const edit = useCallback((fn: (d: PortfolioData) => PortfolioData) => {
+    revision.current += 1;
     setDraft((d) => (d ? fn(d) : d));
     setDirty(true);
     setNote(null);
@@ -192,10 +203,13 @@ function Manager({ artworks }: { artworks: Artwork[] }) {
   async function save(quietly = false) {
     if (!draft) return false;
     setBusy("save");
+    const sent = revision.current;
     try {
       const res = await savePortfolioDraft({ data: draft });
-      setDraft(res.draft);
-      setDirty(false);
+      if (revision.current === sent) {
+        setDraft(res.draft);
+        setDirty(false);
+      }
       if (!quietly)
         setNote({
           kind: "ok",
@@ -214,9 +228,13 @@ function Manager({ artworks }: { artworks: Artwork[] }) {
     }
   }
 
+  // Never saved yet (a fresh start shows the automatic selection): save it
+  // first, so Preview and Publish have a draft to work from.
+  const needsSave = dirty || !data?.draftSavedAt;
+
   async function preview() {
     const w = window.open("about:blank", "_blank");
-    if (dirty && !(await save(true))) {
+    if (needsSave && !(await save(true))) {
       w?.close();
       return;
     }
@@ -224,7 +242,7 @@ function Manager({ artworks }: { artworks: Artwork[] }) {
   }
 
   async function publish() {
-    if (dirty && !(await save(true))) return;
+    if (needsSave && !(await save(true))) return;
     setBusy("publish");
     try {
       const res = await publishPortfolio();
@@ -312,7 +330,7 @@ function Manager({ artworks }: { artworks: Artwork[] }) {
               <button
                 type="button"
                 onClick={() => save()}
-                disabled={!!busy || !dirty}
+                disabled={!!busy || !needsSave}
                 className={quiet}
               >
                 {busy === "save" ? (
@@ -454,28 +472,32 @@ function WorksTab({
         .toLowerCase()
         .includes(q.toLowerCase()),
   );
+  // Same limit the server keeps, so nothing is quietly cut off on save.
+  const full = draft.works.length >= MAX_WORKS;
   const toggle = (a: Artwork) =>
     edit((d) =>
-      chosen.has(a.id)
-        ? {
-            ...d,
-            works: d.works.filter((w) => w.id !== a.id),
-            coverId: d.coverId === a.id ? null : d.coverId,
-          }
-        : {
-            ...d,
-            works: [
-              ...d.works,
-              {
-                id: a.id,
-                collection: d.collections.some(
-                  (c) => c.key === collectionFor(a.category),
-                )
-                  ? collectionFor(a.category)
-                  : d.collections[d.collections.length - 1].key,
-              },
-            ],
-          },
+      !chosen.has(a.id) && d.works.length >= MAX_WORKS
+        ? d
+        : chosen.has(a.id)
+          ? {
+              ...d,
+              works: d.works.filter((w) => w.id !== a.id),
+              coverId: d.coverId === a.id ? null : d.coverId,
+            }
+          : {
+              ...d,
+              works: [
+                ...d.works,
+                {
+                  id: a.id,
+                  collection: d.collections.some(
+                    (c) => c.key === collectionFor(a.category),
+                  )
+                    ? collectionFor(a.category)
+                    : d.collections[d.collections.length - 1].key,
+                },
+              ],
+            },
     );
   const count = draft.works.filter((w) => byId.has(w.id)).length;
 
@@ -625,6 +647,12 @@ function WorksTab({
 
       <aside>
         <h2 className="font-display text-3xl">Add works</h2>
+        {full && (
+          <p className="mt-2 text-sm text-ink/70">
+            The portfolio holds up to {MAX_WORKS} works. Remove one to add
+            another.
+          </p>
+        )}
         <label className="mt-4 flex items-center gap-2 border-b border-ink/30 py-1">
           <Search size={15} className="text-ink/50" />
           <input
@@ -643,8 +671,9 @@ function WorksTab({
                   type="button"
                   onClick={() => toggle(a)}
                   aria-pressed={on}
+                  disabled={!on && full}
                   title={`${a.title} (${a.year})`}
-                  className={`relative block w-full border-2 ${on ? "border-gold" : "border-transparent hover:border-ink/30"}`}
+                  className={`relative block w-full border-2 disabled:cursor-not-allowed disabled:opacity-40 ${on ? "border-gold" : "border-transparent hover:border-ink/30"}`}
                 >
                   <img
                     src={sized(a.image, 240)}
@@ -988,22 +1017,66 @@ function WordsTab({
 function useUpload() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
-  const upload = useCallback(async (file: File) => {
-    setBusy(true);
-    setError("");
-    try {
-      const { url } = await uploadPortfolioImage({
-        data: await imageFormData(file),
-      });
-      return url;
-    } catch (e) {
-      setError(uploadErrorText(e));
-      return null;
-    } finally {
+  const send = useCallback(
+    async (file: File): Promise<{ url: string } | { error: string }> => {
+      try {
+        const { url } = await uploadPortfolioImage({
+          data: await imageFormData(file),
+        });
+        return { url };
+      } catch (e) {
+        return { error: uploadErrorText(e) };
+      }
+    },
+    [],
+  );
+  const upload = useCallback(
+    async (file: File) => {
+      setBusy(true);
+      setError("");
+      const r = await send(file);
       setBusy(false);
-    }
-  }, []);
-  return { busy, error, upload };
+      if ("error" in r) {
+        setError(r.error);
+        return null;
+      }
+      return r.url;
+    },
+    [send],
+  );
+  /** Several photos, one after another. Every one that fails is reported,
+   *  not only the last, and so is any that didn't fit under the limit. */
+  const uploadMany = useCallback(
+    async (files: File[], room: number, onEach: (url: string) => void) => {
+      setBusy(true);
+      setError("");
+      const failed: string[] = [];
+      let reason = "";
+      for (const f of files.slice(0, Math.max(0, room))) {
+        const r = await send(f);
+        if ("error" in r) {
+          failed.push(f.name || "a photo");
+          reason = r.error;
+        } else onEach(r.url);
+      }
+      setBusy(false);
+      const notes: string[] = [];
+      if (failed.length)
+        notes.push(
+          files.length === 1
+            ? reason
+            : `${failed.length} of ${files.length} photos couldn't be added (${failed.join(", ")}): ${reason}`,
+        );
+      const over = files.length - Math.max(0, room);
+      if (over > 0)
+        notes.push(
+          `${over} photo${over === 1 ? "" : "s"} weren't added: there's no room for more here.`,
+        );
+      setError(notes.join(" "));
+    },
+    [send],
+  );
+  return { busy, error, upload, uploadMany };
 }
 
 function LibraryPicker({
@@ -1173,24 +1246,24 @@ function ImageList({
   title,
   list,
   onChange,
-  max = 16,
+  max = MAX_PROJECT_PHOTOS,
 }: {
   title: string;
   list: PortfolioImage[];
   onChange: (l: PortfolioImage[]) => void;
   max?: number;
 }) {
-  const { busy, error, upload } = useUpload();
+  const { busy, error, uploadMany } = useUpload();
   const [library, setLibrary] = useState(false);
   const input = useRef<HTMLInputElement>(null);
   const latest = useRef(list);
   latest.current = list;
-  const addFiles = async (files: File[]) => {
-    for (const f of files.slice(0, max - latest.current.length)) {
-      const url = await upload(f);
-      if (url) onChange([...latest.current, { image: url, caption: "" }]);
-    }
-  };
+  const addFiles = (files: File[]) =>
+    uploadMany(files, max - latest.current.length, (url) => {
+      const next = [...latest.current, { image: url, caption: "" }];
+      latest.current = next;
+      onChange(next);
+    });
   const { dragging, dropProps } = useImageDrop((f) => void addFiles([f]));
   return (
     <div
@@ -1460,9 +1533,23 @@ function ProjectEditor({
     null,
   );
   const [q, setQ] = useState("");
+  // Unsaved changes in this editor, and a count of edits so a save that was
+  // in flight doesn't overwrite what was typed meanwhile.
+  const [dirty, setDirty] = useState(false);
+  const revision = useRef(0);
+  const touched = () => {
+    revision.current += 1;
+    setDirty(true);
+    setMsg(null);
+  };
   const set = (patch: Partial<ProjectData>) => {
     setD((x) => ({ ...x, ...patch }));
-    setMsg(null);
+    touched();
+  };
+  const close = () => {
+    if (dirty && !confirm("Close without saving this project's changes?"))
+      return;
+    onClose();
   };
   const text = (key: keyof ProjectData) => ({
     value: d[key] as string,
@@ -1487,16 +1574,24 @@ function ProjectEditor({
     }
   }
   const saveDraft = async () => {
+    const sent = revision.current;
     const res = await saveProject({ data: { id, slug, data: d } });
     setId(res.id);
     setSlug(res.slug);
+    if (revision.current === sent) {
+      // Show what was stored (a link the server couldn't use is cleared,
+      // a pasted youtu.be link gains its https://), not what was typed.
+      setD(res.draft);
+      setDirty(false);
+    }
     return res;
   };
+  const linkedFull = d.artworkIds.length >= MAX_PROJECT_ARTWORKS;
 
   return (
     <Sheet
       title={project ? d.title || "Project" : "New project"}
-      onClose={onClose}
+      onClose={close}
     >
       <div className="space-y-6">
         <Field title="Title">
@@ -1524,7 +1619,7 @@ function ProjectEditor({
           title="Page address"
           hint={
             isLive
-              ? "Changing this breaks links already shared."
+              ? "Fixed while the project is published, so links already shared keep working. Unpublish to change it."
               : "Made from the title if left empty."
           }
         >
@@ -1532,8 +1627,13 @@ function ProjectEditor({
             /portfolio/projects/
             <input
               value={slug}
-              onChange={(e) => setSlug(e.target.value)}
-              className={field}
+              readOnly={isLive}
+              aria-readonly={isLive}
+              onChange={(e) => {
+                setSlug(e.target.value);
+                touched();
+              }}
+              className={`${field} ${isLive ? "cursor-not-allowed opacity-60" : ""}`}
             />
           </div>
         </Field>
@@ -1618,7 +1718,11 @@ function ProjectEditor({
         </Field>
         <Field
           title="Linked artworks"
-          hint="Gallery pieces that belong to this project."
+          hint={
+            linkedFull
+              ? `Gallery pieces that belong to this project — up to ${MAX_PROJECT_ARTWORKS}. Remove one to add another.`
+              : "Gallery pieces that belong to this project."
+          }
         >
           <label className="flex items-center gap-2 border-b border-ink/30 py-1">
             <Search size={14} className="text-ink/50" />
@@ -1644,6 +1748,7 @@ function ProjectEditor({
                     <button
                       type="button"
                       aria-pressed={on}
+                      disabled={!on && linkedFull}
                       title={a.title}
                       onClick={() =>
                         set({
@@ -1652,7 +1757,7 @@ function ProjectEditor({
                             : [...d.artworkIds, a.id],
                         })
                       }
-                      className={`block w-full border-2 ${on ? "border-gold" : "border-transparent hover:border-ink/30"}`}
+                      className={`block w-full border-2 disabled:cursor-not-allowed disabled:opacity-40 ${on ? "border-gold" : "border-transparent hover:border-ink/30"}`}
                     >
                       <img
                         src={sized(a.image, 160)}
@@ -1696,7 +1801,11 @@ function ProjectEditor({
             disabled={!!busy}
             className={quiet}
             onClick={async () => {
+              // Opened before the save so the browser doesn't block it as a
+              // pop-up; busy keeps a second click from creating the project
+              // twice.
               const w = window.open("about:blank", "_blank");
+              setBusy("preview");
               try {
                 const res = await saveDraft();
                 await onChanged();
@@ -1708,10 +1817,17 @@ function ProjectEditor({
                   kind: "error",
                   text: e instanceof Error ? e.message : "Couldn't save.",
                 });
+              } finally {
+                setBusy("");
               }
             }}
           >
-            <Eye size={14} /> Preview
+            {busy === "preview" ? (
+              <Loader2 size={14} className="animate-spin" />
+            ) : (
+              <Eye size={14} />
+            )}{" "}
+            Preview
           </button>
           <button
             type="button"
@@ -1809,15 +1925,17 @@ function ProcessTab({
       <div className="mt-6">
         <ImageList
           title="Stages"
-          max={12}
+          max={MAX_PROCESS}
           list={draft.process}
           onChange={(list) =>
             edit((d) => ({
               ...d,
+              // The list hands back each stage with its own fields (moves and
+              // caption edits keep them), so its link stays with it, even
+              // when the same photograph is used twice. New ones have none.
               process: list.map((x) => ({
                 ...x,
-                artworkId:
-                  d.process.find((p) => p.image === x.image)?.artworkId ?? null,
+                artworkId: (x as Partial<ProcessStep>).artworkId ?? null,
               })),
             }))
           }

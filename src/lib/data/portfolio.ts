@@ -206,7 +206,8 @@ export const getPortfolioProject = createServerFn({ method: "GET" })
     };
   });
 
-/** Published case studies, for the sitemap and the murals page. */
+/** Published case studies, for the sitemap and the murals page, in the
+ *  order the portfolio shows them. */
 export const listPublishedProjects = createServerFn({ method: "GET" }).handler(
   async (): Promise<(ProjectSummary & { updatedAt: string })[]> =>
     (await readProjects())
@@ -216,6 +217,28 @@ export const listPublishedProjects = createServerFn({ method: "GET" }).handler(
         updatedAt: p.updated_at,
       }))
       .filter((p) => p.title),
+);
+
+/**
+ * Where the murals page's "case studies" link should go, or null for no link:
+ * the Projects section of the portfolio when it is shown there, otherwise
+ * the first published project's own page (each links to the next).
+ */
+export const getCaseStudyLink = createServerFn({ method: "GET" }).handler(
+  async (): Promise<{ count: number; slug: string | null } | null> => {
+    const [projects, state] = await Promise.all([
+      readProjects(),
+      readState("published"),
+    ]);
+    const live = projects
+      .filter((p) => p.live)
+      .map((p) => ({ slug: p.slug, title: cleanProject(p.live).title }))
+      .filter((p) => p.title);
+    if (!live.length) return null;
+    const sectionOn =
+      state?.sections.find((x) => x.key === "projects")?.on !== false;
+    return { count: live.length, slug: sectionOn ? null : live[0].slug };
+  },
 );
 
 // ── Studio ─────────────────────────────────────────────────────────────────
@@ -314,25 +337,29 @@ export const savePortfolioDraft = createServerFn({ method: "POST" })
   .handler(async ({ data }) => {
     await requireAdmin();
     const clean = cleanPortfolio(data);
-    const { error } = await fdb()
-      .from("portfolio_state")
-      .upsert({
-        id: "draft",
-        data: clean,
-        updated_at: new Date().toISOString(),
-      });
+    const { error } = await fdb().from("portfolio_state").upsert({
+      id: "draft",
+      data: clean,
+      updated_at: new Date().toISOString(),
+    });
     failOn(error);
     return { ok: true as const, draft: clean };
   });
 
 /** Is the file at `url` really there? A download button must never 404. */
 async function fileExists(url: string) {
-  try {
-    const res = await fetch(url, { method: "HEAD" });
-    return res.ok;
-  } catch {
-    return false;
+  for (let attempt = 0; attempt < 2; attempt++) {
+    try {
+      const res = await fetch(url, { method: "HEAD" });
+      if (res.ok) return true;
+      // A definite "not there" needs no second try; anything else might be
+      // a passing storage hiccup.
+      if (res.status === 404 || res.status === 400) return false;
+    } catch {
+      // network blip: try once more
+    }
   }
+  return false;
 }
 
 export const publishPortfolio = createServerFn({ method: "POST" }).handler(
@@ -345,17 +372,33 @@ export const publishPortfolio = createServerFn({ method: "POST" }).handler(
       .eq("id", "draft")
       .maybeSingle();
     failOn(error);
-    if (!row) throw new Error("Save the draft first.");
-    const clean = cleanPortfolio((row as { data: unknown }).data);
+    let draft: PortfolioData;
+    if (row) draft = cleanPortfolio((row as { data: unknown }).data);
+    else {
+      // Never saved: publish what the Studio shows in that case, the
+      // published copy if there is one, otherwise the automatic selection.
+      const { data: pub } = await db
+        .from("portfolio_state")
+        .select("data")
+        .eq("id", "published")
+        .maybeSingle();
+      draft = pub
+        ? cleanPortfolio((pub as { data: unknown }).data)
+        : fallbackData((await listArtworks()).map(fromArtworkRow));
+    }
+    // A download link must never 404, so a PDF that can't be reached stays
+    // off the public copy. The draft keeps it, so the next publish retries
+    // without uploading the file again.
     let pdfDropped = false;
-    if (clean.pdf && !(await fileExists(clean.pdf.url))) {
-      clean.pdf = null;
+    const live: PortfolioData = { ...draft };
+    if (live.pdf && !(await fileExists(live.pdf.url))) {
+      live.pdf = null;
       pdfDropped = true;
     }
     const now = new Date().toISOString();
     const { error: e2 } = await db.from("portfolio_state").upsert([
-      { id: "published", data: clean, updated_at: now },
-      { id: "draft", data: clean, updated_at: now },
+      { id: "published", data: live, updated_at: now },
+      { id: "draft", data: draft, updated_at: now },
     ]);
     failOn(e2);
     return { ok: true as const, publishedAt: now, pdfDropped };
@@ -375,13 +418,11 @@ export const revertPortfolioDraft = createServerFn({ method: "POST" }).handler(
     failOn(error);
     if (!row) throw new Error("Nothing has been published yet.");
     const clean = cleanPortfolio((row as { data: unknown }).data);
-    const { error: e2 } = await db
-      .from("portfolio_state")
-      .upsert({
-        id: "draft",
-        data: clean,
-        updated_at: new Date().toISOString(),
-      });
+    const { error: e2 } = await db.from("portfolio_state").upsert({
+      id: "draft",
+      data: clean,
+      updated_at: new Date().toISOString(),
+    });
     failOn(e2);
     return { ok: true as const, draft: clean };
   },
@@ -433,15 +474,31 @@ export const saveProject = createServerFn({ method: "POST" })
         .select("id")
         .single();
       failOn(error);
-      return { ok: true as const, id: (data as { id: string }).id, slug };
+      return {
+        ok: true as const,
+        id: (data as { id: string }).id,
+        slug,
+        draft,
+      };
     }
-    const slug = await freeSlug(wanted, input.id);
+    const { data: current, error: e0 } = await db
+      .from("portfolio_projects")
+      .select("slug,live")
+      .eq("id", input.id)
+      .maybeSingle();
+    failOn(e0);
+    if (!current) throw new Error("That project no longer exists.");
+    const cur = current as { slug: string; live: unknown };
+    // While a project is published its address is what people have shared,
+    // and a draft save must not change anything visitors see. It can only
+    // change while the project is unpublished.
+    const slug = cur.live ? cur.slug : await freeSlug(wanted, input.id);
     const { error } = await db
       .from("portfolio_projects")
       .update({ slug, draft, updated_at: now })
       .eq("id", input.id);
     failOn(error);
-    return { ok: true as const, id: input.id, slug };
+    return { ok: true as const, id: input.id, slug, draft };
   });
 
 export const publishProject = createServerFn({ method: "POST" })

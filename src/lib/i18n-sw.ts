@@ -1405,6 +1405,7 @@ export const sw: Record<string, string> = {
   "Artist statement": "Tamko la msanii",
   "Looking for a shorter, curated selection? See the portfolio →": "Unatafuta uteuzi mfupi ulioratibiwa? Tazama jalada la kazi →",
   "Mural case studies": "Miradi ya michoro ya ukutani",
+  "Mural case study": "Mradi wa mchoro wa ukutani",
   "Browse the portfolio": "Pitia jalada la kazi",
   "View the portfolio": "Tazama jalada la kazi",
   "The portfolio": "Jalada la kazi",

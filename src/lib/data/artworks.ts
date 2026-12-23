@@ -4,7 +4,7 @@ import { requireAdmin } from "./admin-session";
 import { ARTWORK_BUCKET, getSupabaseAdmin, isSupabaseConfigured } from "./supabase";
 import { ARTWORK_STATUSES, type ArtworkDbRow, type ArtworkStatus } from "../gallery-data";
 import { slugify } from "../slug";
-import { renamePortfolioArtwork } from "./portfolio-core";
+import { removePortfolioArtwork, renamePortfolioArtwork } from "./portfolio-core";
 
 export type { ArtworkStatus };
 export type ArtworkRow = ArtworkDbRow;
@@ -188,6 +188,7 @@ export const deleteArtwork = createServerFn({ method: "POST" })
     await requireAdmin();
     const { error } = await getSupabaseAdmin().from("artworks").delete().eq("id", id);
     if (error) throw new Error(error.message);
+    await removePortfolioArtwork(id);
     return { ok: true as const };
   });
 

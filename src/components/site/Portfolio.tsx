@@ -89,7 +89,6 @@ export function SequenceViewer({
     "inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/30 text-white hover:border-white";
   return (
     <ZoomViewer
-      key={item.src}
       src={item.src}
       alt={item.alt}
       onClose={onClose}
@@ -197,12 +196,13 @@ export function SectionNumber({
   );
 }
 
-export function BackToPortfolio() {
+export function BackToPortfolio({ preview = false }: { preview?: boolean }) {
   const t = useT();
   return (
     <Link
       to="/portfolio"
       hash="projects"
+      search={preview ? { preview: true } : {}}
       className="inline-flex items-center gap-2 text-sm text-ink/70 hover:text-ink"
     >
       <ArrowLeft size={15} /> {t("Portfolio")}

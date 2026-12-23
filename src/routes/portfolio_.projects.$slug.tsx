@@ -132,7 +132,7 @@ function ProjectPage() {
       {preview && <PreviewBar />}
       <article>
         <header className={`${container} pt-8 md:pt-12`}>
-          <BackToPortfolio />
+          <BackToPortfolio preview={preview} />
           <div className="mt-8 grid gap-8 md:grid-cols-12 md:items-end">
             <div className="md:col-span-8">
               <p className="font-brand text-xs uppercase tracking-[0.24em] text-ink/60">
@@ -319,6 +319,7 @@ function ProjectPage() {
                 <Link
                   to="/portfolio/projects/$slug"
                   params={{ slug: previous.slug }}
+                  search={preview ? { preview: true } : {}}
                   className="group inline-block"
                 >
                   <span className="inline-flex items-center gap-2 text-sm text-ink/60">
@@ -335,6 +336,7 @@ function ProjectPage() {
                 <Link
                   to="/portfolio/projects/$slug"
                   params={{ slug: next.slug }}
+                  search={preview ? { preview: true } : {}}
                   className="group inline-block"
                 >
                   <span className="inline-flex items-center gap-2 text-sm text-ink/60">

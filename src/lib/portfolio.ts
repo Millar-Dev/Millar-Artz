@@ -161,6 +161,15 @@ export const emptyProject = (): ProjectData => ({
   videoUrl: "",
 });
 
+// ── Limits ────────────────────────────────────────────────────────────────
+// Shared with the Studio so it stops at the same point the server does.
+
+export const MAX_WORKS = 40;
+export const MAX_COLLECTIONS = 12;
+export const MAX_PROCESS = 12;
+export const MAX_PROJECT_ARTWORKS = 20;
+export const MAX_PROJECT_PHOTOS = 16;
+
 // ── Cleaning what's stored ─────────────────────────────────────────────────
 // Used on save (so nothing odd is written) and on read (so a row written by an
 // older version, or edited by hand, still renders).
@@ -172,6 +181,17 @@ const str = (v: unknown, max: number) =>
 export const safeUrl = (v: unknown): string | null => {
   const s = str(v, 2000);
   return /^https?:\/\/[^\s"'<>]+$/i.test(s) ? s : null;
+};
+
+/** "youtu.be/abc" or "www.youtube.com/…" as typed: add the https:// a
+ *  pasted link often lacks, instead of throwing the link away. */
+const withScheme = (v: unknown) => {
+  const s = str(v, 2000);
+  return s &&
+    !/^[a-z][a-z0-9+.-]*:/i.test(s) &&
+    /^[\w-]+(\.[\w-]+)+(\/|$)/.test(s)
+    ? `https://${s}`
+    : s;
 };
 
 const id = (v: unknown) => {
@@ -197,11 +217,15 @@ export function cleanPortfolio(raw: unknown): PortfolioData {
     const key = str(c?.key, 40)
       .toLowerCase()
       .replace(/[^a-z0-9-]/g, "");
-    const label = str(c?.label, 80);
-    if (!key || !label || collections.some((x) => x.key === key)) continue;
+    // A blank name is kept (under a placeholder) rather than dropped: dropping
+    // it would silently move its works into another collection.
+    const label = str(c?.label, 80) || "Untitled collection";
+    if (!key || collections.some((x) => x.key === key)) continue;
     collections.push({ key, label, blurb: str(c?.blurb, 400) });
   }
-  const cols = collections.length ? collections.slice(0, 12) : base.collections;
+  const cols = collections.length
+    ? collections.slice(0, MAX_COLLECTIONS)
+    : base.collections;
   const fallbackCol = cols[cols.length - 1].key;
 
   const works: PortfolioWork[] = [];
@@ -241,7 +265,7 @@ export function cleanPortfolio(raw: unknown): PortfolioData {
       .map((d) => str(d, 60))
       .filter((d) => DISCIPLINE_CHOICES.includes(d)),
     collections: cols,
-    works: works.slice(0, 40),
+    works: works.slice(0, MAX_WORKS),
     process: (Array.isArray(r.process) ? r.process : [])
       .map((x) => ({
         image: safeUrl(x?.image),
@@ -249,7 +273,7 @@ export function cleanPortfolio(raw: unknown): PortfolioData {
         artworkId: id(x?.artworkId),
       }))
       .filter((x): x is ProcessStep => Boolean(x.image))
-      .slice(0, 12),
+      .slice(0, MAX_PROCESS),
     pdf: pdfUrl
       ? {
           url: pdfUrl,
@@ -283,10 +307,10 @@ export function cleanProject(raw: unknown): ProjectData {
     cover: safeUrl(r.cover),
     before: safeUrl(r.before),
     after: safeUrl(r.after),
-    finished: images(r.finished, 16),
-    behind: images(r.behind, 16),
-    artworkIds: ids.slice(0, 20),
-    videoUrl: safeUrl(r.videoUrl) ?? "",
+    finished: images(r.finished, MAX_PROJECT_PHOTOS),
+    behind: images(r.behind, MAX_PROJECT_PHOTOS),
+    artworkIds: ids.slice(0, MAX_PROJECT_ARTWORKS),
+    videoUrl: safeUrl(withScheme(r.videoUrl)) ?? "",
   };
 }
 
