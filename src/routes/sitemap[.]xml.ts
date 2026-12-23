@@ -4,6 +4,8 @@ import type {} from "@tanstack/react-start";
 import { disciplines } from "@/lib/gallery-data";
 import { listArtworks } from "@/lib/data/artworks";
 import { listLearnPosts } from "@/lib/data/learn";
+import { getPortfolio, listPublishedProjects } from "@/lib/data/portfolio";
+import { projectPath } from "@/lib/portfolio";
 import { artworkPath, SITE_URL } from "@/lib/seo";
 import { LANGS, localizePath } from "@/lib/i18n";
 
@@ -35,9 +37,11 @@ export const Route = createFileRoute("/sitemap.xml")({
         const BASE_URL = SITE_URL;
         // The archive's images, attached to the pages that show them. People
         // searching for "Tanzanian painting" often start in image search.
-        const [artworks, lessons] = await Promise.all([
+        const [artworks, lessons, portfolio, projects] = await Promise.all([
           listArtworks(),
           listLearnPosts(),
+          getPortfolio({ data: {} }),
+          listPublishedProjects(),
         ]);
         const artworkImages = artworks
           .map((a) => a.image_path)
@@ -57,6 +61,18 @@ export const Route = createFileRoute("/sitemap.xml")({
             priority: "0.8",
             images: artworkImages,
           },
+          {
+            path: "/portfolio",
+            changefreq: "monthly",
+            priority: "0.8",
+            images: portfolio.works.map((w) => w.artwork.image),
+          },
+          ...projects.map((p) => ({
+            path: projectPath(p.slug),
+            changefreq: "monthly" as const,
+            priority: "0.6",
+            images: p.cover ? [p.cover] : undefined,
+          })),
           {
             path: "/murals",
             changefreq: "monthly",

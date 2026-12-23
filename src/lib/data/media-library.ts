@@ -5,6 +5,8 @@ import {
   getSupabaseAdmin,
   isSupabaseConfigured,
 } from "./supabase";
+import { fdb } from "./portfolio-core";
+import { cleanPortfolio, cleanProject } from "../portfolio";
 
 /**
  * The Studio's media library: every file in storage, and what uses it.
@@ -25,7 +27,7 @@ export interface MediaFile {
   usedBy: string[];
 }
 
-const FOLDERS = ["artworks", "site"];
+const FOLDERS = ["artworks", "site", "portfolio"];
 
 export const listMediaLibrary = createServerFn({ method: "GET" }).handler(
   async (): Promise<MediaFile[]> => {
@@ -34,11 +36,15 @@ export const listMediaLibrary = createServerFn({ method: "GET" }).handler(
     const supabase = getSupabaseAdmin();
     const storage = supabase.storage.from(ARTWORK_BUCKET);
 
-    const [artworks, siteImages, mediaItems, learnPosts] = await Promise.all([
+    const [artworks, siteImages, mediaItems, learnPosts, portfolio, projects] = await Promise.all([
       supabase.from("artworks").select("id,title,image_path,before_image_path"),
       supabase.from("site_images").select("id,image_path"),
       supabase.from("media_items").select("id,title,collection,image_path"),
       supabase.from("learn_posts").select("id,title,cover_path"),
+      // Untyped: the portfolio tables aren't in the generated schema. Before
+      // their migration runs these simply come back empty.
+      fdb().from("portfolio_state").select("id,data"),
+      fdb().from("portfolio_projects").select("slug,draft,live"),
     ]);
 
     // file path inside the bucket → descriptions of what uses it
@@ -89,6 +95,25 @@ export const listMediaLibrary = createServerFn({ method: "GET" }).handler(
       cover_path: string | null;
     }[]) {
       add(p.cover_path, `Lesson cover: ${p.title}`);
+    }
+
+    for (const row of (portfolio.data ?? []) as { id: string; data: unknown }[]) {
+      const p = cleanPortfolio(row.data);
+      const tag = row.id === "draft" ? "Portfolio draft" : "Portfolio";
+      for (const s of p.process) add(s.image, `${tag}: process photo`);
+      add(p.pdf?.url, `${tag}: PDF`);
+    }
+    for (const row of (projects.data ?? []) as { slug: string; draft: unknown; live: unknown }[]) {
+      const seen = new Set<string>();
+      for (const src of [row.live, row.draft]) {
+        if (!src) continue;
+        const p = cleanProject(src);
+        for (const url of [p.cover, p.before, p.after, ...p.finished.map((f) => f.image), ...p.behind.map((f) => f.image)]) {
+          if (!url || seen.has(url)) continue;
+          seen.add(url);
+          add(url, `Project: ${p.title || row.slug}`);
+        }
+      }
     }
 
     const files: MediaFile[] = [];

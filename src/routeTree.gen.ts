@@ -28,6 +28,7 @@ import { Route as LearnRouteImport } from './routes/learn'
 import { Route as MuralsRouteImport } from './routes/murals'
 import { Route as MusicRouteImport } from './routes/music'
 import { Route as PaintingsRouteImport } from './routes/paintings'
+import { Route as PortfolioRouteImport } from './routes/portfolio'
 import { Route as SculptingRouteImport } from './routes/sculpting'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as StudioRouteImport } from './routes/studio'
@@ -40,13 +41,16 @@ import { Route as GalleryIdRouteImport } from './routes/gallery_.$id'
 import { Route as GuidesSlugRouteImport } from './routes/guides_.$slug'
 import { Route as LearnSlugRouteImport } from './routes/learn_.$slug'
 import { Route as LearnTrainingRouteImport } from './routes/learn_.training'
+import { Route as PortfolioPrintRouteImport } from './routes/portfolio_.print'
 import { Route as RoomsIdRouteImport } from './routes/rooms.$id'
 import { Route as StudioClientsRouteImport } from './routes/studio_.clients'
 import { Route as StudioCommissionsRouteImport } from './routes/studio_.commissions'
+import { Route as StudioPortfolioRouteImport } from './routes/studio_.portfolio'
 import { Route as StudioRoomsRouteImport } from './routes/studio_.rooms'
 import { Route as ToolsCommissionPriceCalculatorRouteImport } from './routes/tools_.commission-price-calculator'
 import { Route as ToolsMuralPriceCalculatorRouteImport } from './routes/tools_.mural-price-calculator'
 import { Route as AccountGoogleCallbackRouteImport } from './routes/account_.google_.callback'
+import { Route as PortfolioProjectsSlugRouteImport } from './routes/portfolio_.projects.$slug'
 import { Route as StudioCertificateNumberRouteImport } from './routes/studio_.certificate.$number'
 
 const IndexRoute = IndexRouteImport.update({
@@ -144,6 +148,11 @@ const PaintingsRoute = PaintingsRouteImport.update({
   path: '/paintings',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PortfolioRoute = PortfolioRouteImport.update({
+  id: '/portfolio',
+  path: '/portfolio',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SculptingRoute = SculptingRouteImport.update({
   id: '/sculpting',
   path: '/sculpting',
@@ -204,6 +213,11 @@ const LearnTrainingRoute = LearnTrainingRouteImport.update({
   path: '/learn/training',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PortfolioPrintRoute = PortfolioPrintRouteImport.update({
+  id: '/portfolio_/print',
+  path: '/portfolio/print',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const RoomsIdRoute = RoomsIdRouteImport.update({
   id: '/rooms/$id',
   path: '/rooms/$id',
@@ -217,6 +231,11 @@ const StudioClientsRoute = StudioClientsRouteImport.update({
 const StudioCommissionsRoute = StudioCommissionsRouteImport.update({
   id: '/studio_/commissions',
   path: '/studio/commissions',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StudioPortfolioRoute = StudioPortfolioRouteImport.update({
+  id: '/studio_/portfolio',
+  path: '/studio/portfolio',
   getParentRoute: () => rootRouteImport,
 } as any)
 const StudioRoomsRoute = StudioRoomsRouteImport.update({
@@ -239,6 +258,11 @@ const ToolsMuralPriceCalculatorRoute =
 const AccountGoogleCallbackRoute = AccountGoogleCallbackRouteImport.update({
   id: '/account_/google_/callback',
   path: '/account/google/callback',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PortfolioProjectsSlugRoute = PortfolioProjectsSlugRouteImport.update({
+  id: '/portfolio_/projects/$slug',
+  path: '/portfolio/projects/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
 const StudioCertificateNumberRoute = StudioCertificateNumberRouteImport.update({
@@ -267,6 +291,7 @@ export interface FileRoutesByFullPath {
   '/murals': typeof MuralsRoute
   '/music': typeof MusicRoute
   '/paintings': typeof PaintingsRoute
+  '/portfolio': typeof PortfolioRoute
   '/sculpting': typeof SculptingRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/studio': typeof StudioRoute
@@ -279,13 +304,16 @@ export interface FileRoutesByFullPath {
   '/guides/$slug': typeof GuidesSlugRoute
   '/learn/$slug': typeof LearnSlugRoute
   '/learn/training': typeof LearnTrainingRoute
+  '/portfolio/print': typeof PortfolioPrintRoute
   '/rooms/$id': typeof RoomsIdRoute
   '/studio/clients': typeof StudioClientsRoute
   '/studio/commissions': typeof StudioCommissionsRoute
+  '/studio/portfolio': typeof StudioPortfolioRoute
   '/studio/rooms': typeof StudioRoomsRoute
   '/tools/commission-price-calculator': typeof ToolsCommissionPriceCalculatorRoute
   '/tools/mural-price-calculator': typeof ToolsMuralPriceCalculatorRoute
   '/account/google/callback': typeof AccountGoogleCallbackRoute
+  '/portfolio/projects/$slug': typeof PortfolioProjectsSlugRoute
   '/studio/certificate/$number': typeof StudioCertificateNumberRoute
 }
 export interface FileRoutesByTo {
@@ -308,6 +336,7 @@ export interface FileRoutesByTo {
   '/murals': typeof MuralsRoute
   '/music': typeof MusicRoute
   '/paintings': typeof PaintingsRoute
+  '/portfolio': typeof PortfolioRoute
   '/sculpting': typeof SculptingRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/studio': typeof StudioRoute
@@ -320,13 +349,16 @@ export interface FileRoutesByTo {
   '/guides/$slug': typeof GuidesSlugRoute
   '/learn/$slug': typeof LearnSlugRoute
   '/learn/training': typeof LearnTrainingRoute
+  '/portfolio/print': typeof PortfolioPrintRoute
   '/rooms/$id': typeof RoomsIdRoute
   '/studio/clients': typeof StudioClientsRoute
   '/studio/commissions': typeof StudioCommissionsRoute
+  '/studio/portfolio': typeof StudioPortfolioRoute
   '/studio/rooms': typeof StudioRoomsRoute
   '/tools/commission-price-calculator': typeof ToolsCommissionPriceCalculatorRoute
   '/tools/mural-price-calculator': typeof ToolsMuralPriceCalculatorRoute
   '/account/google/callback': typeof AccountGoogleCallbackRoute
+  '/portfolio/projects/$slug': typeof PortfolioProjectsSlugRoute
   '/studio/certificate/$number': typeof StudioCertificateNumberRoute
 }
 export interface FileRoutesById {
@@ -350,6 +382,7 @@ export interface FileRoutesById {
   '/murals': typeof MuralsRoute
   '/music': typeof MusicRoute
   '/paintings': typeof PaintingsRoute
+  '/portfolio': typeof PortfolioRoute
   '/sculpting': typeof SculptingRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/studio': typeof StudioRoute
@@ -362,13 +395,16 @@ export interface FileRoutesById {
   '/guides_/$slug': typeof GuidesSlugRoute
   '/learn_/$slug': typeof LearnSlugRoute
   '/learn_/training': typeof LearnTrainingRoute
+  '/portfolio_/print': typeof PortfolioPrintRoute
   '/rooms/$id': typeof RoomsIdRoute
   '/studio_/clients': typeof StudioClientsRoute
   '/studio_/commissions': typeof StudioCommissionsRoute
+  '/studio_/portfolio': typeof StudioPortfolioRoute
   '/studio_/rooms': typeof StudioRoomsRoute
   '/tools_/commission-price-calculator': typeof ToolsCommissionPriceCalculatorRoute
   '/tools_/mural-price-calculator': typeof ToolsMuralPriceCalculatorRoute
   '/account_/google_/callback': typeof AccountGoogleCallbackRoute
+  '/portfolio_/projects/$slug': typeof PortfolioProjectsSlugRoute
   '/studio_/certificate/$number': typeof StudioCertificateNumberRoute
 }
 export interface FileRouteTypes {
@@ -393,6 +429,7 @@ export interface FileRouteTypes {
     | '/murals'
     | '/music'
     | '/paintings'
+    | '/portfolio'
     | '/sculpting'
     | '/sitemap.xml'
     | '/studio'
@@ -405,13 +442,16 @@ export interface FileRouteTypes {
     | '/guides/$slug'
     | '/learn/$slug'
     | '/learn/training'
+    | '/portfolio/print'
     | '/rooms/$id'
     | '/studio/clients'
     | '/studio/commissions'
+    | '/studio/portfolio'
     | '/studio/rooms'
     | '/tools/commission-price-calculator'
     | '/tools/mural-price-calculator'
     | '/account/google/callback'
+    | '/portfolio/projects/$slug'
     | '/studio/certificate/$number'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -434,6 +474,7 @@ export interface FileRouteTypes {
     | '/murals'
     | '/music'
     | '/paintings'
+    | '/portfolio'
     | '/sculpting'
     | '/sitemap.xml'
     | '/studio'
@@ -446,13 +487,16 @@ export interface FileRouteTypes {
     | '/guides/$slug'
     | '/learn/$slug'
     | '/learn/training'
+    | '/portfolio/print'
     | '/rooms/$id'
     | '/studio/clients'
     | '/studio/commissions'
+    | '/studio/portfolio'
     | '/studio/rooms'
     | '/tools/commission-price-calculator'
     | '/tools/mural-price-calculator'
     | '/account/google/callback'
+    | '/portfolio/projects/$slug'
     | '/studio/certificate/$number'
   id:
     | '__root__'
@@ -475,6 +519,7 @@ export interface FileRouteTypes {
     | '/murals'
     | '/music'
     | '/paintings'
+    | '/portfolio'
     | '/sculpting'
     | '/sitemap.xml'
     | '/studio'
@@ -487,13 +532,16 @@ export interface FileRouteTypes {
     | '/guides_/$slug'
     | '/learn_/$slug'
     | '/learn_/training'
+    | '/portfolio_/print'
     | '/rooms/$id'
     | '/studio_/clients'
     | '/studio_/commissions'
+    | '/studio_/portfolio'
     | '/studio_/rooms'
     | '/tools_/commission-price-calculator'
     | '/tools_/mural-price-calculator'
     | '/account_/google_/callback'
+    | '/portfolio_/projects/$slug'
     | '/studio_/certificate/$number'
   fileRoutesById: FileRoutesById
 }
@@ -517,6 +565,7 @@ export interface RootRouteChildren {
   MuralsRoute: typeof MuralsRoute
   MusicRoute: typeof MusicRoute
   PaintingsRoute: typeof PaintingsRoute
+  PortfolioRoute: typeof PortfolioRoute
   SculptingRoute: typeof SculptingRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   StudioRoute: typeof StudioRoute
@@ -529,13 +578,16 @@ export interface RootRouteChildren {
   GuidesSlugRoute: typeof GuidesSlugRoute
   LearnSlugRoute: typeof LearnSlugRoute
   LearnTrainingRoute: typeof LearnTrainingRoute
+  PortfolioPrintRoute: typeof PortfolioPrintRoute
   RoomsIdRoute: typeof RoomsIdRoute
   StudioClientsRoute: typeof StudioClientsRoute
   StudioCommissionsRoute: typeof StudioCommissionsRoute
+  StudioPortfolioRoute: typeof StudioPortfolioRoute
   StudioRoomsRoute: typeof StudioRoomsRoute
   ToolsCommissionPriceCalculatorRoute: typeof ToolsCommissionPriceCalculatorRoute
   ToolsMuralPriceCalculatorRoute: typeof ToolsMuralPriceCalculatorRoute
   AccountGoogleCallbackRoute: typeof AccountGoogleCallbackRoute
+  PortfolioProjectsSlugRoute: typeof PortfolioProjectsSlugRoute
   StudioCertificateNumberRoute: typeof StudioCertificateNumberRoute
 }
 
@@ -674,6 +726,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PaintingsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/portfolio': {
+      id: '/portfolio'
+      path: '/portfolio'
+      fullPath: '/portfolio'
+      preLoaderRoute: typeof PortfolioRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/sculpting': {
       id: '/sculpting'
       path: '/sculpting'
@@ -758,6 +817,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LearnTrainingRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/portfolio_/print': {
+      id: '/portfolio_/print'
+      path: '/portfolio/print'
+      fullPath: '/portfolio/print'
+      preLoaderRoute: typeof PortfolioPrintRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/rooms/$id': {
       id: '/rooms/$id'
       path: '/rooms/$id'
@@ -777,6 +843,13 @@ declare module '@tanstack/react-router' {
       path: '/studio/commissions'
       fullPath: '/studio/commissions'
       preLoaderRoute: typeof StudioCommissionsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/studio_/portfolio': {
+      id: '/studio_/portfolio'
+      path: '/studio/portfolio'
+      fullPath: '/studio/portfolio'
+      preLoaderRoute: typeof StudioPortfolioRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/studio_/rooms': {
@@ -805,6 +878,13 @@ declare module '@tanstack/react-router' {
       path: '/account/google/callback'
       fullPath: '/account/google/callback'
       preLoaderRoute: typeof AccountGoogleCallbackRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/portfolio_/projects/$slug': {
+      id: '/portfolio_/projects/$slug'
+      path: '/portfolio/projects/$slug'
+      fullPath: '/portfolio/projects/$slug'
+      preLoaderRoute: typeof PortfolioProjectsSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/studio_/certificate/$number': {
@@ -837,6 +917,7 @@ const rootRouteChildren: RootRouteChildren = {
   MuralsRoute: MuralsRoute,
   MusicRoute: MusicRoute,
   PaintingsRoute: PaintingsRoute,
+  PortfolioRoute: PortfolioRoute,
   SculptingRoute: SculptingRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   StudioRoute: StudioRoute,
@@ -849,13 +930,16 @@ const rootRouteChildren: RootRouteChildren = {
   GuidesSlugRoute: GuidesSlugRoute,
   LearnSlugRoute: LearnSlugRoute,
   LearnTrainingRoute: LearnTrainingRoute,
+  PortfolioPrintRoute: PortfolioPrintRoute,
   RoomsIdRoute: RoomsIdRoute,
   StudioClientsRoute: StudioClientsRoute,
   StudioCommissionsRoute: StudioCommissionsRoute,
+  StudioPortfolioRoute: StudioPortfolioRoute,
   StudioRoomsRoute: StudioRoomsRoute,
   ToolsCommissionPriceCalculatorRoute: ToolsCommissionPriceCalculatorRoute,
   ToolsMuralPriceCalculatorRoute: ToolsMuralPriceCalculatorRoute,
   AccountGoogleCallbackRoute: AccountGoogleCallbackRoute,
+  PortfolioProjectsSlugRoute: PortfolioProjectsSlugRoute,
   StudioCertificateNumberRoute: StudioCertificateNumberRoute,
 }
 export const routeTree = rootRouteImport

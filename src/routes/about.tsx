@@ -139,6 +139,12 @@ function About() {
               </p>
               <BrandMark className="h-8 w-auto shrink-0 text-ink/70" title="" />
             </div>
+            <Link
+              to="/portfolio"
+              className="mt-6 inline-flex items-center gap-2 border-b border-current pb-0.5 text-[15px] font-medium text-ink hover:text-gold"
+            >
+              {t("The artist statement & selected works")} →
+            </Link>
           </div>
         </div>
       </section>

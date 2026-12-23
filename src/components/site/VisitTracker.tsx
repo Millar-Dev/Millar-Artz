@@ -39,8 +39,10 @@ export function VisitTracker() {
   useEffect(() => {
     if (!shouldTrack()) return;
     const onClick = (e: MouseEvent) => {
-      const link = (e.target as Element | null)?.closest?.("a[href]");
+      const link = (e.target as Element | null)?.closest?.("a[href], button[data-track]");
       if (!link) return;
+      // A toggle (the save heart) counts when it is switched on, not off.
+      if (link.tagName === "BUTTON" && link.getAttribute("aria-pressed") === "true") return;
       // A link can name its own interaction (the buy button does); otherwise
       // it's read from the address.
       const name =

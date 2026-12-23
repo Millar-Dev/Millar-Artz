@@ -118,6 +118,13 @@ function Murals() {
             >
               {t("How commissions work")}
             </Link>
+            <Link
+              to="/portfolio"
+              hash="projects"
+              className="rounded-full border border-ink/15 px-6 py-3.5 text-[15px] font-medium text-ink/70 hover:text-ink"
+            >
+              {t("Mural case studies")}
+            </Link>
           </div>
         </div>
       </section>

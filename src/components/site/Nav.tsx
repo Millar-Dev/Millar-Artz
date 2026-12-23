@@ -32,6 +32,7 @@ type BarLink = { to: string; label: string; menu?: MenuKey };
 
 const BAR: BarLink[] = [
   { to: "/gallery", label: "Gallery", menu: "gallery" },
+  { to: "/portfolio", label: "Portfolio" },
   { to: "/paintings", label: "Explore", menu: "explore" },
   { to: "/journal", label: "Journal" },
   { to: "/about", label: "About", menu: "about" },
@@ -130,6 +131,9 @@ export function Nav() {
           <Link to="/murals" className={item} onClick={onPick}>
             {t("Murals")}
           </Link>
+          <Link to="/portfolio" className={item} onClick={onPick}>
+            {t("Portfolio — selected works")}
+          </Link>
           <span aria-hidden="true" className="my-2 block h-px bg-ink/10" />
           {galleryCategories.map((c) => (
             <Link
@@ -183,6 +187,9 @@ export function Nav() {
       <>
         <Link to="/about" className={item} onClick={onPick}>
           {t("About the studio")}
+        </Link>
+        <Link to="/portfolio" hash="statement" className={item} onClick={onPick}>
+          {t("Artist statement")}
         </Link>
         <Link to="/contact" className={item} onClick={onPick}>
           {t("Contact")}

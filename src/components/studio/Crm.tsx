@@ -113,7 +113,7 @@ export function useCachedLoad<T>(key: string, load: () => Promise<T>) {
 export function StudioBar({
   current,
 }: {
-  current: "studio" | "commissions" | "clients" | "rooms";
+  current: "studio" | "commissions" | "clients" | "rooms" | "portfolio";
 }) {
   const item = (key: typeof current, to: string, label: string) => (
     <Link
@@ -138,6 +138,7 @@ export function StudioBar({
           {item("commissions", "/studio/commissions", "Commissions")}
           {item("clients", "/studio/clients", "Clients")}
           {item("rooms", "/studio/rooms", "Viewing rooms")}
+          {item("portfolio", "/studio/portfolio", "Portfolio")}
         </div>
         <a
           href="/"

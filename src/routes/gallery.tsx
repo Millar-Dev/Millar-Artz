@@ -245,6 +245,9 @@ function Gallery() {
               : (activeCategory?.blurb ?? ""),
           )}
         </p>
+        <Link to="/portfolio" className="mt-4 inline-block text-sm text-ink/70 underline-offset-4 hover:text-ink hover:underline">
+          {t("Looking for a shorter, curated selection? See the portfolio →")}
+        </Link>
       </header>
 
       {/* Filter line — sticks under the bar while scrolling the archive. */}

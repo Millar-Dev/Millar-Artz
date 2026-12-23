@@ -45,6 +45,9 @@ const INTERACTION_LABELS: Record<string, string> = {
   tiktok_click: "TikTok taps",
   youtube_click: "YouTube taps",
   subscribed: "New subscribers",
+  portfolio_pdf: "Portfolio PDF downloads",
+  portfolio_enquiry: "Enquiries started from the portfolio",
+  portfolio_save: "Works saved from the portfolio",
 };
 
 /** How each interaction reads in a sentence: "Someone in Arusha …". */
@@ -62,6 +65,9 @@ const INTERACTION_VERBS: Record<string, string> = {
   tiktok_click: "opened TikTok",
   youtube_click: "opened YouTube",
   subscribed: "subscribed",
+  portfolio_pdf: "downloaded the portfolio PDF",
+  portfolio_enquiry: "started an enquiry from the portfolio",
+  portfolio_save: "saved a work from the portfolio",
 };
 
 const PAGE_LABELS: Record<string, string> = {
@@ -77,11 +83,15 @@ const PAGE_LABELS: Record<string, string> = {
   "/easelbook": "Easelbook app",
   "/contact": "Contact",
   "/subscription": "Subscribe",
+  "/portfolio": "Portfolio",
 };
 
 /** "/gallery/woman-of-the-savanna" -> "Painting: Woman Of The Savanna". */
 const pageLabel = (path: string) => {
   if (PAGE_LABELS[path]) return PAGE_LABELS[path];
+  const project = path.match(/^\/portfolio\/projects\/([^/]+)$/);
+  if (project)
+    return `Project: ${decodeURIComponent(project[1]).replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase())}`;
   const m = path.match(/^\/gallery\/([^/]+)$/);
   if (!m) return path;
   const name = decodeURIComponent(m[1])
