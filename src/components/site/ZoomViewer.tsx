@@ -29,7 +29,18 @@ export function ZoomViewer({
   const [scale, setScale] = useState(1);
   const [pos, setPos] = useState({ x: 0, y: 0 });
   const [loaded, setLoaded] = useState(false);
+  // Stepping through a sequence changes src without reopening the viewer
+  // (so focus stays on the Next button): start each picture unzoomed.
+  const [shown, setShown] = useState(src);
+  if (shown !== src) {
+    setShown(src);
+    setScale(1);
+    setPos({ x: 0, y: 0 });
+    setLoaded(false);
+  }
   const closeRef = useRef<HTMLButtonElement>(null);
+  const onCloseRef = useRef(onClose);
+  onCloseRef.current = onClose;
   const pointers = useRef(new Map<number, { x: number; y: number }>());
   const pinch = useRef<{ dist: number; scale: number } | null>(null);
   const drag = useRef<{ x: number; y: number; px: number; py: number } | null>(
@@ -51,7 +62,7 @@ export function ZoomViewer({
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
+      if (e.key === "Escape") onCloseRef.current();
       else if (e.key === "+" || e.key === "=")
         setScale((s) => clampScale(s * 1.4));
       else if (e.key === "-")

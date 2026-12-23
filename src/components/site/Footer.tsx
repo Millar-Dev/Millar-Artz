@@ -126,6 +126,9 @@ export function Footer() {
             <Link to="/gallery" className={link}>
               {t("Full archive")}
             </Link>
+            <Link to="/portfolio" className={link}>
+              {t("Portfolio")}
+            </Link>
             <Link to="/murals" className={link}>
               {t("Murals")}
             </Link>

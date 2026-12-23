@@ -335,6 +335,12 @@ function Dashboard({
           >
             Viewing rooms
           </a>
+          <a
+            href="/studio/portfolio"
+            className="inline-flex items-center gap-2 rounded-full border border-ink/20 px-4 py-2 text-sm text-ink hover:border-ink"
+          >
+            Portfolio
+          </a>
           <button
             onClick={() => setEditing(emptyDraft())}
             className="inline-flex items-center gap-2 rounded-sm rounded-full bg-gold px-4 py-2 text-xs font-bold uppercase tracking-[0.15em] text-on-gold"
@@ -871,7 +877,7 @@ const CONTACT_FIELDS = [
   ),
   ["whatsapp_number", "WhatsApp number", "255616110100"],
   ["email", "Email (shown on the site)", "millar@millerartz.com"],
-  ["alert_email", "Enquiry alerts go to", "millarkitumi04@gmail.com"],
+  ["alert_email", "Enquiry alerts go to", "your own inbox"],
   ["phone_primary", "Phone (primary)", "+255 616 110 100"],
   ["phone_secondary", "Phone (secondary)", "+255 754 300 543"],
   ["location", "Location", "Arusha, Tanzania — visits by appointment."],

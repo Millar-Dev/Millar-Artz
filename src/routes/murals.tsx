@@ -5,6 +5,7 @@ import { StepsList } from "@/components/site/Editorial";
 import { BeforeAfter } from "@/components/site/BeforeAfter";
 import { disciplines, fromArtworkRow, type Artwork } from "@/lib/gallery-data";
 import { listArtworks } from "@/lib/data/artworks";
+import { getCaseStudyLink } from "@/lib/data/portfolio";
 import { formatSize } from "@/lib/artwork-size";
 import { sized, srcSetFor } from "@/lib/images";
 import { absoluteUrl, artworkPath, canonical, jsonLd, seoMeta, SITE_URL } from "@/lib/seo";
@@ -24,8 +25,12 @@ import { langOf, translator, useT } from "@/lib/i18n";
  */
 export const Route = createFileRoute("/murals")({
   loader: async () => {
-    const murals = (await listArtworks()).map(fromArtworkRow).filter((a) => a.category === "mural");
-    return { murals };
+    const [rows, caseStudies] = await Promise.all([
+      listArtworks(),
+      getCaseStudyLink().catch(() => null),
+    ]);
+    const murals = rows.map(fromArtworkRow).filter((a) => a.category === "mural");
+    return { murals, caseStudies };
   },
   head: ({ matches, loaderData }) => {
     const lang = langOf(matches);
@@ -83,7 +88,7 @@ function wallSize(a: Artwork, t: (s: string, v?: Record<string, string | number>
 
 function Murals() {
   const t = useT();
-  const { murals } = Route.useLoaderData();
+  const { murals, caseStudies } = Route.useLoaderData();
   const painting = disciplines.find((d) => d.id === "painting")!;
 
   return (
@@ -118,6 +123,26 @@ function Murals() {
             >
               {t("How commissions work")}
             </Link>
+            {/* Only once a case study is published, so the link never
+                lands on a page without one. */}
+            {caseStudies &&
+              (caseStudies.slug ? (
+                <Link
+                  to="/portfolio/projects/$slug"
+                  params={{ slug: caseStudies.slug }}
+                  className="rounded-full border border-ink/15 px-6 py-3.5 text-[15px] font-medium text-ink/70 hover:text-ink"
+                >
+                  {t(caseStudies.count > 1 ? "Mural case studies" : "Mural case study")}
+                </Link>
+              ) : (
+                <Link
+                  to="/portfolio"
+                  hash="projects"
+                  className="rounded-full border border-ink/15 px-6 py-3.5 text-[15px] font-medium text-ink/70 hover:text-ink"
+                >
+                  {t(caseStudies.count > 1 ? "Mural case studies" : "Mural case study")}
+                </Link>
+              ))}
           </div>
         </div>
       </section>

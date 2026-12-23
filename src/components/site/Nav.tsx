@@ -12,7 +12,7 @@ import { ThemeToggle } from "./ThemeToggle";
 import { BrandLockup } from "./BrandLogo";
 import { LanguageSwitch } from "./LanguageSwitch";
 import { CurrencySelect } from "./CurrencyProvider";
-import { useT } from "@/lib/i18n";
+import { useLang, useT } from "@/lib/i18n";
 
 /**
  * Primary navigation.
@@ -28,12 +28,24 @@ import { useT } from "@/lib/i18n";
  * buttons and the Commissions pill on the right.
  */
 type MenuKey = "gallery" | "explore" | "about";
-type BarLink = { to: string; label: string; menu?: MenuKey };
+type BarLink = {
+  to: string;
+  label: string;
+  menu?: MenuKey;
+  /** Only on very wide screens in the bar: below that, six links run into
+   *  the centred mark. Always in the phone menu and the Gallery menu. */
+  wide?: boolean;
+  /** A shorter Kiswahili word for the desktop bar, where the full phrase
+   *  ("Jarida la Studio") wraps and pushes into the mark. The phone menu
+   *  keeps the full phrase. */
+  sw?: string;
+};
 
 const BAR: BarLink[] = [
   { to: "/gallery", label: "Gallery", menu: "gallery" },
+  { to: "/portfolio", label: "Portfolio", wide: true, sw: "Jalada" },
   { to: "/paintings", label: "Explore", menu: "explore" },
-  { to: "/journal", label: "Journal" },
+  { to: "/journal", label: "Journal", sw: "Jarida" },
   { to: "/about", label: "About", menu: "about" },
   { to: "/collectors", label: "Collectors" },
 ];
@@ -44,6 +56,7 @@ const galleryCategories = categories.filter(
 
 export function Nav() {
   const t = useT();
+  const lang = useLang();
   const navigate = useNavigate();
   const [open, setOpen] = useState(false);
   const [menu, setMenu] = useState<MenuKey | null>(null);
@@ -130,6 +143,9 @@ export function Nav() {
           <Link to="/murals" className={item} onClick={onPick}>
             {t("Murals")}
           </Link>
+          <Link to="/portfolio" className={item} onClick={onPick}>
+            {t("Portfolio — selected works")}
+          </Link>
           <span aria-hidden="true" className="my-2 block h-px bg-ink/10" />
           {galleryCategories.map((c) => (
             <Link
@@ -184,6 +200,9 @@ export function Nav() {
         <Link to="/about" className={item} onClick={onPick}>
           {t("About the studio")}
         </Link>
+        <Link to="/portfolio" hash="statement" className={item} onClick={onPick}>
+          {t("Artist statement")}
+        </Link>
         <Link to="/contact" className={item} onClick={onPick}>
           {t("Contact")}
         </Link>
@@ -210,7 +229,7 @@ export function Nav() {
           scrolled ? "shadow-[0_10px_30px_-18px_rgba(8,19,15,0.45)]" : ""
         }`}
       >
-        {/* Left on wide screens: the five words. */}
+        {/* Left on wide screens: the main words (Portfolio only from 2xl). */}
         {searching ? (
           <form
             onSubmit={submitSearch}
@@ -237,11 +256,11 @@ export function Nav() {
             </button>
           </form>
         ) : (
-          <ul className="hidden items-center gap-6 text-[14px] lg:flex xl:gap-8">
+          <ul className="hidden items-center gap-4 text-[13px] lg:flex xl:gap-6 xl:text-[14px] 2xl:gap-8">
             {BAR.map((l) => (
               <li
                 key={l.label}
-                className="relative flex h-16 items-center"
+                className={`relative h-16 items-center ${l.wide ? "hidden 2xl:flex" : "flex"}`}
                 onMouseEnter={() => l.menu && setMenu(l.menu)}
                 onMouseLeave={() => l.menu && setMenu(null)}
               >
@@ -251,13 +270,13 @@ export function Nav() {
                   aria-haspopup={l.menu ? "true" : undefined}
                   aria-expanded={l.menu ? menu === l.menu : undefined}
                   onFocus={() => l.menu && setMenu(l.menu)}
-                  className={`flex items-center gap-1 border-b py-1 transition-colors ${
+                  className={`flex items-center gap-1 whitespace-nowrap border-b py-1 transition-colors ${
                     isActive(l)
                       ? "border-gold text-ink"
                       : "border-transparent text-ink/75 hover:text-ink"
                   }`}
                 >
-                  {t(l.label)}
+                  {lang === "sw" && l.sw ? l.sw : t(l.label)}
                   {l.menu && (
                     <ChevronDown
                       size={13}

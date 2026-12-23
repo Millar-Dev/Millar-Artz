@@ -213,9 +213,14 @@ function Journal() {
             <h2 className="font-display text-[2.1rem] leading-tight text-ink md:text-5xl">
               {t("New in the studio")}
             </h2>
-            <Link to="/gallery" className={`${textLink} text-ink`}>
-              {t("The full archive")}
-            </Link>
+            <span className="flex flex-wrap gap-x-6 gap-y-2">
+              <Link to="/portfolio" className={`${textLink} text-ink`}>
+                {t("The portfolio")}
+              </Link>
+              <Link to="/gallery" className={`${textLink} text-ink`}>
+                {t("The full archive")}
+              </Link>
+            </span>
           </div>
           <ul className="mt-10 grid grid-cols-2 gap-4 md:grid-cols-3 md:gap-6">
             {more.slice(1, 7).map((a) => (

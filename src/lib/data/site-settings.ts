@@ -92,7 +92,11 @@ export const SETTING_DEFAULTS: SiteSettings = {
   // address: Resend's shared test sender can only deliver to the Resend
   // account's own mailbox, so alerts would vanish if they simply followed the
   // address on the site. Change this once millerartz.com is verified in Resend.
-  alert_email: "millarkitumi04@gmail.com",
+  // Empty here on purpose: these defaults are imported by the footer and home
+  // page, so anything written here ships in the browser bundle. The real
+  // fallback lives only inside server code (getPrivateSettings below and
+  // enquiry-alerts.ts), which the build removes from the browser.
+  alert_email: "",
   phone_primary: "+255 616 110 100",
   phone_secondary: "+255 754 300 543",
   location: "Arusha, Tanzania — visits by appointment.",
@@ -253,9 +257,9 @@ async function resolveMapLink(raw: string) {
 /** The private settings, for the Studio's own form. Admin only. */
 export const getPrivateSettings = createServerFn({ method: "GET" }).handler(async () => {
   await requireAdmin();
-  const out: Record<string, string> = Object.fromEntries(
-    PRIVATE_SETTING_KEYS.map((k) => [k, SETTING_DEFAULTS[k]]),
-  );
+  // Written here, inside the handler, so it never reaches the browser bundle.
+  // Same fallback enquiry-alerts.ts uses when nothing is saved.
+  const out: Record<string, string> = { alert_email: "millarkitumi04@gmail.com" };
   if (!isSupabaseConfigured()) return out;
   const { data } = await getSupabaseAdmin()
     .from("site_settings")

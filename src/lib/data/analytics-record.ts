@@ -26,6 +26,9 @@ export const INTERACTIONS = [
   "buy_click",
   "enquiry_sent",
   "subscribed",
+  "portfolio_pdf",
+  "portfolio_enquiry",
+  "portfolio_save",
 ] as const;
 export type InteractionName = (typeof INTERACTIONS)[number];
 

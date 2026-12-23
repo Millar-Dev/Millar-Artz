@@ -24,6 +24,9 @@ const contactSearchSchema = z.object({
   type: z.string().optional(),
   /** A painting's title, when arriving from its page. */
   piece: z.string().max(160).optional(),
+  /** What the enquiry is about, when it isn't a commission or one painting —
+   *  "Gallery representation", "Collaboration" (from the portfolio). */
+  topic: z.string().max(80).optional(),
 });
 
 export const Route = createFileRoute("/contact")({
@@ -76,7 +79,9 @@ function Contact() {
     style: search.type ?? "",
     subject: search.piece
       ? t("Enquiry about “{piece}”", { piece: search.piece })
-      : search.type
+      : search.topic
+        ? t(search.topic)
+        : search.type
         ? t("Commission inquiry — {type}", { type: t(search.type) })
         : "",
     budget: "",

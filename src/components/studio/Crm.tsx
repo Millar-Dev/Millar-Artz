@@ -113,7 +113,7 @@ export function useCachedLoad<T>(key: string, load: () => Promise<T>) {
 export function StudioBar({
   current,
 }: {
-  current: "studio" | "commissions" | "clients" | "rooms";
+  current: "studio" | "commissions" | "clients" | "rooms" | "portfolio";
 }) {
   const item = (key: typeof current, to: string, label: string) => (
     <Link
@@ -138,6 +138,7 @@ export function StudioBar({
           {item("commissions", "/studio/commissions", "Commissions")}
           {item("clients", "/studio/clients", "Clients")}
           {item("rooms", "/studio/rooms", "Viewing rooms")}
+          {item("portfolio", "/studio/portfolio", "Portfolio")}
         </div>
         <a
           href="/"
@@ -167,6 +168,9 @@ export function NotReady() {
 
 // ── Side sheet ───────────────────────────────────────────────────────────
 
+/** Open sheets, oldest first, so only the topmost answers Escape. */
+const openSheets: object[] = [];
+
 export function Sheet({
   title,
   onClose,
@@ -177,16 +181,32 @@ export function Sheet({
   children: React.ReactNode;
 }) {
   const closeRef = useRef<HTMLButtonElement>(null);
+  // Callers usually pass a new arrow function on every render. Keep the
+  // latest in a ref so the effect below runs once per opening: re-running it
+  // would pull focus back to Close while someone is typing.
+  const onCloseRef = useRef(onClose);
+  onCloseRef.current = onClose;
   useEffect(() => {
     const opener = document.activeElement as HTMLElement | null;
+    const token = {};
+    openSheets.push(token);
     closeRef.current?.focus();
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
+    // A sheet can open over another (the media library over a project
+    // editor). Escape closes only the one on top.
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape" || openSheets[openSheets.length - 1] !== token)
+        return;
+      e.preventDefault();
+      onCloseRef.current();
+    };
     document.addEventListener("keydown", onKey);
     return () => {
       document.removeEventListener("keydown", onKey);
+      const i = openSheets.indexOf(token);
+      if (i !== -1) openSheets.splice(i, 1);
       opener?.focus?.();
     };
-  }, [onClose]);
+  }, []);
   return (
     <div
       className="fixed inset-0 z-50 flex justify-end"

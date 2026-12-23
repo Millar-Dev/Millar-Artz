@@ -82,7 +82,11 @@ function Collectors() {
         intro={t(
           "Keep a list of the works you'd like to come back to, and be among the first to see new pieces before they're announced.",
         )}
-      />
+      >
+        <Link to="/portfolio" className={`${textLink} text-ink`}>
+          {t("Browse the portfolio")}
+        </Link>
+      </PageHeader>
 
       {/* ── Saved works ───────────────────────────────────────────── */}
       <section className={`${container} border-t border-ink/15 py-12 md:py-16`}>

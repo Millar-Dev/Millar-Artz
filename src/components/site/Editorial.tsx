@@ -318,11 +318,14 @@ export function SaveButton({
   title,
   variant = "icon",
   className = "",
+  track,
 }: {
   id: string;
   title: string;
   variant?: "icon" | "label";
   className?: string;
+  /** Analytics name for a save made here (counted only when saving). */
+  track?: string;
 }) {
   const t = useT();
   const { isSaved, toggle, ready } = useSavedArtworks();
@@ -336,6 +339,7 @@ export function SaveButton({
         type="button"
         onClick={() => toggle(id)}
         aria-pressed={saved}
+        data-track={track}
         className={`inline-flex items-center gap-2 rounded-full border border-ink/30 px-4 py-3 text-[15px] text-ink transition-colors hover:border-ink ${className}`}
       >
         <Heart size={16} className={saved ? "fill-gold text-gold" : ""} />
@@ -351,6 +355,7 @@ export function SaveButton({
         toggle(id);
       }}
       aria-pressed={saved}
+      data-track={track}
       aria-label={label}
       title={label}
       className={`flex h-9 w-9 items-center justify-center bg-canvas/90 text-ink transition-opacity hover:text-gold ${className}`}

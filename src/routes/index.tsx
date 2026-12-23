@@ -304,10 +304,15 @@ function Home() {
                   )}
                 </p>
               </div>
-              <Link to="/gallery" className={`${textLink} text-gold`}>
-                {t("Explore the collection")}
-                <ArrowRight size={15} />
-              </Link>
+              <div className="flex flex-wrap gap-x-8 gap-y-3">
+                <Link to="/portfolio" className={`${textLink} text-ink`}>
+                  {t("View the portfolio")}
+                </Link>
+                <Link to="/gallery" className={`${textLink} text-gold`}>
+                  {t("Explore the collection")}
+                  <ArrowRight size={15} />
+                </Link>
+              </div>
             </div>
             <div className="no-scrollbar -mx-4 mt-12 overflow-x-auto px-4 [--cm:2.5px] md:mx-0 md:overflow-visible md:px-0 md:[--cm:3.3px] xl:[--cm:4px]">
               <ul className="flex w-max items-start gap-x-8 gap-y-14 md:w-auto md:flex-wrap md:justify-center md:gap-x-12">
