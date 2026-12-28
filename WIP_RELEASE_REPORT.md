@@ -1,9 +1,14 @@
 # Work in Progress — implementation report
 
-**Branch:** `ccr-bcc7f0b8-l81zzy` · **Commit:** `1e2f644` (plus the two data
-scripts) · **Status:** code complete, type-checked and built; **not yet pushed
-or deployed** (GitHub access + your approval needed — see “What I need from
-you”).
+**Branch:** `ccr-bcc7f0b8-l81zzy` · **Status:** code complete, type-checked
+and built. **Database changes applied to production** (approved). Code **not
+yet pushed or deployed** — GitHub access is needed (see “What I need from you”).
+
+**Live now, before the code deploys:** `golden-mane` and `the-herd` are
+`work_in_progress` in the database. Under the currently-deployed code they read
+as “Not for sale” — no price, no Buy — which already removes the “shown as
+finished and for sale” problem. The full Work-in-Progress treatment (blur,
+badge, “In the Studio”, Enquire) appears the moment the new code deploys.
 
 ---
 
@@ -73,8 +78,9 @@ Two SQL files, each with a reverse:
    update that sets `golden-mane` and `the-herd` to `work_in_progress`. Reverse:
    `…_down.sql`. **Run #1 first** (the constraint must allow the value).
 
-Both are **reversible** and I have **not applied either** to production — they
-need your go-ahead.
+Both are **reversible**. With your approval, **both have now been applied to
+production** (the schema migration recorded in Supabase migration history; the
+two-record update verified — prices preserved at 365 / 345 USD, held privately).
 
 ## 4. Tests performed, and actual results
 
@@ -135,7 +141,7 @@ can hand this to the Codex rescue reviewer for an independent pass if you’d li
    https://github.com/apps/claude/installations/select_target (or reconnect from
    https://claude.ai/customize/connectors). Until then the commit lives only in
    this (ephemeral) container.
-2. **Approve the database changes** (I won’t apply them without this): the
-   constraint migration, then the two-record status update.
-3. Say whether you’d like me to **deploy a preview**, run the full browser
-   checklist on it, obtain a Codex review, and/or **merge to `main`**.
+2. ~~Approve the database changes~~ — **done** (both applied to production).
+3. Once GitHub access is back, I’ll push, deploy a **Vercel preview**, run the
+   full 20-point browser checklist on it with the real data, and report before
+   any merge to `main` (your chosen path).
