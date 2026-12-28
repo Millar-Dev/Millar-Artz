@@ -58,7 +58,7 @@ export function Footer() {
                 "One threshold, five disciplines — painting, music, dance, sculpture and acrobatics, under one roof in Arusha, Tanzania.",
               )}
             </p>
-            <h4 className={`mt-8 ${heading}`}>{t("Connect")}</h4>
+            <h2 className={`mt-8 ${heading}`}>{t("Connect")}</h2>
             <div className="text-[15px] text-band-foreground/90">
               {settings.phone_primary && (
                 <a
@@ -122,7 +122,7 @@ export function Footer() {
           </div>
 
           <div>
-            <h4 className={heading}>{t("Explore")}</h4>
+            <h2 className={heading}>{t("Explore")}</h2>
             <Link to="/gallery" className={link}>
               {t("Full archive")}
             </Link>
@@ -154,7 +154,7 @@ export function Footer() {
           </div>
 
           <div>
-            <h4 className={heading}>{t("Departments")}</h4>
+            <h2 className={heading}>{t("Departments")}</h2>
             {disciplines.map((d) => (
               <Link
                 key={d.id}
@@ -172,7 +172,7 @@ export function Footer() {
           </div>
 
           <div>
-            <h4 className={heading}>{t("More")}</h4>
+            <h2 className={heading}>{t("More")}</h2>
             <Link to="/learn" className={link}>
               {t("Learn")}
             </Link>
@@ -188,7 +188,7 @@ export function Footer() {
             <Link to="/subscription" className={link}>
               {t("Subscription")}
             </Link>
-            <h4 className={`mt-8 ${heading}`}>{t("Help")}</h4>
+            <h2 className={`mt-8 ${heading}`}>{t("Help")}</h2>
             <Link to="/faq" className={link}>
               {t("FAQ")}
             </Link>

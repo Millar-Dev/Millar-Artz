@@ -103,6 +103,15 @@ export function wipEnquiryMessage(title: string, url: string): string {
 export function toPublicRow<T extends { status: string; price: number | null }>(
   row: T,
 ): T {
-  if (row.status === "available") return row;
-  return { ...row, price: null };
+  // Keep the price only for a piece the public can actually buy: a finished
+  // "available" piece, or a legacy "featured" row that carried a price (the
+  // pre-migration way of marking a piece for sale — normalizeStatus maps
+  // "featured" + price to "available"). Stripping the price before
+  // normalizeStatus runs would otherwise push such a row to "not for sale".
+  // Everything else — work in progress, reserved, sold, not-for-sale, or a
+  // featured row with no price — has its private figure withheld.
+  const purchasable =
+    row.status === "available" ||
+    (row.status === "featured" && row.price != null);
+  return purchasable ? row : { ...row, price: null };
 }

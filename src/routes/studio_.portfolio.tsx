@@ -100,9 +100,9 @@ export const Route = createFileRoute("/studio_/portfolio")({
 });
 
 const field =
-  "w-full border-b border-ink/30 bg-transparent py-2 text-sm text-ink placeholder:text-ink/55 focus:border-ink focus:outline-none";
+  "w-full border-b border-ink/30 bg-transparent py-2 text-sm text-ink placeholder:text-ink/70 focus:border-ink focus:outline-none";
 const area =
-  "w-full border border-ink/20 bg-transparent p-3 text-sm leading-relaxed text-ink placeholder:text-ink/55 focus:border-ink focus:outline-none";
+  "w-full border border-ink/20 bg-transparent p-3 text-sm leading-relaxed text-ink placeholder:text-ink/70 focus:border-ink focus:outline-none";
 const quiet =
   "inline-flex items-center gap-1.5 border border-ink/25 px-3 py-1.5 text-sm text-ink hover:border-ink disabled:opacity-50";
 const iconBtn =

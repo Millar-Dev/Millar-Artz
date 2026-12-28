@@ -42,7 +42,7 @@ const btn =
 const quiet =
   "inline-flex items-center gap-1.5 border border-ink/25 px-3 py-1.5 text-sm hover:border-ink disabled:opacity-50";
 const field =
-  "w-full border-b border-ink/30 bg-transparent py-2 text-sm text-ink placeholder:text-ink/60 focus:border-ink focus:outline-none";
+  "w-full border-b border-ink/30 bg-transparent py-2 text-sm text-ink placeholder:text-ink/70 focus:border-ink focus:outline-none";
 const when = (iso: string | null | undefined) =>
   iso
     ? new Date(iso).toLocaleString("en-GB", {

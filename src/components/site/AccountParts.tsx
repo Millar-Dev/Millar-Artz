@@ -6,7 +6,7 @@ import { useT } from "@/lib/i18n";
 
 export const card = "glass rounded-3xl p-5 md:p-7";
 export const fieldCls =
-  "w-full rounded-2xl border border-ink/20 bg-canvas/60 px-4 py-3 text-[15px] text-ink placeholder:text-ink/55 focus:border-ink focus:outline-none";
+  "w-full rounded-2xl border border-ink/20 bg-canvas/60 px-4 py-3 text-[15px] text-ink placeholder:text-ink/70 focus:border-ink focus:outline-none";
 export const pill = (on: boolean) =>
   `rounded-full border px-4 py-2 text-sm transition-colors ${on ? "border-ink bg-ink text-canvas" : "border-ink/25 text-ink/85 hover:border-ink"}`;
 

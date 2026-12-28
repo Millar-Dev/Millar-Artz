@@ -244,7 +244,7 @@ export function Nav() {
               onKeyDown={(e) => e.key === "Escape" && setSearching(false)}
               placeholder={t("Search artworks...")}
               aria-label={t("Search artworks...")}
-              className="w-full border-b border-ink/30 bg-transparent py-1.5 text-[15px] placeholder:text-ink/60 focus:border-ink focus:outline-none"
+              className="w-full border-b border-ink/30 bg-transparent py-1.5 text-[15px] placeholder:text-ink/70 focus:border-ink focus:outline-none"
             />
             <button
               type="button"
@@ -400,7 +400,7 @@ export function Nav() {
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder={t("Search artworks...")}
                 aria-label={t("Search artworks...")}
-                className="w-full bg-transparent py-1.5 text-base placeholder:text-ink/60 focus:outline-none"
+                className="w-full bg-transparent py-1.5 text-base placeholder:text-ink/70 focus:outline-none"
               />
             </form>
             <ul className="mt-4">

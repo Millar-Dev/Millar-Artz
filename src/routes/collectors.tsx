@@ -195,7 +195,7 @@ function Collectors() {
                     value={email}
                     onChange={(e) => setEmail(e.target.value.slice(0, 255))}
                     placeholder={t("you@example.com")}
-                    className="mt-1 w-full border-b border-ink/35 bg-transparent py-2.5 text-[16px] text-ink placeholder:text-ink/60 focus:border-ink focus:outline-none"
+                    className="mt-1 w-full border-b border-ink/35 bg-transparent py-2.5 text-[16px] text-ink placeholder:text-ink/70 focus:border-ink focus:outline-none"
                   />
                 </label>
                 <button

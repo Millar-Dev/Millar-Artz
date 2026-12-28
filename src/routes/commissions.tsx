@@ -331,7 +331,7 @@ function Commissions() {
   const chip = (on: boolean) =>
     `border px-3.5 py-2 text-sm transition-colors ${on ? "border-ink bg-ink text-canvas" : "border-ink/25 text-ink/85 hover:border-ink"}`;
   const input =
-    "w-full border-b border-ink/35 bg-transparent py-2.5 text-[16px] text-ink placeholder:text-ink/60 focus:border-ink focus:outline-none";
+    "w-full border-b border-ink/35 bg-transparent py-2.5 text-[16px] text-ink placeholder:text-ink/70 focus:border-ink focus:outline-none";
 
   return (
     <Layout>
@@ -441,14 +441,16 @@ function Commissions() {
                   )}
                 </p>
                 <div className="mt-8 flex flex-wrap gap-4">
-                  <a
-                    href={whatsappHref()}
-                    target="_blank"
-                    rel="noopener"
-                    className={btnPrimary}
-                  >
-                    <MessageCircle size={16} /> {t("Send photos on WhatsApp")}
-                  </a>
+                  {settings.whatsapp_number && (
+                    <a
+                      href={whatsappHref()}
+                      target="_blank"
+                      rel="noopener"
+                      className={btnPrimary}
+                    >
+                      <MessageCircle size={16} /> {t("Send photos on WhatsApp")}
+                    </a>
+                  )}
                   <Link
                     to="/gallery"
                     className={`${textLink} self-center text-ink`}
@@ -809,7 +811,7 @@ function Commissions() {
                     className="mt-8 border-l-2 border-gold pl-4 text-[15px] text-ink"
                   >
                     <p>{error}</p>
-                    {type && (
+                    {type && settings.whatsapp_number && (
                       <a
                         href={whatsappHref()}
                         target="_blank"

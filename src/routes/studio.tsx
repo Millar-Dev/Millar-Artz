@@ -952,7 +952,7 @@ function SettingsPanel({ initial }: { initial: SiteSettings }) {
               value={form[key] ?? ""}
               onChange={(e) => update(key, e.target.value)}
               placeholder={placeholder}
-              className="w-full border-b border-ink/20 bg-transparent py-2 text-ink placeholder:text-ink/60 focus:border-gold focus:outline-none"
+              className="w-full border-b border-ink/20 bg-transparent py-2 text-ink placeholder:text-ink/70 focus:border-gold focus:outline-none"
             />
           </Field>
         ))}
@@ -1418,7 +1418,7 @@ function ArtworkEditor({
                 }
                 placeholder="W"
                 aria-label="Width in cm"
-                className="w-full border-b border-ink/20 bg-transparent py-2 text-ink placeholder:text-ink/60 focus:border-gold focus:outline-none"
+                className="w-full border-b border-ink/20 bg-transparent py-2 text-ink placeholder:text-ink/70 focus:border-gold focus:outline-none"
               />
               <span className="text-ink/70">×</span>
               <input
@@ -1434,7 +1434,7 @@ function ArtworkEditor({
                 }
                 placeholder="H"
                 aria-label="Height in cm"
-                className="w-full border-b border-ink/20 bg-transparent py-2 text-ink placeholder:text-ink/60 focus:border-gold focus:outline-none"
+                className="w-full border-b border-ink/20 bg-transparent py-2 text-ink placeholder:text-ink/70 focus:border-gold focus:outline-none"
               />
             </div>
           </Field>
@@ -1457,7 +1457,7 @@ function ArtworkEditor({
                     ? "Private future price (never shown publicly)"
                     : "Optional — not shown"
               }
-              className="w-full border-b border-ink/20 bg-transparent py-2 text-ink placeholder:text-ink/60 focus:border-gold focus:outline-none"
+              className="w-full border-b border-ink/20 bg-transparent py-2 text-ink placeholder:text-ink/70 focus:border-gold focus:outline-none"
             />
           </Field>
           <Field label="Currency">

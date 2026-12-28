@@ -87,7 +87,7 @@ function Verify() {
       { day: "numeric", month: "long", year: "numeric" },
     );
   const input =
-    "w-full border-b border-ink/40 bg-transparent py-2.5 font-brand text-lg uppercase tracking-[0.08em] text-ink placeholder:font-sans placeholder:text-base placeholder:normal-case placeholder:tracking-normal placeholder:text-ink/60 focus:border-ink focus:outline-none";
+    "w-full border-b border-ink/40 bg-transparent py-2.5 font-brand text-lg uppercase tracking-[0.08em] text-ink placeholder:font-sans placeholder:text-base placeholder:normal-case placeholder:tracking-normal placeholder:text-ink/70 focus:border-ink focus:outline-none";
 
   return (
     <Layout>

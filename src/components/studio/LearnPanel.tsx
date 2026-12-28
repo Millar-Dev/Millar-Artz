@@ -194,7 +194,7 @@ function LearnEditor({
   }
 
   const field =
-    "w-full border-b border-ink/20 bg-transparent py-2 text-ink placeholder:text-ink/60 focus:border-gold focus:outline-none";
+    "w-full border-b border-ink/20 bg-transparent py-2 text-ink placeholder:text-ink/70 focus:border-gold focus:outline-none";
 
   return (
     <div
