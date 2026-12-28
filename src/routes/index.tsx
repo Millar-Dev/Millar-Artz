@@ -9,6 +9,7 @@ import { BeforeAfter } from "@/components/site/BeforeAfter";
 import { HomeHero } from "@/components/site/HomeHero";
 import {
   ArtworkCaption,
+  ArtworkTile,
   btnPrimary,
   btnSecondary,
   container,
@@ -149,6 +150,8 @@ function Home() {
       "I'm Miller S.K. Most of my work is charcoal and acrylic: faces close enough to show every tear, East African wildlife, and murals painted straight onto the wall.",
     );
 
+  // Completed work leads the hero and selected works; a piece still in the
+  // studio is shown in its own "In the Studio" section instead.
   const rank = (a: Artwork) =>
     Number(a.status === "available") * 2 + Number(a.featured);
   // ── The opening slider: the opening piece, then two more for sale or
@@ -199,6 +202,7 @@ function Home() {
           a.category !== "mural" &&
           a.id !== heroRecord?.id &&
           a.image &&
+          a.status !== "work_in_progress" &&
           (a.featured || a.status === "available"),
       )
       .sort((a, b) => rank(b) - rank(a) || a.sortOrder - b.sortOrder)
@@ -218,9 +222,16 @@ function Home() {
           .filter((a) => a.category !== "mural" && a.id !== heroRecord?.id)
           .sort((a, b) => rank(b) - rank(a) || a.sortOrder - b.sortOrder)
   )
-    .filter((a) => a.widthCm && a.heightCm)
+    // Finished work only — a work in progress has the "In the Studio" section.
+    .filter((a) => a.status !== "work_in_progress" && a.widthCm && a.heightCm)
     .slice(0, HANG_COUNT);
   const tallest = Math.max(0, ...selected.map((a) => a.heightCm ?? 0));
+
+  // ── In the Studio: a few works still being made, newest first ───────────
+  const wipPieces = [...artworks]
+    .filter((a) => a.status === "work_in_progress" && a.image)
+    .sort((a, b) => b.year - a.year || a.sortOrder - b.sortOrder)
+    .slice(0, 4);
 
   // ── Collections that actually have work in them ─────────────────────────
   const collections = categories
@@ -368,6 +379,45 @@ function Home() {
               <span>{t("50 cm")}</span>
               <span className="md:hidden">· {t("swipe along the wall")}</span>
             </div>
+          </div>
+        </section>
+      ) : null,
+
+    studio: () =>
+      wipPieces.length > 0 ? (
+        <section
+          key="studio"
+          className="border-t border-ink/15 bg-paper py-16 md:py-24"
+        >
+          <div className={container}>
+            <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-4">
+              <div className="max-w-xl">
+                <p className="text-sm text-ink/70">{t("In the Studio")}</p>
+                <h2 className="mt-2 font-display text-[2.4rem] leading-tight text-ink md:text-6xl">
+                  {t("On the easel.")}
+                </h2>
+                <p className="mt-4 text-base leading-relaxed text-ink/75">
+                  {t(
+                    "Paintings still taking shape. The photographs show where each one stands today — they aren't for sale yet, but you're welcome to ask about them.",
+                  )}
+                </p>
+              </div>
+              <Link
+                to="/gallery"
+                search={{ status: "work_in_progress" }}
+                className={`${textLink} text-gold`}
+              >
+                {t("See all works in progress")}
+                <ArrowRight size={15} />
+              </Link>
+            </div>
+            <ul className="mt-12 grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-4">
+              {wipPieces.map((a) => (
+                <li key={a.id}>
+                  <ArtworkTile artwork={a} sizes="(min-width: 768px) 22vw, 45vw" />
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
       ) : null,

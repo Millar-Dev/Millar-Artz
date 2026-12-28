@@ -1,14 +1,39 @@
 import { parseLegacyDimensions } from "./artwork-size";
 
 /**
- * Whether a piece can be bought. "Featured" used to be a status too, which
- * mixed two questions; it is now its own flag. "Commissioned" pieces became
- * not_for_sale — they belong to the client who asked for them.
+ * Where a piece is in its life, and whether it can be bought. "Featured" used
+ * to be a status too, which mixed two questions; it is now its own flag.
+ * "Commissioned" pieces became not_for_sale — they belong to the client who
+ * asked for them.
+ *
+ * - available       finished and for sale (the only status that shows a price)
+ * - work_in_progress still in the studio: a blurred preview, no price, enquiries
+ *                     only. Its stored price is a private future figure.
+ * - reserved        spoken for but not yet sold — shown, not purchasable
+ * - sold            in a collection
+ * - not_for_sale    kept, or a commission that belongs to someone
+ *
+ * Only ever widen this set here, in ARTWORK_STATUSES, STATUS_LABEL and
+ * normalizeStatus together — the database's status CHECK constraint must be
+ * widened to match in the same migration, or a save will be rejected.
  */
-export type ArtworkStatus = "available" | "sold" | "not_for_sale";
-export const ARTWORK_STATUSES: ArtworkStatus[] = ["available", "sold", "not_for_sale"];
+export type ArtworkStatus =
+  | "available"
+  | "work_in_progress"
+  | "reserved"
+  | "sold"
+  | "not_for_sale";
+export const ARTWORK_STATUSES: ArtworkStatus[] = [
+  "available",
+  "work_in_progress",
+  "reserved",
+  "sold",
+  "not_for_sale",
+];
 export const STATUS_LABEL: Record<ArtworkStatus, string> = {
   available: "Available",
+  work_in_progress: "Work in Progress",
+  reserved: "Reserved",
   sold: "Sold",
   not_for_sale: "Not for sale",
 };
@@ -36,6 +61,12 @@ export interface Artwork {
   status: ArtworkStatus;
   /** Shown first where the site picks a handful of pieces. */
   featured: boolean;
+  /** For a work in progress: whether its thumbnail is softly blurred in grids
+   *  (the detail page always reveals the clear photo). Defaults to true. */
+  blurThumbnail: boolean;
+  /** An optional note from the artist shown in place of the standard
+   *  work-in-progress wording. Public. Null when unset. */
+  studioNote: string | null;
   image: string;
   /** The surface before the work was made — murals show it beside the finished
    *  wall. Null when there is no such photo. */
@@ -60,6 +91,8 @@ export interface ArtworkDbRow {
   width_cm?: number | string | null;
   height_cm?: number | string | null;
   featured?: boolean | null;
+  blur_thumbnail?: boolean | null;
+  studio_note?: string | null;
   before_image_path?: string | null;
   status: string;
   description: string;
@@ -75,6 +108,8 @@ export interface ArtworkDbRow {
 function normalizeStatus(row: ArtworkDbRow): ArtworkStatus {
   switch (row.status) {
     case "available":
+    case "work_in_progress":
+    case "reserved":
     case "sold":
     case "not_for_sale":
       return row.status;
@@ -101,6 +136,9 @@ export function fromArtworkRow(row: ArtworkDbRow): Artwork {
     heightCm: migrated ? num(row.height_cm) : legacy.height,
     status: normalizeStatus(row),
     featured: row.featured ?? row.status === "featured",
+    // Blur a work-in-progress thumbnail unless the artist has turned it off.
+    blurThumbnail: row.blur_thumbnail ?? true,
+    studioNote: row.studio_note?.trim() || null,
     image: row.image_path,
     beforeImage: row.before_image_path ?? null,
     description: row.description.trim(),

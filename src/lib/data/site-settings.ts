@@ -126,6 +126,7 @@ export const SETTING_DEFAULTS: SiteSettings = {
 export const HOME_SECTIONS = [
   { key: "closeup", label: "Up close (detail of the opening piece)" },
   { key: "selected", label: "Selected works" },
+  { key: "studio", label: "In the Studio (works in progress)" },
   { key: "collections", label: "Collections" },
   { key: "murals", label: "Murals" },
   { key: "disciplines", label: "Beyond the canvas — the five departments" },

@@ -1125,7 +1125,10 @@ export const getRoom = createServerFn({ method: "GET" })
     const showPrices = room.show_prices !== false;
     const items: RoomItem[] = rows.map((r) => {
       const a = r.artwork_id ? artMap.get(r.artwork_id) : undefined;
-      const price = r.price ?? a?.price ?? null;
+      // A room may set its own price for a piece; otherwise it inherits the
+      // catalogue price — but only from a piece that is actually for sale, so
+      // a work in progress never leaks its private future price into a room.
+      const price = r.price ?? (a?.status === "available" ? a.price : null) ?? null;
       return {
         id: r.id,
         artworkId: r.artwork_id,

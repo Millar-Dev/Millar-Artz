@@ -39,6 +39,9 @@ export function Availability({ artwork: a }: { artwork: Artwork }) {
         <span className="text-ink">{price(a.price, a.currency).display}</span>
       </span>
     );
+  if (a.status === "work_in_progress")
+    return <span className="text-ink">{t("Work in Progress")}</span>;
+  if (a.status === "reserved") return <span>{t("Reserved")}</span>;
   if (a.status === "sold")
     return <span>{t("Sold — in a private collection")}</span>;
   return <span>{t("Not for sale")}</span>;

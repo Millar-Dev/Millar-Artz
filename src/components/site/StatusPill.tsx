@@ -7,13 +7,14 @@ import { STATUS_LABEL, type ArtworkStatus } from "@/lib/gallery-data";
  */
 export function StatusPill({ status }: { status: ArtworkStatus }) {
   const t = useT();
+  // A small mark for the two "live" states — a piece you can buy, and one
+  // still being made — so neither reads as a dead grey line.
+  const marked = status === "available" || status === "work_in_progress";
   return (
     <span
-      className={`inline-flex shrink-0 items-center gap-2 text-sm ${status === "available" ? "text-ink" : "text-ink/70"}`}
+      className={`inline-flex shrink-0 items-center gap-2 text-sm ${marked ? "text-ink" : "text-ink/70"}`}
     >
-      {status === "available" && (
-        <span aria-hidden="true" className="h-2 w-2 bg-gold" />
-      )}
+      {marked && <span aria-hidden="true" className="h-2 w-2 bg-gold" />}
       {t(STATUS_LABEL[status] ?? status)}
     </span>
   );

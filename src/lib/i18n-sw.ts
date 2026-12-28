@@ -51,8 +51,22 @@ export const sw: Record<string, string> = {
   "© {year} MillerArtz Studio. All rights reserved.": "© {year} MillerArtz Studio. Haki zote zimehifadhiwa.",
   "Where imagination meets creativity.": "Mahali mawazo yanapokutana na ubunifu.",
   "Available": "Inapatikana",
+  "Work in Progress": "Kazi inaendelea",
+  "Reserved": "Imetengwa",
   "Sold": "Imeuzwa",
   "Featured": "Maalum",
+  "All works": "Kazi zote",
+  "Availability": "Upatikanaji",
+  "In the Studio": "Studioni",
+  "On the easel.": "Bado kazini.",
+  "See all works in progress": "Ona kazi zote zinazoendelea",
+  "Enquire about this artwork": "Uliza kuhusu kazi hii",
+  "Paintings still taking shape. The photographs show where each one stands today — they aren't for sale yet, but you're welcome to ask about them.":
+    "Picha za uchoraji bado zinaendelea kukamilika. Picha zinaonyesha kila moja ilipofikia leo — bado haziuzwi, lakini unakaribishwa kuuliza kuzihusu.",
+  "This painting is still taking shape in the studio. The image shows its current stage, and further details and finishing touches are yet to come. The original is currently unavailable for purchase — you're welcome to enquire about its future availability.":
+    "Mchoro huu bado unaendelea kukamilika studioni. Picha inaonyesha hatua yake ya sasa, na maelezo zaidi pamoja na umaliziaji bado vinakuja. Kazi halisi kwa sasa haipatikani kwa kununua — unakaribishwa kuuliza kuhusu upatikanaji wake wa baadaye.",
+  "Hello Miller, I'm interested in “{piece}”, which I saw in your Work in Progress collection. Could you please let me know more about its future availability?":
+    "Habari Miller, nina nia na “{piece}”, ambayo niliiona katika mkusanyiko wako wa Kazi Zinazoendelea. Tafadhali unaweza kunijulisha zaidi kuhusu upatikanaji wake wa baadaye?",
   "Commissioned": "Imeagizwa",
 
   // ── Painting categories ─────────────────────────────────────────────────────
