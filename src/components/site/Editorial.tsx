@@ -10,6 +10,11 @@ import {
   type Artwork,
   type Discipline,
 } from "@/lib/gallery-data";
+import {
+  canShowPrice,
+  isWorkInProgress,
+  shouldBlurThumbnail,
+} from "@/lib/artwork-availability";
 import { formatSizeShort } from "@/lib/artwork-size";
 import { sized, srcSetFor } from "@/lib/images";
 import { useCurrency } from "./CurrencyProvider";
@@ -127,6 +132,60 @@ export function Section({
   );
 }
 
+/**
+ * A small, sharp "Work in Progress" badge for the corner of a blurred
+ * thumbnail. Translucent, in the brand's ink, so it reads over any image.
+ */
+export function WipBadge({ className = "" }: { className?: string }) {
+  const t = useT();
+  return (
+    <span
+      className={`glass pointer-events-none inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-1 text-[10px] font-medium uppercase tracking-[0.12em] text-ink ${className}`}
+    >
+      <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-gold" />
+      {t("Work in Progress")}
+    </span>
+  );
+}
+
+/**
+ * A piece on its pale mat for a grid. A work in progress gets a soft blur on
+ * the image only — the caption and the sharp badge sit outside it — and the
+ * mat's fixed proportion keeps the row aligned whether blurred or not.
+ */
+export function ArtworkThumb({
+  artwork,
+  sizes = "(min-width: 1024px) 25vw, 50vw",
+  eager = false,
+  className = "",
+}: {
+  artwork: Artwork;
+  sizes?: string;
+  eager?: boolean;
+  className?: string;
+}) {
+  const t = useT();
+  const blur = shouldBlurThumbnail(artwork);
+  return (
+    <span
+      className={`relative flex aspect-[4/5] items-center justify-center overflow-hidden bg-paper p-[7%] transition-colors group-hover:bg-ink/[0.07] ${className}`}
+    >
+      <img
+        src={sized(artwork.image, 640)}
+        srcSet={srcSetFor(artwork.image)}
+        sizes={sizes}
+        alt={t(artwork.title)}
+        loading={eager ? "eager" : "lazy"}
+        className="h-full w-full object-contain"
+        // A gentle 5px blur, scaled a touch so the softened edge never shows
+        // the mat through it. The image only — nothing else is filtered.
+        style={blur ? { filter: "blur(5px)", transform: "scale(1.05)" } : undefined}
+      />
+      {blur && <WipBadge className="absolute bottom-2 left-2" />}
+    </span>
+  );
+}
+
 /** Title, year · medium · size · price-or-status, the way a wall label reads. */
 export function ArtworkCaption({
   artwork,
@@ -152,12 +211,14 @@ export function ArtworkCaption({
       </span>
       {showPrice && (
         <span className="block">
-          {artwork.status === "available" && artwork.price != null ? (
+          {canShowPrice(artwork) ? (
             <span className="text-ink">
-              {price(artwork.price, artwork.currency).display}
+              {price(artwork.price!, artwork.currency).display}
             </span>
           ) : (
-            t(STATUS_LABEL[artwork.status])
+            <span className={isWorkInProgress(artwork) ? "text-gold" : undefined}>
+              {t(STATUS_LABEL[artwork.status])}
+            </span>
           )}
         </span>
       )}
@@ -281,16 +342,7 @@ export function ArtworkTile({
   return (
     <div className="group relative">
       <Link to="/gallery/$id" params={{ id: artwork.id }} className="block">
-        <span className="flex aspect-[4/5] items-center justify-center bg-paper p-[7%] transition-colors group-hover:bg-ink/[0.07]">
-          <img
-            src={sized(artwork.image, 640)}
-            srcSet={srcSetFor(artwork.image)}
-            sizes={sizes}
-            alt={t(artwork.title)}
-            loading={eager ? "eager" : "lazy"}
-            className="h-full w-full object-contain"
-          />
-        </span>
+        <ArtworkThumb artwork={artwork} sizes={sizes} eager={eager} />
         <ArtworkCaption
           artwork={artwork}
           showPrice={showPrice}

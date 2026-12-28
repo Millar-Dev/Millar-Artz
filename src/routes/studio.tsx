@@ -45,7 +45,7 @@ import {
 } from "@/lib/data/admin-auth";
 import {
   deleteArtwork,
-  listArtworks,
+  listArtworksAdmin,
   reorderArtworks,
   uploadArtworkImage,
   upsertArtwork,
@@ -93,7 +93,7 @@ export const Route = createFileRoute("/studio")({
     if (!isAdmin) return { isAdmin: false as const };
     const [rows, portrait, studioPhoto, inquiries, subscribers, settings] =
       await Promise.all([
-        listArtworks(),
+        listArtworksAdmin(),
         getSiteImage({ data: "about_portrait" }),
         getSiteImage({ data: "studio_photo" }),
         listInquiries(),
@@ -284,7 +284,7 @@ function Dashboard({
   );
 
   async function refresh() {
-    const rows = await listArtworks();
+    const rows = await listArtworksAdmin();
     setArtworks(rows.map(fromArtworkRow));
   }
 
@@ -1072,6 +1072,11 @@ function ArtworkEditor({
   const [beforePreview, setBeforePreview] = useState(draft.beforeImage ?? "");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
+  // Marking a piece available for the first time asks for a deliberate "yes":
+  // a price alone must never flip an unfinished — or brand-new — piece onto
+  // the market. Editing a piece that is already live doesn't re-ask.
+  const wasAvailable = Boolean(draft.id) && draft.status === "available";
+  const [confirmReady, setConfirmReady] = useState(false);
   const fileRef = useRef<HTMLInputElement>(null);
   const beforeRef = useRef<HTMLInputElement>(null);
 
@@ -1135,6 +1140,12 @@ function ArtworkEditor({
       );
       return;
     }
+    if (form.status === "available" && !wasAvailable && !confirmReady) {
+      setError(
+        "Before marking a piece available, confirm the finished artwork is ready to sell.",
+      );
+      return;
+    }
     setBusy(true);
     setError("");
     try {
@@ -1151,6 +1162,8 @@ function ArtworkEditor({
           widthCm: form.widthCm ?? null,
           heightCm: form.heightCm ?? null,
           featured: form.featured ?? false,
+          blurThumbnail: form.blurThumbnail ?? true,
+          studioNote: form.studioNote ?? null,
           beforeImagePath: form.beforeImage ?? null,
           price: form.price ?? null,
           currency: form.currency || "TZS",
@@ -1332,6 +1345,52 @@ function ArtworkEditor({
               />
               Featured — shown first on the home page
             </label>
+
+            {/* Work-in-progress options: blur the thumbnail and (optionally)
+                write the public note shown on the piece's page. */}
+            {form.status === "work_in_progress" && (
+              <div className="space-y-3 rounded-sm border border-gold/40 bg-gold/5 p-3">
+                <label className="flex items-center gap-2 text-sm text-ink/80">
+                  <input
+                    type="checkbox"
+                    checked={form.blurThumbnail ?? true}
+                    onChange={(e) => update("blurThumbnail", e.target.checked)}
+                    className="accent-[var(--color-gold)]"
+                  />
+                  Softly blur the thumbnail in grids (the full page still shows
+                  the clear photo)
+                </label>
+                <label className="block">
+                  <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-ink/70">
+                    Studio note (optional, public)
+                  </span>
+                  <textarea
+                    rows={2}
+                    value={form.studioNote ?? ""}
+                    onChange={(e) => update("studioNote", e.target.value)}
+                    placeholder="Shown in place of the standard work-in-progress wording."
+                    className="mt-1 w-full resize-none border-b border-ink/20 bg-transparent py-2 text-sm text-ink placeholder:text-ink/50 focus:border-gold focus:outline-none"
+                  />
+                </label>
+                <p className="text-xs text-ink/60">
+                  Any price below is kept private — it is shown only once you set
+                  the piece to “Available”.
+                </p>
+              </div>
+            )}
+
+            {/* Flipping a piece onto the market is a deliberate act. */}
+            {form.status === "available" && !wasAvailable && (
+              <label className="flex items-start gap-2 rounded-sm border border-gold/40 bg-gold/5 p-3 text-sm text-ink/80">
+                <input
+                  type="checkbox"
+                  checked={confirmReady}
+                  onChange={(e) => setConfirmReady(e.target.checked)}
+                  className="mt-0.5 accent-[var(--color-gold)]"
+                />
+                This is the finished artwork, ready to sell at the price below.
+              </label>
+            )}
           </div>
         </div>
 
@@ -1394,7 +1453,9 @@ function ArtworkEditor({
               placeholder={
                 form.status === "available"
                   ? "Required for sale"
-                  : "Optional — not shown"
+                  : form.status === "work_in_progress"
+                    ? "Private future price (never shown publicly)"
+                    : "Optional — not shown"
               }
               className="w-full border-b border-ink/20 bg-transparent py-2 text-ink placeholder:text-ink/60 focus:border-gold focus:outline-none"
             />

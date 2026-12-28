@@ -3,13 +3,14 @@ import { checkedImage } from "./upload-check";
 import { requireAdmin } from "./admin-session";
 import { ARTWORK_BUCKET, getSupabaseAdmin, isSupabaseConfigured } from "./supabase";
 import { ARTWORK_STATUSES, type ArtworkDbRow, type ArtworkStatus } from "../gallery-data";
+import { toPublicRow } from "../artwork-availability";
 import { slugify } from "../slug";
 import { removePortfolioArtwork, renamePortfolioArtwork } from "./portfolio-core";
 
 export type { ArtworkStatus };
 export type ArtworkRow = ArtworkDbRow;
 
-export const listArtworks = createServerFn({ method: "GET" }).handler(async (): Promise<ArtworkRow[]> => {
+async function fetchArtworkRows(): Promise<ArtworkRow[]> {
   // Before Supabase is connected (or if it's briefly unreachable), the site
   // should still render — just with an empty collection — rather than
   // taking down every page that shows artwork.
@@ -23,7 +24,26 @@ export const listArtworks = createServerFn({ method: "GET" }).handler(async (): 
     return [];
   }
   return data as ArtworkRow[];
-});
+}
+
+/**
+ * The public collection. A price is kept only on a finished piece that is
+ * actually for sale; on everything else — above all a work in progress, whose
+ * price is a private future figure — it is blanked here on the server, so the
+ * number never reaches the browser or the hydration payload. Studio screens
+ * that need the real price call {@link listArtworksAdmin} instead.
+ */
+export const listArtworks = createServerFn({ method: "GET" }).handler(
+  async (): Promise<ArtworkRow[]> => (await fetchArtworkRows()).map(toPublicRow),
+);
+
+/** The full collection, prices and all, for the Studio. Admin only. */
+export const listArtworksAdmin = createServerFn({ method: "GET" }).handler(
+  async (): Promise<ArtworkRow[]> => {
+    await requireAdmin();
+    return fetchArtworkRows();
+  },
+);
 
 /**
  * Where a retired painting address now lives, or null. Old slugs are kept in
@@ -54,6 +74,11 @@ export interface ArtworkInput {
   heightCm?: number | null;
   status: ArtworkStatus;
   featured?: boolean;
+  /** For a work in progress: blur the thumbnail in grids (default true). */
+  blurThumbnail?: boolean;
+  /** Optional public note shown in place of the standard work-in-progress
+   *  wording. */
+  studioNote?: string | null;
   /** Photo of the surface before the work — murals show a before/after. */
   beforeImagePath?: string | null;
   description: string;
@@ -160,6 +185,8 @@ export const upsertArtwork = createServerFn({ method: "POST" })
       height_cm: positive(input.heightCm),
       status: input.status,
       featured: Boolean(input.featured),
+      blur_thumbnail: input.blurThumbnail ?? true,
+      studio_note: clean(input.studioNote) || null,
       before_image_path: clean(input.beforeImagePath) || null,
       description: clean(input.description),
       year: input.year,

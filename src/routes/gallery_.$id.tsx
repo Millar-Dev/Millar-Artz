@@ -18,15 +18,21 @@ import {
 import { ZoomViewer } from "@/components/site/ZoomViewer";
 import { ViewInYourSpace } from "@/components/site/ViewInYourSpace";
 import { ArtworkStage } from "@/components/site/ArtworkStage";
-import { SaveButton } from "@/components/site/Editorial";
+import { SaveButton, WipBadge } from "@/components/site/Editorial";
 import { Layout } from "@/components/site/Layout";
 import { StatusPill } from "@/components/site/StatusPill";
+import {
+  canPurchase,
+  canShowPrice,
+  isWorkInProgress,
+  WIP_DETAIL_TEXT,
+} from "@/lib/artwork-availability";
 import {
   CurrencySelect,
   RateNote,
   useCurrency,
 } from "@/components/site/CurrencyProvider";
-import { fromArtworkRow, STATUS_LABEL, type Artwork } from "@/lib/gallery-data";
+import { fromArtworkRow, type Artwork } from "@/lib/gallery-data";
 import { formatSize, formatSizeShort } from "@/lib/artwork-size";
 import { findArtworkRedirect, listArtworks } from "@/lib/data/artworks";
 import {
@@ -145,10 +151,8 @@ function ArtworkPage() {
   const t = useT();
   const { price } = useCurrency();
   // Only a piece that can be bought shows a price.
-  const view =
-    a.status === "available" && a.price != null
-      ? price(a.price, a.currency)
-      : null;
+  const view = canShowPrice(a) ? price(a.price!, a.currency) : null;
+  const wip = isWorkInProgress(a);
   const [zooming, setZooming] = useState(false);
   const [placing, setPlacing] = useState(false);
   const altText = t("{title} — {medium} by Miller S.K.", {
@@ -253,9 +257,19 @@ function ArtworkPage() {
                 {t("by Miller S.K., Arusha, Tanzania")}
               </p>
 
+              {wip && <WipBadge className="mt-4" />}
+
               {a.description && (
                 <p className="mt-6 text-base leading-relaxed text-ink/75">
                   {a.description}
+                </p>
+              )}
+
+              {/* What a work in progress is, in the artist's own words if set,
+                  promising nothing about dates, prices or availability. */}
+              {wip && (
+                <p className="mt-4 text-base leading-relaxed text-ink/75">
+                  {a.studioNote || t(WIP_DETAIL_TEXT)}
                 </p>
               )}
 
@@ -277,32 +291,33 @@ function ArtworkPage() {
                     <StatusPill status={a.status} />
                   </dd>
                 </div>
-                <div className="flex items-start justify-between border-t border-ink/15 pt-3">
-                  <dt className="text-sm text-ink/70">{t("Price")}</dt>
-                  <dd className="text-right">
-                    {!view ? (
-                      <span className="text-lg font-medium text-ink">
-                        {/* A wall is quoted, not priced off a shelf. */}
-                        {t(
-                          a.category === "mural"
-                            ? "Quoted per wall"
-                            : STATUS_LABEL[a.status],
-                        )}
-                      </span>
-                    ) : (
-                      <>
-                        <span className="block text-lg font-medium text-ink">
-                          {view.display}
+                {/* A price only when the piece is for sale; a wall is quoted,
+                    not priced off a shelf. Otherwise the Status row above
+                    already says where the piece stands — no repeating it as
+                    a price. */}
+                {(view || a.category === "mural") && (
+                  <div className="flex items-start justify-between border-t border-ink/15 pt-3">
+                    <dt className="text-sm text-ink/70">{t("Price")}</dt>
+                    <dd className="text-right">
+                      {!view ? (
+                        <span className="text-lg font-medium text-ink">
+                          {t("Quoted per wall")}
                         </span>
-                        {view.approximate && (
-                          <span className="block text-xs text-ink/70">
-                            {view.original}
+                      ) : (
+                        <>
+                          <span className="block text-lg font-medium text-ink">
+                            {view.display}
                           </span>
-                        )}
-                      </>
-                    )}
-                  </dd>
-                </div>
+                          {view.approximate && (
+                            <span className="block text-xs text-ink/70">
+                              {view.original}
+                            </span>
+                          )}
+                        </>
+                      )}
+                    </dd>
+                  </div>
+                )}
               </dl>
 
               {view && (
@@ -313,7 +328,7 @@ function ArtworkPage() {
               )}
 
               <div className="mt-8 flex flex-wrap gap-3">
-                {a.status === "available" ? (
+                {canPurchase(a) ? (
                   <>
                     <BuyButton artwork={a} />
                     {/* Still there for questions before buying, but no longer
@@ -326,6 +341,15 @@ function ArtworkPage() {
                       {t("Enquire")}
                     </Link>
                   </>
+                ) : wip ? (
+                  // A work in progress: enquire about it, no purchase.
+                  <Link
+                    to="/contact"
+                    search={{ type: a.categoryLabel, piece: a.title, intent: "wip" }}
+                    className="rounded-full bg-gold px-6 py-3.5 text-[15px] font-medium text-on-gold hover:bg-gold-soft"
+                  >
+                    {t("Enquire about this artwork")}
+                  </Link>
                 ) : (
                   <Link
                     to="/contact"
@@ -335,13 +359,15 @@ function ArtworkPage() {
                     {t(
                       a.category === "mural"
                         ? "Commission a wall like this"
-                        : "Commission something similar",
+                        : a.status === "reserved"
+                          ? "Enquire about this artwork"
+                          : "Commission something similar",
                     )}
                   </Link>
                 )}
                 <ShareButtons artwork={a} />
               </div>
-              {a.status === "available" && <PaymentNote className="mt-6" />}
+              {canPurchase(a) && <PaymentNote className="mt-6" />}
             </div>
           </div>
         </div>

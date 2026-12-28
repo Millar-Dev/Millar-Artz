@@ -297,6 +297,9 @@ export function artworkGraph(
   },
 ) {
   const url = absoluteUrl(artworkPath(a.id));
+  // Only a finished, for-sale piece carries a commercial Offer. A work in
+  // progress (or sold/reserved/not-for-sale) must never advertise a price or
+  // InStock availability in structured data.
   const forSale = a.price != null && a.status === "available";
   const cm = (value: number) => ({
     "@type": "QuantitativeValue",

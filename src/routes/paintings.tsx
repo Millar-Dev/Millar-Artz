@@ -121,6 +121,9 @@ function Paintings() {
     return (ids.length ? ids : fallback)
       .map(byId)
       .filter((a): a is Artwork => Boolean(a))
+      // The department opens on finished work; a piece still in the studio is
+      // shown (blurred, badged) in the category grids below, not as the hero.
+      .filter((a) => a.status !== "work_in_progress")
       .slice(0, limit);
   };
   const heroPieces = resolve(

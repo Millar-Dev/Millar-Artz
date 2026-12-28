@@ -27,6 +27,9 @@ const contactSearchSchema = z.object({
   /** What the enquiry is about, when it isn't a commission or one painting —
    *  "Gallery representation", "Collaboration" (from the portfolio). */
   topic: z.string().max(80).optional(),
+  /** The kind of enquiry. "wip" arrives from a work-in-progress piece and
+   *  prefills a message about its future availability, with no price. */
+  intent: z.enum(["wip"]).optional(),
 });
 
 export const Route = createFileRoute("/contact")({
@@ -86,11 +89,17 @@ function Contact() {
         : "",
     budget: "",
     timeline: "",
-    message: "",
+    message:
+      search.intent === "wip" && search.piece
+        ? t(
+            "Hello Miller, I'm interested in “{piece}”, which I saw in your Work in Progress collection. Could you please let me know more about its future availability?",
+            { piece: search.piece },
+          )
+        : "",
   });
 
   useEffect(() => {
-    if (!search.type) return;
+    if (!search.type && !search.piece) return;
     setForm((f) => ({
       ...f,
       style: search.type ?? f.style,
@@ -99,8 +108,17 @@ function Contact() {
         (search.piece
           ? t("Enquiry about “{piece}”", { piece: search.piece })
           : t("Commission inquiry — {type}", { type: t(search.type ?? "") })),
+      message:
+        f.message ||
+        (search.intent === "wip" && search.piece
+          ? t(
+              "Hello Miller, I'm interested in “{piece}”, which I saw in your Work in Progress collection. Could you please let me know more about its future availability?",
+              { piece: search.piece },
+            )
+          : f.message),
     }));
-  }, [search.type]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [search.type, search.piece, search.intent]);
 
   function update<K extends keyof typeof form>(key: K, value: string) {
     setForm((f) => ({ ...f, [key]: value }));

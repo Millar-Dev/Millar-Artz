@@ -1,5 +1,5 @@
 import { createFileRoute, Link, redirect } from "@tanstack/react-router";
-import { sized, srcSetFor } from "@/lib/images";
+import { srcSetFor } from "@/lib/images";
 import { useEffect, useMemo, useState } from "react";
 import { z } from "zod";
 import { ArrowDownUp, Heart, Maximize2, Search, SlidersHorizontal, X, ZoomIn } from "lucide-react";
@@ -9,6 +9,7 @@ import { convert, isCurrency } from "@/lib/currency";
 import { Layout } from "@/components/site/Layout";
 import {
   ArtworkCaption,
+  ArtworkThumb,
   btnPrimary,
   btnSecondary,
   container,
@@ -16,6 +17,7 @@ import {
   SaveButton,
   Section,
   textLink,
+  WipBadge,
 } from "@/components/site/Editorial";
 import { CurrencySelect, RateNote, useCurrency } from "@/components/site/CurrencyProvider";
 import { BuyButton } from "@/components/site/BuyPanel";
@@ -25,7 +27,14 @@ import {
   STATUS_LABEL,
   type ArtworkCategory,
   type Artwork,
+  type ArtworkStatus,
 } from "@/lib/gallery-data";
+import {
+  canPurchase,
+  canShowPrice,
+  isWorkInProgress,
+  WIP_DETAIL_TEXT,
+} from "@/lib/artwork-availability";
 import { listArtworks } from "@/lib/data/artworks";
 import { artworkListGraph, canonical, jsonLd, seoMeta } from "@/lib/seo";
 import { translate, useT, langOf } from "@/lib/i18n";
@@ -48,8 +57,13 @@ const gallerySearchSchema = z.object({
     .optional(),
   /** Free-text search, from the bar's search box. */
   q: z.string().max(80).optional(),
-  /** Only pieces that can be bought today. */
+  /** Only pieces that can be bought today. Kept for links shared before the
+   *  status filter existed. */
   available: z.boolean().optional(),
+  /** Preselect the availability filter (e.g. a link to works in progress). */
+  status: z
+    .enum(["all", "available", "work_in_progress", "reserved", "sold"])
+    .optional(),
 });
 
 export const Route = createFileRoute("/gallery")({
@@ -110,6 +124,17 @@ const PRICE_BANDS = [
 ] as const;
 type PriceKey = (typeof PRICE_BANDS)[number]["key"];
 
+/** The availability filter: "All works", then the statuses worth browsing by.
+ *  not_for_sale pieces still appear under "All works". */
+const STATUS_FILTERS = [
+  { key: "all", label: "All works" },
+  { key: "available", label: "Available" },
+  { key: "work_in_progress", label: "Work in Progress" },
+  { key: "reserved", label: "Reserved" },
+  { key: "sold", label: "Sold" },
+] as const;
+type StatusFilterKey = (typeof STATUS_FILTERS)[number]["key"];
+
 const SORTS = [
   { key: "curated", label: "Studio order" },
   { key: "newest", label: "Newest first" },
@@ -134,7 +159,9 @@ function Gallery() {
   const { ids: savedIds, ready: savedReady } = useSavedArtworks();
   const [category, setCategory] = useState<ArtworkCategory | "all">(search.category ?? "all");
   const [query, setQuery] = useState(search.q ?? "");
-  const [forSaleOnly, setForSaleOnly] = useState(Boolean(search.available));
+  const [statusFilter, setStatusFilter] = useState<StatusFilterKey>(
+    search.status ?? (search.available ? "available" : "all"),
+  );
   const [savedOnly, setSavedOnly] = useState(false);
   const [media, setMedia] = useState<MediumKey[]>([]);
   const [sizes, setSizes] = useState<SizeKey[]>([]);
@@ -148,9 +175,10 @@ function Gallery() {
   // the filters even when the archive is already open.
   useEffect(() => {
     if (search.q !== undefined) setQuery(search.q);
-    if (search.available !== undefined) setForSaleOnly(Boolean(search.available));
+    if (search.status !== undefined) setStatusFilter(search.status);
+    else if (search.available !== undefined) setStatusFilter(search.available ? "available" : "all");
     if (search.category !== undefined) setCategory(search.category);
-  }, [search.q, search.available, search.category]);
+  }, [search.q, search.available, search.status, search.category]);
 
   const inShillings = (a: Artwork) =>
     a.price == null ? null : convert(a.price, isCurrency(a.currency) ? a.currency : "TZS", "TZS", rates);
@@ -166,7 +194,7 @@ function Gallery() {
           .toLowerCase();
         if (!hay.includes(q)) return false;
       }
-      if (forSaleOnly && a.status !== "available") return false;
+      if (statusFilter !== "all" && a.status !== statusFilter) return false;
       if (savedOnly && !savedIds.includes(a.id)) return false;
       if (media.length && !media.some((m) => MEDIA.find((x) => x.key === m)!.test.test(a.medium))) return false;
       if (sizes.length) {
@@ -174,7 +202,7 @@ function Gallery() {
         if (!cm || !sizes.some((k) => SIZES.find((x) => x.key === k)!.test(cm))) return false;
       }
       if (prices.length) {
-        const tzs = a.status === "available" ? inShillings(a) : null;
+        const tzs = canShowPrice(a) ? inShillings(a) : null;
         if (tzs == null) return false;
         if (
           !prices.some((k) => {
@@ -186,7 +214,7 @@ function Gallery() {
       }
       return true;
     });
-    const priced = (a: Artwork) => (a.status === "available" ? inShillings(a) : null);
+    const priced = (a: Artwork) => (canShowPrice(a) ? inShillings(a) : null);
     const byPrice = (dir: 1 | -1) => (a: Artwork, b: Artwork) => {
       const pa = priced(a);
       const pb = priced(b);
@@ -204,7 +232,7 @@ function Gallery() {
     };
     return [...list].sort(sorters[sort]);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [artworks, category, query, forSaleOnly, savedOnly, savedIds, media, sizes, prices, sort, rates, t]);
+  }, [artworks, category, query, statusFilter, savedOnly, savedIds, media, sizes, prices, sort, rates, t]);
 
   const activeCategory = categories.find((c) => c.value === category);
   const extraFilters = media.length + sizes.length + prices.length + (savedOnly ? 1 : 0);
@@ -213,7 +241,7 @@ function Gallery() {
   const clearAll = () => {
     setCategory("all");
     setQuery("");
-    setForSaleOnly(false);
+    setStatusFilter("all");
     setSavedOnly(false);
     setMedia([]);
     setSizes([]);
@@ -269,14 +297,20 @@ function Gallery() {
               ))}
             </div>
             <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
-              <label className="flex cursor-pointer items-center gap-2 text-ink/80">
-                <input
-                  type="checkbox"
-                  checked={forSaleOnly}
-                  onChange={() => setForSaleOnly((v) => !v)}
-                  className="h-4 w-4 accent-[var(--color-gold)]"
-                />
-                {t("Available to buy")}
+              <label className="flex items-center gap-2 text-ink/80">
+                <span className="sr-only">{t("Availability")}</span>
+                <select
+                  value={statusFilter}
+                  onChange={(e) => setStatusFilter(e.target.value as StatusFilterKey)}
+                  aria-label={t("Availability")}
+                  className="cursor-pointer bg-transparent py-1 text-sm text-ink focus:outline-none focus-visible:ring-1 focus-visible:ring-ink"
+                >
+                  {STATUS_FILTERS.map((o) => (
+                    <option key={o.key} value={o.key}>
+                      {t(o.label)}
+                    </option>
+                  ))}
+                </select>
               </label>
               <button
                 type="button"
@@ -393,18 +427,11 @@ function Gallery() {
               <li key={a.id} className="group relative">
                 {/* A real link, so each painting's page is reachable and
                     crawlable from the grid. */}
-                <Link
-                  to="/gallery/$id"
-                  params={{ id: a.id }}
-                  className="flex aspect-[4/5] items-center justify-center bg-paper p-[7%] transition-colors hover:bg-ink/[0.07]"
-                >
-                  <img
-                    src={sized(a.image, 640)}
-                    srcSet={srcSetFor(a.image)}
+                <Link to="/gallery/$id" params={{ id: a.id }} className="block">
+                  <ArtworkThumb
+                    artwork={a}
                     sizes="(min-width: 1280px) 22vw, (min-width: 768px) 30vw, 50vw"
-                    alt={t(a.title)}
-                    loading={i < 4 ? "eager" : "lazy"}
-                    className="h-full w-full object-contain"
+                    eager={i < 4}
                   />
                 </Link>
                 {/* Controls sit beside the link, never inside it. Always
@@ -454,7 +481,7 @@ function Gallery() {
           </>
         }
       >
-        <DisciplineList linkTo="contact" />
+        <DisciplineList linkTo="page" />
       </Section>
 
       {/* Custom Orders */}
@@ -510,6 +537,8 @@ function Lightbox({
 }) {
   const { price } = useCurrency();
   const t = useT();
+  const wip = isWorkInProgress(artwork);
+  const showPrice = canShowPrice(artwork);
   const rows: [string, React.ReactNode][] = [
     ["Medium", t(artwork.medium)],
     ...(artwork.widthCm
@@ -544,6 +573,7 @@ function Lightbox({
             alt={t(artwork.title)}
             className="max-h-[84vh] w-auto max-w-full object-contain"
           />
+          {wip && <WipBadge className="absolute left-3 top-3" />}
           <span className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 bg-canvas/90 px-2.5 py-1.5 text-sm text-ink">
             <Maximize2 size={14} /> {t("Zoom")}
           </span>
@@ -552,6 +582,11 @@ function Lightbox({
           <p className="text-sm text-ink/70">{t(artwork.categoryLabel)}</p>
           <h3 className="mt-2 font-display text-4xl italic">{t(artwork.title)}</h3>
           <p className="mt-5 text-[15px] leading-relaxed text-ink/75">{artwork.description}</p>
+          {wip && (
+            <p className="mt-3 text-[15px] leading-relaxed text-ink/75">
+              {artwork.studioNote || t(WIP_DETAIL_TEXT)}
+            </p>
+          )}
           <dl className="mt-6 border-t border-ink/15 text-sm">
             {rows.map(([k, v]) => (
               <div key={k} className="flex justify-between gap-4 border-b border-ink/15 py-2.5">
@@ -559,38 +594,43 @@ function Lightbox({
                 <dd className="text-right">{v}</dd>
               </div>
             ))}
-            <div className="flex justify-between gap-4 border-b border-ink/15 py-2.5">
-              <dt className="text-ink/70">{t("Price")}</dt>
-              <dd className="text-right">
-                {artwork.status !== "available" || artwork.price == null ? (
-                  t(STATUS_LABEL[artwork.status])
-                ) : (
-                  <>
-                    <span className="block text-base font-medium">
-                      {price(artwork.price, artwork.currency).display}
+            {/* A price only where a piece is actually for sale — never a
+                status repeated as if it were a price. */}
+            {showPrice && (
+              <div className="flex justify-between gap-4 border-b border-ink/15 py-2.5">
+                <dt className="text-ink/70">{t("Price")}</dt>
+                <dd className="text-right">
+                  <span className="block text-base font-medium">
+                    {price(artwork.price!, artwork.currency).display}
+                  </span>
+                  {price(artwork.price!, artwork.currency).approximate && (
+                    <span className="block text-xs text-ink/70">
+                      {price(artwork.price!, artwork.currency).original}
                     </span>
-                    {/* The set price stays visible beside any conversion. */}
-                    {price(artwork.price, artwork.currency).approximate && (
-                      <span className="block text-xs text-ink/70">
-                        {price(artwork.price, artwork.currency).original}
-                      </span>
-                    )}
-                  </>
-                )}
-              </dd>
-            </div>
+                  )}
+                </dd>
+              </div>
+            )}
           </dl>
-          {artwork.status === "available" && artwork.price != null && (
-            <RateNote className="mt-3 text-ink/70" />
-          )}
+          {showPrice && <RateNote className="mt-3 text-ink/70" />}
           <div className="mt-6 flex flex-wrap gap-3">
-            {artwork.status === "available" && <BuyButton artwork={artwork} />}
+            {canPurchase(artwork) && <BuyButton artwork={artwork} />}
             <Link
               to="/contact"
-              search={{ type: artwork.categoryLabel, piece: artwork.title }}
-              className={artwork.status === "available" ? `${btnSecondary} text-ink` : btnPrimary}
+              search={{
+                type: artwork.categoryLabel,
+                piece: artwork.title,
+                ...(wip ? { intent: "wip" as const } : {}),
+              }}
+              className={canPurchase(artwork) ? `${btnSecondary} text-ink` : btnPrimary}
             >
-              {t(artwork.status === "available" ? "Enquire" : "Commission something similar")}
+              {t(
+                canPurchase(artwork)
+                  ? "Enquire"
+                  : wip
+                    ? "Enquire about this artwork"
+                    : "Commission something similar",
+              )}
             </Link>
             <Link to="/gallery/$id" params={{ id: artwork.id }} className={`${textLink} self-center text-ink`}>
               {t("View full page")}

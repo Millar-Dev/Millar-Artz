@@ -62,6 +62,10 @@ export interface Database {
         featured?: boolean;
         /** Added 2026-11-05: the wall before a mural was painted. */
         before_image_path?: string | null;
+        /** Added 2026-12-28 (work in progress): blur the thumbnail in grids. */
+        blur_thumbnail?: boolean;
+        /** Added 2026-12-28: optional public note shown on a work in progress. */
+        studio_note?: string | null;
         created_at?: string;
         updated_at?: string;
       }>;
