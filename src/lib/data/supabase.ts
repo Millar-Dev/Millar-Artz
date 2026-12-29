@@ -38,6 +38,22 @@ export type AnalyticsEventRow = {
   entry: boolean;
 };
 
+export type ClientErrorRow = {
+  id: number;
+  created_at: string;
+  kind: "error" | "unhandledrejection";
+  message: string;
+  source: string;
+  line: number | null;
+  col: number | null;
+  stack: string;
+  path: string;
+  device: string;
+  browser: string;
+  country: string;
+  release: string;
+};
+
 export interface Database {
   public: {
     Tables: {
@@ -317,6 +333,10 @@ export interface Database {
       analytics_events: TableConfig<
         AnalyticsEventRow,
         Omit<AnalyticsEventRow, "id" | "created_at">
+      >;
+      client_errors: TableConfig<
+        ClientErrorRow,
+        Omit<ClientErrorRow, "id" | "created_at">
       >;
     };
     Views: Record<string, never>;
