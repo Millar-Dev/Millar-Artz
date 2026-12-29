@@ -130,7 +130,7 @@ export function HomePagePanel({
   }
 
   const input =
-    "w-full border-b border-ink/25 bg-transparent py-2 text-sm text-ink placeholder:text-ink/60 focus:border-ink focus:outline-none";
+    "w-full border-b border-ink/25 bg-transparent py-2 text-sm text-ink placeholder:text-ink/70 focus:border-ink focus:outline-none";
 
   return (
     <section id="home-editor" className="mt-16 border-t border-ink/15 pt-10">

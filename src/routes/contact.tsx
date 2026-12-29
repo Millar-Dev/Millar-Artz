@@ -392,7 +392,7 @@ function Contact() {
                   onChange={(e) => update("message", e.target.value)}
                   maxLength={2000}
                   placeholder={t("Describe the piece you're imagining, or attach reference photos when you follow up by email or WhatsApp.")}
-                  className="w-full resize-none border-b border-ink/20 bg-transparent py-2 text-ink placeholder:text-ink/60 focus:border-gold focus:outline-none"
+                  className="w-full resize-none border-b border-ink/20 bg-transparent py-2 text-ink placeholder:text-ink/70 focus:border-gold focus:outline-none"
                 />
               </Field>
 
@@ -407,13 +407,15 @@ function Contact() {
                   )}
                   {t("Send message")}
                 </button>
-                <button
-                  type="button"
-                  onClick={openWhatsApp}
-                  className="rounded-full border border-ink/20 px-8 py-3 text-[15px] font-medium text-ink hover:border-gold hover:text-gold"
-                >
-                  {t("Send via WhatsApp")}
-                </button>
+                {settings.whatsapp_number && (
+                  <button
+                    type="button"
+                    onClick={openWhatsApp}
+                    className="rounded-full border border-ink/20 px-8 py-3 text-[15px] font-medium text-ink hover:border-gold hover:text-gold"
+                  >
+                    {t("Send via WhatsApp")}
+                  </button>
+                )}
                 {status === "sent" && (
                   <p className="text-sm text-gold">
                     {t("Received — your message is with the studio. Your email app should also be opening with a copy.")}

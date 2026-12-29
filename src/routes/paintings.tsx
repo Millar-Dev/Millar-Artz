@@ -279,7 +279,13 @@ function Paintings() {
                 className={`${textLink} text-ink`}
               >
                 {t("See all →")}
-                <span className="text-ink/70">({items.length})</span>
+                {/* Only show the count when the link filters to exactly this
+                    set. A multi-category row links to the whole gallery (there
+                    is no multi-category filter), so a count there would promise
+                    a number the destination doesn't honour. */}
+                {row.categories.length === 1 && (
+                  <span className="text-ink/70">({items.length})</span>
+                )}
               </Link>
             }
           >

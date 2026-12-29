@@ -61,7 +61,7 @@ export const daysSince = (iso: string) =>
   Math.max(0, Math.floor((Date.now() - Date.parse(iso)) / 86_400_000));
 
 const field =
-  "w-full border-b border-ink/30 bg-transparent py-2 text-sm text-ink placeholder:text-ink/60 focus:border-ink focus:outline-none";
+  "w-full border-b border-ink/30 bg-transparent py-2 text-sm text-ink placeholder:text-ink/70 focus:border-ink focus:outline-none";
 const chip = (on: boolean) =>
   `border px-3 py-1.5 text-sm transition-colors ${on ? "border-ink bg-ink text-canvas" : "border-ink/25 text-ink/85 hover:border-ink"}`;
 export const primaryBtn =

@@ -109,7 +109,9 @@ function Journal() {
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-4">
               <a
-                href={posts.length > 0 ? "#notes" : "#new"}
+                href={
+                  posts.length > 0 ? "#notes" : more.length > 1 ? "#new" : "/gallery"
+                }
                 className="inline-flex items-center gap-2 rounded-full bg-gradient-to-b from-[#3f8f74] to-[#1f4a40] px-6 py-3 text-[15px] font-medium text-[#f1f0e8] shadow-[inset_0_1px_0_rgb(255_255_255/0.25),0_10px_24px_-12px_rgb(63_143_116/0.8)] transition-transform hover:-translate-y-0.5"
               >
                 {t("Read the journal")}

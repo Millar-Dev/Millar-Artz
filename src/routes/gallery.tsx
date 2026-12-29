@@ -346,7 +346,7 @@ function Gallery() {
                   onChange={(e) => setQuery(e.target.value)}
                   placeholder={t("Search artworks...")}
                   aria-label={t("Search artworks...")}
-                  className="w-full border-b border-ink/30 bg-transparent py-1.5 pl-6 pr-1 text-[15px] text-ink placeholder:text-ink/60 focus:border-ink focus:outline-none"
+                  className="w-full border-b border-ink/30 bg-transparent py-1.5 pl-6 pr-1 text-[15px] text-ink placeholder:text-ink/70 focus:border-ink focus:outline-none"
                 />
               </div>
             </div>
@@ -537,6 +537,20 @@ function Lightbox({
 }) {
   const { price } = useCurrency();
   const t = useT();
+  // Close on Escape and lock the background from scrolling while the
+  // full-screen Quick View is open (keyboard accessibility + scroll trap).
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+    };
+    document.addEventListener("keydown", onKey);
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.body.style.overflow = prevOverflow;
+    };
+  }, [onClose]);
   const wip = isWorkInProgress(artwork);
   const showPrice = canShowPrice(artwork);
   const rows: [string, React.ReactNode][] = [

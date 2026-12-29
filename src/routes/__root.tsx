@@ -15,7 +15,7 @@ import { getSiteSettings } from "@/lib/data/site-settings";
 import { hasPublishedLessons } from "@/lib/data/learn";
 import { departmentsWithMedia } from "@/lib/data/content";
 import { absoluteUrl, jsonLd, siteGraph } from "@/lib/seo";
-import { langFromPath, localizePath, useLang, useT } from "@/lib/i18n";
+import { langFromPath, loadSwDict, localizePath, setSwDict, useLang, useT } from "@/lib/i18n";
 import { VisitTracker } from "@/components/site/VisitTracker";
 import { CurrencyProvider } from "@/components/site/CurrencyProvider";
 
@@ -146,18 +146,27 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     // The language of the address travels with the settings every page
     // already loads, so each route's head() can read it (see langOf).
     loader: async ({ location }) => {
-      const [settings, hasLessons, liveDepartments] = await Promise.all([
+      const lang = langFromPath(location.publicHref);
+      const [settings, hasLessons, liveDepartments, swDict] = await Promise.all([
         getSiteSettings(),
         // The navigation shows Learn only when there is something to read,
         // and a department only once it has work to show.
         hasPublishedLessons().catch(() => false),
         departmentsWithMedia().catch(() => [] as string[]),
+        // Load the Kiswahili dictionary only for /sw pages — English visitors
+        // never download it. On the server this populates the module for the
+        // SSR render; the dictionary is also returned so the browser has it
+        // at hydration (see RootComponent). On an English page this stays
+        // undefined and the i18n-sw chunk is never fetched.
+        lang === "sw" ? loadSwDict().catch(() => undefined) : Promise.resolve(undefined),
       ]);
+      setSwDict(swDict);
       return {
         ...settings,
         hasLessons,
         liveDepartments,
-        lang: langFromPath(location.publicHref),
+        lang,
+        swDict,
       };
     },
     shellComponent: RootShell,
@@ -200,6 +209,15 @@ function RootShell({ children }: { children: ReactNode }) {
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   const settings = Route.useLoaderData();
+
+  // On the browser, make the dehydrated Kiswahili dictionary active before any
+  // child renders, so the first /sw paint hydrates in Kiswahili with no flash
+  // or mismatch. The loader already did this on the server; it doesn't re-run
+  // on hydration, so set it here too. Synchronous (not an effect) so it is in
+  // place for the children rendered in this same pass.
+  if (typeof window !== "undefined") {
+    setSwDict((settings as { swDict?: Record<string, string> } | undefined)?.swDict);
+  }
 
   return (
     <QueryClientProvider client={queryClient}>

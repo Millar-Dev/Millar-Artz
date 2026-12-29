@@ -172,7 +172,7 @@ function Subscription() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder={t("you@example.com")}
-                className="mt-2 w-full border-b border-ink/40 bg-transparent py-3 text-ink placeholder:text-ink/60 focus:border-ink focus:outline-none"
+                className="mt-2 w-full border-b border-ink/40 bg-transparent py-3 text-ink placeholder:text-ink/70 focus:border-ink focus:outline-none"
               />
             </label>
 

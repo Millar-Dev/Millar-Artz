@@ -300,7 +300,7 @@ function IssueForm({
   const chip = (on: boolean) =>
     `border px-3 py-1.5 text-sm ${on ? "border-ink bg-ink text-canvas" : "border-ink/25 hover:border-ink"}`;
   const input =
-    "w-full border-b border-ink/30 bg-transparent py-2 text-sm text-ink placeholder:text-ink/60 focus:border-ink focus:outline-none";
+    "w-full border-b border-ink/30 bg-transparent py-2 text-sm text-ink placeholder:text-ink/70 focus:border-ink focus:outline-none";
 
   return (
     <div className="mt-6 border border-ink/15 bg-paper p-5 md:p-6">
