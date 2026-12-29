@@ -658,6 +658,16 @@
   ::selection {
     background-color: color-mix(in oklab, var(--gold) 22%, transparent);
   }
+  /* A clear, consistent keyboard-focus ring on form controls, where the
+     custom borders otherwise leave the default indicator hard to see. Uses
+     the theme ring token so it reads in both light and dark. Only
+     :focus-visible, so a mouse click doesn't draw it. */
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid var(--color-ring);
+    outline-offset: 2px;
+  }
   /* Cormorant's default figures are old-style; prices and years read
      better lined up. */
   .font-display,
