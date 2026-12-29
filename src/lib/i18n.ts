@@ -1,5 +1,27 @@
 import { useRouterState } from "@tanstack/react-router";
-import { sw } from "./i18n-sw";
+
+/**
+ * The Kiswahili dictionary is large (~130 KB) and only ever used on /sw
+ * pages, so it isn't statically imported — that would ship it to every
+ * English visitor. It loads in its own chunk on the server (and on a
+ * client-side navigation into /sw) via the root route's loader, which calls
+ * `loadSwDict()` and hands the result to `setSwDict()`. The dictionary also
+ * rides along in the root loader's data, so on the first load of a /sw page
+ * the browser has it synchronously at hydration (set in the root component
+ * before any child renders) and there is no English flash or mismatch.
+ */
+type Dict = Record<string, string>;
+let sw: Dict = {};
+
+/** Fetch the Kiswahili dictionary chunk (server, or a client-side nav). */
+export async function loadSwDict(): Promise<Dict> {
+  return (await import("./i18n-sw")).sw;
+}
+
+/** Make a loaded dictionary the active one that `translate` reads. */
+export function setSwDict(dict: Dict | undefined) {
+  if (dict && dict !== sw) sw = dict;
+}
 
 /**
  * English and Kiswahili.
