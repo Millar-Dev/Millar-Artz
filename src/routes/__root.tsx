@@ -17,6 +17,7 @@ import { departmentsWithMedia } from "@/lib/data/content";
 import { absoluteUrl, jsonLd, siteGraph } from "@/lib/seo";
 import { langFromPath, loadSwDict, localizePath, setSwDict, useLang, useT } from "@/lib/i18n";
 import { VisitTracker } from "@/components/site/VisitTracker";
+import { ErrorReporter } from "@/components/site/ErrorReporter";
 import { CurrencyProvider } from "@/components/site/CurrencyProvider";
 
 function NotFoundComponent() {
@@ -218,6 +219,7 @@ function RootComponent() {
         <Outlet />
       </CurrencyProvider>
       <VisitTracker />
+      <ErrorReporter />
     </QueryClientProvider>
   );
 }

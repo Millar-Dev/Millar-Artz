@@ -25,7 +25,23 @@ export function BuyButton({ artwork: a, className = "" }: { artwork: Artwork; cl
   const lang = useLang();
   const settings = useSettings();
   const { price } = useCurrency();
-  if (a.status !== "available" || a.price == null || !settings.whatsapp_number) return null;
+  if (a.status !== "available" || a.price == null) return null;
+
+  // A sale must never dead-end. WhatsApp is the primary path, but if no
+  // number is configured, send the buyer to the contact form with the piece
+  // prefilled rather than showing no way to buy at all.
+  if (!settings.whatsapp_number) {
+    return (
+      <Link
+        to="/contact"
+        search={{ piece: a.title }}
+        data-track="buy_click"
+        className={`inline-flex items-center gap-2 rounded-full bg-gold px-6 py-3.5 text-[15px] font-medium text-on-gold hover:bg-gold-soft ${className}`}
+      >
+        <MessageCircle size={14} /> {t("Enquire to buy")}
+      </Link>
+    );
+  }
 
   const view = price(a.price, a.currency);
   const shown = view.approximate ? `${view.display} (${view.original})` : view.display;

@@ -717,6 +717,7 @@ export const sw: Record<string, string> = {
 
   // ── Buying a piece ──────────────────────────────────────────────────────────
   "Buy this piece": "Nunua kazi hii",
+  "Enquire to buy": "Uliza ili kununua",
   "Enquire": "Uliza",
   "Hi Miller, I'd like to buy \"{title}\" ({details}) listed at {price}. {url}": "Habari Miller, ningependa kununua \"{title}\" ({details}) kwa bei iliyoorodheshwa ya {price}. {url}",
   "M-Pesa & other mobile money": "M-Pesa na mitandao mingine ya simu",
