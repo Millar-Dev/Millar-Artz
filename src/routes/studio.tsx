@@ -11,6 +11,7 @@ import { sized } from "@/lib/images";
 import { useEffect, useRef, useState } from "react";
 import { Layout } from "@/components/site/Layout";
 import { AnalyticsPanel } from "@/components/studio/AnalyticsPanel";
+import { SiteHealthPanel } from "@/components/studio/SiteHealthPanel";
 import { SOCIAL_PROFILES } from "@/lib/social";
 import { PricingPanel } from "@/components/studio/PricingPanel";
 import { LearnPanel } from "@/components/studio/LearnPanel";
@@ -361,6 +362,9 @@ function Dashboard({
 
       {/* First thing on sign-in: is the site being seen? */}
       <AnalyticsPanel />
+
+      {/* Is the site running cleanly for visitors? */}
+      <SiteHealthPanel />
 
       {/* About portrait */}
       <div className="mt-16 flex flex-wrap items-center gap-6 border border-ink/10 bg-paper p-6">
