@@ -65,6 +65,16 @@ const timelineOptions = [
   "Specific deadline",
 ];
 
+/** An incoming ?type= may be a discipline id ("painting") or free text, but
+ *  styleOptions hold labels ("Paintings"), so a raw id never matches an
+ *  option and the select shows blank. Resolve an id to its label; leave any
+ *  other value as-is (a fallback option below carries it). */
+function styleFromType(type: string | undefined): string {
+  if (!type) return "";
+  const match = disciplines.find((d) => d.id === type || d.label === type);
+  return match ? match.label : type;
+}
+
 function Contact() {
   const t = useT();
   const search = Route.useSearch();
@@ -79,7 +89,7 @@ function Contact() {
     fullName: "",
     email: "",
     phone: "",
-    style: search.type ?? "",
+    style: styleFromType(search.type),
     subject: search.piece
       ? t("Enquiry about “{piece}”", { piece: search.piece })
       : search.topic
@@ -102,7 +112,7 @@ function Contact() {
     if (!search.type && !search.piece) return;
     setForm((f) => ({
       ...f,
-      style: search.type ?? f.style,
+      style: styleFromType(search.type) || f.style,
       subject:
         f.subject ||
         (search.piece
@@ -337,6 +347,9 @@ function Contact() {
                     className="w-full border-b border-ink/20 bg-transparent py-2 text-ink focus:border-gold focus:outline-none"
                   >
                     <option value="">{t("Select one...")}</option>
+                    {form.style && !styleOptions.includes(form.style) && (
+                      <option value={form.style}>{t(form.style)}</option>
+                    )}
                     {styleOptions.map((s) => (
                       <option key={s} value={s}>
                         {t(s)}
