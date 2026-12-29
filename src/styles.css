@@ -1,6 +1,9 @@
 @import "tailwindcss" source(none);
 @source "../src";
 @import "tw-animate-css";
+/* Self-hosted brand fonts (served from /public/fonts), so the page makes no
+   request to Google Fonts and the first paint doesn't wait on a third party. */
+@import "./fonts.css";
 
 @custom-variant dark (&:is(.dark *));
 

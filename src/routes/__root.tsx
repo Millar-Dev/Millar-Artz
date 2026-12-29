@@ -129,16 +129,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           href: "/apple-touch-icon.png",
           sizes: "180x180",
         },
-        { rel: "preconnect", href: "https://fonts.googleapis.com" },
-        {
-          rel: "preconnect",
-          href: "https://fonts.gstatic.com",
-          crossOrigin: "anonymous",
-        },
-        {
-          rel: "stylesheet",
-          href: "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&family=Space+Grotesk:wght@700&display=swap",
-        },
+        // Brand fonts are self-hosted (see src/fonts.css) — no Google Fonts
+        // request, so the first paint never waits on a third party.
       ],
     }),
     // Loaded once here rather than per-route, since the Footer (on every
