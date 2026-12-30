@@ -17,6 +17,26 @@ Easelbook is a free-to-start studio business app for artists, made by MillerArtz
 Download Easelbook: https://www.millerartz.com/easelbook
 Kiswahili: https://www.millerartz.com/sw/easelbook
 
+## Learn Easelbook
+
+Tutorials: https://www.millerartz.com/easelbook/learn
+Kiswahili: https://www.millerartz.com/sw/easelbook/learn
+
+- Install Easelbook and create your account: https://www.millerartz.com/easelbook/learn/install-easelbook
+- Set up your studio and choose its look: https://www.millerartz.com/easelbook/learn/set-up-your-studio
+- Work without internet and keep a backup: https://www.millerartz.com/easelbook/learn/work-offline-and-back-up
+- Create your first project: https://www.millerartz.com/easelbook/learn/create-a-project
+- Find an idea with Spark: https://www.millerartz.com/easelbook/learn/find-ideas-with-spark
+- Run a mural, wall by wall: https://www.millerartz.com/easelbook/learn/run-a-mural
+- Write in your journal and find it again: https://www.millerartz.com/easelbook/learn/write-and-search-your-journal
+- Work out a price: https://www.millerartz.com/easelbook/learn/price-your-work
+- Create and send an invoice: https://www.millerartz.com/easelbook/learn/send-an-invoice
+- Record a payment: https://www.millerartz.com/easelbook/learn/record-a-payment
+- Record expenses and see your profit: https://www.millerartz.com/easelbook/learn/expenses-and-reports
+- Keep your clients in one place: https://www.millerartz.com/easelbook/learn/keep-your-clients
+- Share progress with a private link: https://www.millerartz.com/easelbook/learn/share-progress-with-a-client
+- Publish your portfolio page: https://www.millerartz.com/easelbook/learn/publish-your-portfolio
+
 ## The studio
 
 - Gallery: https://www.millerartz.com/gallery

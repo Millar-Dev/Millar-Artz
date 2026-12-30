@@ -134,6 +134,13 @@ function ToolsPage() {
 
       <section className={`${container} pb-20`}>
         <EaselbookCta />
+        <Link
+          to="/easelbook/learn"
+          className="mt-2 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-ink hover:underline"
+        >
+          {t("Easelbook tutorials")}
+          <ArrowUpRight className="size-4" />
+        </Link>
       </section>
     </Layout>
   );

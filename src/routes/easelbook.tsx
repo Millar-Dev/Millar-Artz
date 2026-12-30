@@ -1,3 +1,12 @@
+import {
+  FirstLessons,
+  tint,
+  action,
+  ink,
+  phone,
+  quietLink,
+  sectionTitle,
+} from "@/components/site/EaselbookLessons";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { createServerFn } from "@tanstack/react-start";
 import { getRequestHeader } from "@tanstack/react-start/server";
@@ -12,13 +21,11 @@ import {
   Apple,
   ArrowDown,
   Check,
-  ChevronDown,
   Download,
   Globe,
   Laptop,
   Monitor,
   Smartphone,
-  WifiOff,
 } from "lucide-react";
 import { Layout } from "@/components/site/Layout";
 import {
@@ -29,12 +36,12 @@ import {
   seoMeta,
   SITE_URL,
 } from "@/lib/seo";
-import { langOf, translator, useT } from "@/lib/i18n";
+import { langOf, translator, useLang, useT } from "@/lib/i18n";
 
 /**
  * Easelbook — the studio and business app for artists, made by MillerArtz.
  *
- * The page wears the app's own colours (ink and gold) rather than the
+ * The page wears the app's own colours (ink and violet) rather than the
  * gallery's, so it reads as the app's home on the studio site.
  *
  * Downloads: until the app is in the stores, every platform gets its build
@@ -94,30 +101,31 @@ const visitorShots = createServerFn({ method: "GET" }).handler(
 
 const ShotsContext = createContext<Shots>("tzs");
 
-/** "screens/invoice" → the file in the visitor's currency. */
+/** The Kiswahili pictures are in shillings. */
+const folderOf = (lang: string, shots: Shots) => (lang === "sw" ? "sw" : shots);
 function useShot() {
-  const set = useContext(ShotsContext);
-  return (path: string) =>
-    `${A}/${set === "usd" ? path.replace(/^(screens|showcase)\//, "$1-usd/") : path}.webp`;
+  const currency = useContext(ShotsContext);
+  const lang = useLang();
+  return (name: string) =>
+    `${A}/shots/${folderOf(lang, currency)}/${name}.webp`;
 }
-
 export const Route = createFileRoute("/easelbook")({
   loader: async () => ({ shots: await visitorShots() }),
-  head: ({ matches }) => {
+  head: ({ matches, loaderData }) => {
     const lang = langOf(matches);
     const t = translator(lang);
     const title = t(
       "Easelbook — Art Business App for Artists: Price, Invoice & Get Paid | Free Download",
     );
     const description = t(
-      "Easelbook is the studio business app for artists: price commissions and murals, send quotes and invoices, track payments, expenses and profit. Free download for Android, iPhone, Windows, Mac and the web.",
+      "Price art, manage projects and murals, send quotes and invoices, share progress privately and publish your portfolio with Easelbook. Free to start in English and Kiswahili.",
     );
     return {
       meta: [
         {
           name: "keywords",
           content: t(
-            "Easelbook, Easelbook app, download Easelbook, Easelbook download, Easel book, art business app, app for artists, studio business app, artist invoice app, invoices for artists, quotes for artists, commission pricing calculator, how to price artwork, how to price a mural, mural pricing calculator, art pricing app, artist payment tracker, artist expense tracker, art business reports, profit and loss for artists, art business management, art studio management software, art logistics, client management for artists, art portfolio app, artist community app, creative business app, freelance artist app, muralist app, painter app, art business Tanzania, Arusha, Kenya, East Africa artists, MillerArtz app, programu ya wasanii, ankara kwa wasanii",
+            "Easelbook, art pricing, mural projects, quotes, invoices, payments, studio planner, client approval, Spark, artist journal, portfolio, artist community",
           ),
         },
         { name: "application-name", content: "Easelbook" },
@@ -159,18 +167,14 @@ export const Route = createFileRoute("/easelbook")({
           description,
           downloadUrl: [FILES.android, FILES.windows, FILES.mac],
           installUrl: `${SITE_URL}/easelbook#download`,
-          featureList: appFeatureList,
-          screenshot: [
-            absoluteUrl(`${A}/easelbook-banner.jpg`),
-            ...[
-              "screens/dashboard",
-              "screens/price-artwork",
-              "screens/price-mural",
-              "screens/invoice",
-              "screens/record-payment",
-              "screens/community",
-            ].map((n) => absoluteUrl(`${A}/${n}.webp`)),
-          ],
+
+          featureList: appFeatureList.map((line) => t(line)),
+          screenshot: ["home", "invoices", ...features.map(([key]) => key)].map(
+            (key) =>
+              absoluteUrl(
+                `${A}/shots/${folderOf(lang, loaderData?.shots ?? "tzs")}/${key}.webp`,
+              ),
+          ),
           audience: {
             "@type": "Audience",
             audienceType:
@@ -217,18 +221,6 @@ export const Route = createFileRoute("/easelbook")({
             },
           ],
         }),
-        jsonLd({
-          "@context": "https://schema.org",
-          "@type": "VideoObject",
-          name: t("How to use Easelbook"),
-          description: t(
-            "Open the app, sign up, upgrade to Pro, price a job, invoice, record payments and use the Community.",
-          ),
-          thumbnailUrl: absoluteUrl(`${A}/walkthrough-poster.jpg`),
-          contentUrl: absoluteUrl(`${A}/easelbook-walkthrough.mp4`),
-          uploadDate: "2026-11-19",
-          duration: "PT1M8S",
-        }),
         jsonLd(faqGraph(faqs.map((f) => ({ q: t(f.q), a: t(f.a) })))),
       ],
     };
@@ -236,116 +228,170 @@ export const Route = createFileRoute("/easelbook")({
   component: EaselbookPage,
 });
 
-// What the app does, in the words people search with. Used in the page's
-// structured data (featureList) and in the "Who it's for" section.
-const appFeatureList = [
-  "Pricing calculator for paintings, commissions and murals",
-  "Quotes that turn into invoices with deposits and instalments",
-  "Invoices shared as PDF, on WhatsApp or by email",
-  "Payment tracking: invoiced, pending, collected and drafts",
-  "Income and expense tracking",
-  "Reports and analytics: revenue, expenses, net profit and profit margin, exported as PDF",
-  "Prices in Tanzanian shillings and other currencies",
-  "Projects and client records",
-  "Public artist portfolio page",
-  "Artist community for feedback and sharing work",
+const features: [
+  id: string,
+  title: string,
+  line: string,
+  group: keyof typeof tint,
+][] = [
+  [
+    "price",
+    "Know what to charge",
+    "Count your time, materials and profit, then save a quote.",
+    "start",
+  ],
+  [
+    "invoice",
+    "Get paid",
+    "Turn a quote into an invoice and track deposits, instalments and the balance.",
+    "money",
+  ],
+  [
+    "mural",
+    "Run projects and murals",
+    "Keep photos and progress together for each project, right down to each wall.",
+    "create",
+  ],
+  [
+    "client-link",
+    "Keep clients informed",
+    "Send a private link so your client can see progress and approve the work without an account.",
+    "clients",
+  ],
+  [
+    "spark",
+    "Find ideas and keep them",
+    "Explore ideas with Spark, write in your journal and search your notes.",
+    "create",
+  ],
+  [
+    "portfolio",
+    "Show your work",
+    "Keep finished works in the Collection, publish your portfolio and share with the community.",
+    "start",
+  ],
+];
+const extras = [
+  "Planner with likely dates and a calendar",
+  "Materials in stock",
+  "Expenses and reports",
+  "Receipts and delivery notes",
+  "Several currencies",
+  "Light and dark modes",
+  "Larger text",
   "English and Kiswahili",
-  "Sign in with email or Google",
+  "Works offline",
+  "Backup and Recently deleted",
 ];
-
-const showcase = [
-  { img: "dashboard", alt: "Your whole studio at a glance" },
-  { img: "price-artwork", alt: "Know what your art is worth" },
-  { img: "price-mural", alt: "Price murals wall by wall" },
-  { img: "price-mural-team", alt: "Pay yourself and your team" },
-  { img: "invoice", alt: "Get paid in stages" },
-  { img: "record-payment", alt: "Record a payment in seconds" },
-  { img: "customers", alt: "Every client, remembered" },
-  { img: "portfolio", alt: "A portfolio that finds you clients" },
-  { img: "community", alt: "Meet artists everywhere" },
-  { img: "pro", alt: "Become a Founding Artist" },
-  { img: "pro-pay", alt: "Pay your way with Lipa Namba" },
-  { img: "sign-up", alt: "Start free in under a minute" },
+const appFeatureList = [...features.map(([, , line]) => line), ...extras];
+const looks = [
+  [
+    "studio",
+    "Easelbook Studio",
+    "Free",
+    "Your artwork first, the money close by",
+  ],
+  ["spectrum", "Creative Spectrum", "Free", "Every thing on its own colour"],
+  ["minimal", "Studio Minimal", "Free", "Quiet and clear, with short rows"],
+  ["modern", "Modern Professional", "Pro", "Figures first, for a busy studio"],
+  ["gallery", "Gallery Luxe", "Pro", "Like your work on a gallery wall"],
+  ["soft", "Soft Contemporary", "Pro", "Your week first, gently"],
 ];
-
-const features = [
-  {
-    img: "screens/price-artwork",
-    title: "Price any job",
-    body: "Paintings by size and hours, murals by walls, days, team rates and materials. See your cost, margin and the price to quote.",
-  },
-  {
-    img: "screens/invoice",
-    title: "Quotes and invoices",
-    body: "Turn a saved quote into an invoice with instalments. Share it as a PDF, on WhatsApp or by email.",
-  },
-  {
-    img: "screens/record-payment",
-    title: "Track every payment",
-    body: "Record deposits as they come in. Easelbook shows what is still due and keeps withholding tax separate from cash.",
-  },
-  {
-    img: "screens/dashboard",
-    title: "Know your numbers",
-    body: "What you were paid this month, what you're still owed and what's due next — plus Reports and Analytics with profit and margin, ready to export as a PDF.",
-  },
-  {
-    img: "screens/community",
-    title: "Artist community",
-    body: "Share progress, ask other artists for feedback, and find questions that still need an answer.",
-  },
-  {
-    img: "screens/customers",
-    title: "Clients and portfolio",
-    body: "Keep every client in one place and build a public portfolio page you can send to anyone.",
-  },
-];
-
-const steps = [
-  {
-    img: "showcase/sign-up",
-    title: "Open Easelbook",
-    body: "Install it from the download section below, then tap the Easelbook icon. On a computer you can also open it in your browser.",
-  },
-  {
-    img: "screens/sign-up",
-    title: "Create your studio",
-    body: "Tap Sign up with Google, or enter your name, email and a password and type the confirmation code sent to your email.",
-  },
-  {
-    img: "screens/dashboard",
-    title: "Find your way around",
-    body: "The bottom bar takes you Home, to the Community, Projects, Invoices and More. The pink + button adds anything new.",
-  },
-  {
-    img: "screens/price-artwork",
-    title: "Price a job",
-    body: "Tap Price a Piece. Choose Artwork or Mural, fill in the job, and save the price as a quote for your client.",
-  },
-  {
-    img: "screens/invoice",
-    title: "Invoice the client",
-    body: "Open the quote and convert it to an invoice. Set the deposit and instalments, then share it.",
-  },
-  {
-    img: "screens/record-payment",
-    title: "Record payments",
-    body: "When money arrives, tap Record payment. The balance updates everywhere, and the invoice is marked paid when it is settled.",
-  },
-  {
-    img: "screens/community",
-    title: "Join the Community",
-    body: "Tap Ask for feedback to post a question with a photo, or share progress and finished work.",
-  },
-];
-
-// Launch offer (keep in step with the app, migration 041): every Pro feature
-// free until the end of 1 February 2027; artists who join before then pay
-// half afterwards, for good.
+const band = "mx-auto max-w-6xl px-5 py-16 md:py-24";
+function Looks() {
+  const t = useT();
+  const [selected, select] = useState(1);
+  const [dark, setDark] = useState(false);
+  const [key, name, , line] = looks[selected];
+  const mode = dark ? "Dark" : "Light";
+  return (
+    <section className="bg-[#131318]">
+      <div className={band + " grid items-center gap-10 md:grid-cols-2"}>
+        <div>
+          <h2 className={sectionTitle} id="looks">
+            {t("Explore six new looks")}
+          </h2>
+          <p className="mt-4 text-[#c7c5d4]">
+            {t(
+              "Each look has two or more Home layouts, and four earlier looks are still there.",
+            )}
+          </p>
+          <fieldset
+            aria-labelledby="looks"
+            className="my-6 grid min-w-0 grid-cols-2 gap-2 md:grid-cols-1 md:gap-1"
+          >
+            {looks.map(([id, label, plan], i) => (
+              <label
+                key={id}
+                className={`flex min-h-14 cursor-pointer items-center gap-3 rounded-2xl px-3 py-2 leading-tight has-[:focus-visible]:outline-2 md:min-h-12 ${selected === i ? "bg-[#352c4e] text-white ring-2 ring-[#af93fb] md:ring-0" : "bg-white/5 hover:bg-white/10 md:bg-transparent"}`}
+              >
+                <input
+                  className="peer sr-only"
+                  type="radio"
+                  name="look"
+                  checked={selected === i}
+                  onChange={() => select(i)}
+                />
+                <span className="hidden size-4 shrink-0 rounded-full border border-[#af93fb] peer-checked:border-4 peer-checked:bg-white md:block" />
+                <span className="grid grow md:flex md:items-center">
+                  <strong>{label}</strong>
+                  <span className="text-sm text-[#cfbeff] md:ml-auto">
+                    {t(plan)}
+                  </span>
+                </span>
+              </label>
+            ))}
+          </fieldset>
+          <button
+            type="button"
+            role="switch"
+            aria-label={t("Dark")}
+            aria-checked={dark}
+            onClick={() => setDark(!dark)}
+            className="flex min-h-12 items-center gap-3 font-semibold"
+          >
+            {t("Light")}
+            <span className="flex w-12 rounded-full bg-[#af93fb] p-1">
+              <span
+                className={`size-5 rounded-full bg-[#140e20] motion-safe:transition-transform ${dark ? "translate-x-5" : ""}`}
+              />
+            </span>
+            {t("Dark")}
+          </button>
+        </div>
+        <figure className="text-center">
+          <img
+            key={key + mode}
+            src={`${A}/looks/${key}-${mode.toLowerCase()}.webp`}
+            width={780}
+            height={1688}
+            loading="lazy"
+            decoding="async"
+            className={
+              phone + " mx-auto motion-safe:animate-[fade-in_220ms_ease-out]"
+            }
+            alt={name + " · " + t(mode)}
+          />
+          <figcaption aria-live="polite" className="mt-5 grid text-[#d5c9fa]">
+            {looks.map(([id, , , caption]) => (
+              <span
+                key={id}
+                aria-hidden={caption !== line}
+                className={`col-start-1 row-start-1 ${caption === line ? "" : "invisible"}`}
+              >
+                {t(caption)}
+              </span>
+            ))}
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+  );
+}
 const LAUNCH_OPEN = Date.now() <= Date.parse("2027-02-01T23:59:59+03:00");
 
 const proSteps = [
-  "Open the menu and tap Pro.",
+  "Tap More and choose Pro.",
   "Choose Monthly or Yearly. Founding artists (joined before 1 February 2027) pay TZS 10,000 a month or 100,000 a year; everyone else TZS 20,000 or 200,000.",
   "Pay to Equity Lipa Namba 80025069 (MILLER S. K.) from M-Pesa, Mixx by Yas, Airtel Money, HaloPesa or your bank app.",
   "Type the transaction reference from your payment SMS and tap I've paid. Pro turns on once the payment is checked — usually within a few hours.",
@@ -358,9 +404,11 @@ const plans = [
     note: "For every artist",
     items: [
       "Pricing calculator for paintings and murals",
-      "Clients, income and expenses",
+      "Clients, income, expenses and reports",
       "Up to 10 projects",
-      "Up to 10 community posts and comments",
+      "Spark ideas, journal, planner and goals",
+      "The artist community",
+      "Five looks, light and dark",
     ],
   },
   {
@@ -369,16 +417,22 @@ const plans = [
     note: "per month · or TZS 200,000 per year · founding artists pay half",
     items: [
       "Everything in Free",
-      "Invoices and mural quotes",
+      "Invoices, payments and mural quotes",
       "Email invoices and reminders",
       "Public portfolio page",
       "Unlimited projects",
-      "Unlimited community",
+      "Likely finish dates in the planner",
+      "All ten looks",
     ],
   },
 ];
 
 const faqs = [
+  { q: "Can my client see the progress?", a: features[3][2] },
+  {
+    q: "Can I change how it looks?",
+    a: "Yes. Choose a look, switch between light and dark and pick a Home layout.",
+  },
   {
     q: "What is Easelbook?",
     a: "Easelbook is a studio business app for artists, made by MillerArtz in Arusha, Tanzania. It keeps the business side of art in one place: pricing a job, quotes, invoices, payments, expenses, clients, projects and reports.",
@@ -393,11 +447,11 @@ const faqs = [
   },
   {
     q: "Can I send invoices and track payments?",
-    a: "Yes. Turn a quote into an invoice with a deposit and instalments, share it as a PDF, on WhatsApp or by email, and record each payment as it arrives. Your invoices are sorted into invoiced, pending, collected and drafts, for artworks and murals separately.",
+    a: "Yes. Write an invoice or turn a quote into one, share it as a PDF, on WhatsApp or by email, and record each payment as it arrives: a deposit, an instalment or the balance. Easelbook shows what is paid, what is late and what is still owed.",
   },
   {
     q: "Does Easelbook show my profit?",
-    a: "Yes. Reports and Analytics shows revenue invoiced, total expenses, net profit and profit margin, with Financial, Sales, Profitability and Operations views and a Year in art summary. You can export the report as a PDF.",
+    a: "Yes. Reports show what you invoiced, what you spent, your profit and your profit margin for a month, a year or any dates you choose. Tap a figure to see what it is made of, and export the report as a PDF.",
   },
   {
     q: "Is Easelbook only for painters?",
@@ -405,7 +459,7 @@ const faqs = [
   },
   {
     q: "Is Easelbook free?",
-    a: "Right now, completely: every Pro feature is free for everyone until 1 February 2027, and everyone who joins before then keeps Pro at half price for good - TZS 10,000 a month. After the launch the free plan stays free: it covers pricing, clients, income and expenses, up to 10 projects and up to 10 community posts and comments. Pro adds invoices, mural quotes, email, a portfolio page and unlimited projects and community.",
+    a: "Right now, completely: every Pro feature is free for everyone until 1 February 2027, and everyone who joins before then keeps Pro at half price for good - TZS 10,000 a month. After the launch the free plan stays free: it covers pricing, clients, income, expenses and reports, up to 10 projects, Spark, the planner and the community. Pro adds invoices and payments, mural quotes, email, a public portfolio page, unlimited projects and every look.",
   },
   {
     q: "Does it work without internet?",
@@ -413,7 +467,7 @@ const faqs = [
   },
   {
     q: "When will it be on Google Play and the App Store?",
-    a: "Easelbook is on its way to Google Play. Until then, Android users can install it directly from this page, and iPhone users can add it to their home screen from Safari. This page will link to the stores as soon as they are live.",
+    a: "There is no confirmed date. Install directly on Android or add Easelbook from Safari on iPhone.",
   },
   {
     q: "Is it safe to install the Android file?",
@@ -434,30 +488,6 @@ const faqs = [
 ];
 
 /* ── Small pieces ────────────────────────────────────────────────────────── */
-
-function Phone({
-  img,
-  alt,
-  className = "",
-}: {
-  img: string;
-  alt: string;
-  className?: string;
-}) {
-  const shot = useShot();
-  return (
-    <div className={`bg-black p-2 ${className}`}>
-      <img
-        src={shot(img)}
-        alt={alt}
-        width={720}
-        height={1280}
-        loading="lazy"
-        className="block w-full"
-      />
-    </div>
-  );
-}
 
 function Eyebrow({ children }: { children: ReactNode }) {
   return (
@@ -580,30 +610,28 @@ function useOptions(): Option[] {
 
 function OptionCard({ o, primary }: { o: Option; primary: boolean }) {
   const t = useT();
-  const [open, setOpen] = useState(primary);
-  useEffect(() => setOpen(primary), [primary]);
   return (
     <div
-      className={`border p-5 transition ${
+      className={`rounded-3xl border p-5 transition ${
         primary
           ? "border-[#af93fb] bg-[#af93fb]/10"
           : "border-white/10 bg-white/[0.03]"
       }`}
     >
       <div className="flex items-start gap-4">
-        <span className="grid h-12 w-12 shrink-0 place-items-center bg-white/[0.06] text-[#af93fb]">
+        <span className="grid rounded-full h-12 w-12 shrink-0 place-items-center bg-white/[0.06] text-[#af93fb]">
           {o.icon}
         </span>
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-2">
             <h3 className="font-display text-lg text-white">{o.name}</h3>
             {primary && (
-              <span className="bg-[#af93fb] px-2 py-0.5 text-sm font-medium text-[#140e20]">
+              <span className="rounded-full bg-[#af93fb] px-2 py-0.5 text-sm font-medium text-[#140e20]">
                 {t("Your device")}
               </span>
             )}
           </div>
-          <p className="mt-0.5 text-sm text-[#e9e6f5]/60">{o.detail}</p>
+          <p className="mt-0.5 text-sm text-[#e9e6f5]/80">{o.detail}</p>
         </div>
       </div>
       <a
@@ -611,7 +639,7 @@ function OptionCard({ o, primary }: { o: Option; primary: boolean }) {
         {...(o.download
           ? { download: "" }
           : { target: "_blank", rel: "noopener" })}
-        className={`mt-4 flex items-center justify-center gap-2 px-4 py-3 text-sm font-semibold transition ${
+        className={`mt-4 flex rounded-full items-center justify-center gap-2 px-4 py-3 text-sm font-semibold transition ${
           primary
             ? "bg-[#af93fb] text-[#140e20] hover:bg-[#c4b1fc]"
             : "bg-white/10 text-white hover:bg-white/15"
@@ -620,54 +648,25 @@ function OptionCard({ o, primary }: { o: Option; primary: boolean }) {
         <Download className="h-4 w-4" />
         {o.cta}
       </a>
-      <button
-        type="button"
-        onClick={() => setOpen((v) => !v)}
-        className="mt-3 flex w-full items-center justify-between text-left text-xs font-semibold text-[#e9e6f5]/60 hover:text-[#e9e6f5]"
-        aria-expanded={open}
-      >
-        {t("How to install")}
-        <ChevronDown
-          className={`h-4 w-4 transition ${open ? "rotate-180" : ""}`}
-        />
-      </button>
-      {open && (
+
+      <details open={primary}>
+        <summary className="mt-3 cursor-pointer py-3 text-sm font-semibold marker:text-[#af93fb]">
+          {t("How to install")}
+        </summary>
         <ol className="mt-3 space-y-2 text-sm text-[#e9e6f5]/80">
           {o.steps.map((s, i) => (
             <li key={s} className="flex gap-3">
-              <span className="grid h-5 w-5 shrink-0 place-items-center bg-white/10 text-sm font-medium text-[#af93fb]">
+              <span className="grid rounded-full h-5 w-5 shrink-0 place-items-center bg-white/10 text-sm font-medium text-[#af93fb]">
                 {i + 1}
               </span>
               <span>{s}</span>
             </li>
           ))}
         </ol>
-      )}
+      </details>
     </div>
   );
 }
-
-function Faq({ q, a }: { q: string; a: string }) {
-  const [open, setOpen] = useState(false);
-  return (
-    <div className="border-b border-white/10">
-      <button
-        type="button"
-        onClick={() => setOpen((v) => !v)}
-        aria-expanded={open}
-        className="flex w-full items-center justify-between gap-4 py-5 text-left font-display text-lg text-white"
-      >
-        {q}
-        <ChevronDown
-          className={`h-5 w-5 shrink-0 text-[#af93fb] transition ${open ? "rotate-180" : ""}`}
-        />
-      </button>
-      {open && <p className="-mt-1 pb-5 text-[#e9e6f5]/75">{a}</p>}
-    </div>
-  );
-}
-
-/* ── Page ────────────────────────────────────────────────────────────────── */
 
 function EaselbookPage() {
   const { shots: fromServer } = Route.useLoaderData();
@@ -701,252 +700,140 @@ function EaselbookBody() {
 
   return (
     <Layout>
-      <div className="bg-[#0d0d12] text-[#e9e6f5]">
-        {/* Hero */}
-        <section className="relative overflow-hidden">
-          <div className="pointer-events-none absolute -right-40 top-0 h-[640px] w-[640px] bg-[radial-gradient(circle,rgba(175,147,251,.22),transparent_65%)]" />
-          <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-6 pb-16 pt-14 md:grid-cols-[1.1fr_.9fr] md:pb-24 md:pt-20">
-            <div>
-              <div className="flex items-center gap-3">
-                <img
-                  src={`${A}/icon.svg`}
-                  alt=""
-                  width={56}
-                  height={56}
-                  className="h-14 w-14"
-                />
-                <Eyebrow>{t("The studio business app for artists")}</Eyebrow>
-              </div>
-              <h1 className="mt-7 font-display text-5xl leading-[1.02] text-white md:text-7xl">
-                Easelbook
-                <span className="sr-only">
-                  {" "}
-                  — {t("download the art business app")}
-                </span>
-              </h1>
-              <p className="mt-5 max-w-xl text-xl text-[#e9e6f5]/80 md:text-2xl">
-                {t(
-                  "Price commissions, track payments, and build your art portfolio.",
-                )}
-              </p>
-              <p className="mt-4 max-w-xl text-[#e9e6f5]/60">
-                {t(
-                  "The studio and business app made by an artist, for artists — in English and Kiswahili, priced in shillings, and free to start.",
-                )}
-              </p>
-              <div className="mt-8 flex flex-wrap gap-3">
-                <a
-                  href={mine.href}
-                  {...(mine.download
-                    ? { download: "" }
-                    : { target: "_blank", rel: "noopener" })}
-                  className="inline-flex items-center gap-2 bg-[#af93fb] px-6 py-3.5 font-semibold text-[#140e20] transition hover:bg-[#c4b1fc]"
-                >
-                  <Download className="h-5 w-5" />
-                  {mine.cta}
-                </a>
-                <a
-                  href="#download"
-                  className="inline-flex items-center gap-2 border border-white/15 px-6 py-3.5 font-semibold text-white transition hover:bg-white/5"
-                >
-                  {t("Other devices")}
-                  <ArrowDown className="h-4 w-4" />
-                </a>
-              </div>
-              <p className="mt-5 text-sm text-[#e9e6f5]/50">
-                {STORES.play
-                  ? t("Available on Google Play.")
-                  : t(
-                      "Coming soon to Google Play and the App Store — install it directly in the meantime.",
-                    )}
-              </p>
-            </div>
-            <div className="relative mx-auto w-full max-w-[300px] md:max-w-[340px]">
-              <Phone
-                img="screens/dashboard"
-                alt={t("Easelbook home screen")}
-                className="relative z-10 rotate-[-3deg]"
+      <div className={ink}>
+        <section className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-10 md:grid-cols-2 md:py-16">
+          <div>
+            <div className="flex items-center gap-3">
+              <img
+                src={`${A}/icon.svg`}
+                alt=""
+                width={56}
+                height={56}
+                className="h-14 w-14"
               />
-              <Phone
-                img="screens/price-mural"
-                alt={t("Pricing a mural in Easelbook")}
-                className="absolute -right-24 top-16 hidden w-[78%] rotate-[6deg] opacity-80 lg:block"
-              />
+              <Eyebrow>{t("The studio business app for artists")}</Eyebrow>
             </div>
+            <h1 className="mt-7 font-display text-5xl leading-[1.02] text-white md:text-7xl">
+              Easelbook
+              <span className="sr-only">
+                {" "}
+                — {t("download the art business app")}
+              </span>
+            </h1>
+            <p className="mt-5 max-w-xl text-xl text-[#e9e6f5]/80 md:text-2xl">
+              {t(
+                "Price commissions, track payments, and build your art portfolio.",
+              )}
+            </p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <a
+                href={mine.href}
+                {...(mine.download
+                  ? { download: "" }
+                  : { target: "_blank", rel: "noopener" })}
+                className="inline-flex rounded-full items-center gap-2 bg-[#af93fb] px-6 py-3.5 font-semibold text-[#140e20] transition hover:bg-[#c4b1fc]"
+              >
+                <Download className="h-5 w-5" />
+                {mine.cta}
+              </a>
+
+              <Link className={quietLink + " px-2"} to="/easelbook/learn">
+                {t("See the tutorials")}
+              </Link>
+            </div>
+            <a href="#download" className={quietLink + " mt-2 gap-2 text-sm"}>
+              {t("Other devices")}
+              <ArrowDown size={16} />
+            </a>
+          </div>
+          <div className="relative mx-auto w-full max-w-[390px]">
+            <img
+              className={
+                phone +
+                " absolute right-3 top-10 hidden w-[52%] rotate-6 md:block"
+              }
+              src={shot("invoices")}
+              alt={t("Invoices")}
+              width={780}
+              height={1688}
+              loading="lazy"
+              decoding="async"
+            />
+            <img
+              className={
+                phone + " relative mx-auto md:ml-4 md:w-[62%] md:-rotate-3"
+              }
+              src={shot("home")}
+              alt={t("Easelbook home screen")}
+              width={780}
+              height={1688}
+              loading="lazy"
+              decoding="async"
+            />
           </div>
         </section>
-
-        {/* A look inside: the app's own showcase images, so the screens are
-            familiar once it's installed. */}
-        <section
-          className="border-t border-white/15 py-14 md:py-20"
-          aria-label={t("A look inside Easelbook")}
-        >
-          <div className="mx-auto max-w-6xl px-6">
-            <Eyebrow>{t("A look inside")}</Eyebrow>
-            <h2 className="mt-4 font-display text-3xl text-white md:text-5xl">
-              {t("What you'll see when you open it")}
-            </h2>
-          </div>
-          <ul className="mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto px-6 pb-4 [scrollbar-width:thin] md:gap-6 lg:px-[max(1.5rem,calc((100vw_-_72rem)/2_+_1.5rem))]">
-            {showcase.map((n) => (
-              <li
-                key={n.img}
-                className="w-[62vw] max-w-[260px] shrink-0 snap-start"
+        <Looks />
+        <section id="what-is-easelbook" className={band + " scroll-mt-24"}>
+          <h2 className={sectionTitle}>{t("What is Easelbook?")}</h2>
+          <p className="my-6 max-w-2xl text-lg text-[#c7c5d4]">
+            {t(
+              "The studio and business app made by an artist, for artists — in English and Kiswahili, priced in shillings, and free to start.",
+            )}
+          </p>
+          <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+            {features.map(([id, title, line, group]) => (
+              <article
+                className="flex flex-col overflow-hidden rounded-3xl bg-[#191921]"
+                key={id}
               >
-                <img
-                  src={shot(`showcase/${n.img}`)}
-                  alt={t(n.alt)}
-                  width={720}
-                  height={1280}
-                  loading="lazy"
-                  className="w-full rounded-3xl"
-                />
+                <div
+                  className={`${tint[group].ground} flex h-72 justify-center overflow-hidden pt-7 md:h-80`}
+                >
+                  <div className="h-full w-56 overflow-hidden rounded-t-[1.7rem] border-[6px] border-b-0 border-[#0d0d12] bg-[#0d0d12] shadow-2xl">
+                    <img
+                      className="h-auto w-full"
+                      src={shot(id)}
+                      alt={"Easelbook · " + t(title)}
+                      width={780}
+                      height={1688}
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </div>
+                </div>
+                <div className="p-6">
+                  <h3 className="font-display text-2xl text-white">
+                    {t(title)}
+                  </h3>
+                  <p className="mt-2 leading-relaxed text-[#c7c5d4]">
+                    {t(line)}
+                  </p>
+                </div>
+              </article>
+            ))}
+          </div>
+          <h3 className="mb-5 mt-12 font-display text-2xl">
+            {t("Also inside")}
+          </h3>
+          <ul className="grid gap-3 sm:grid-cols-2">
+            {extras.map((item) => (
+              <li key={item} className="flex gap-3">
+                <Check className="size-5 shrink-0 text-[#af93fb]" />
+                {t(item)}
               </li>
             ))}
           </ul>
         </section>
-
-        {/* Who it's for — plain words for people searching for an art business app */}
         <section
-          className="border-t border-white/15 py-16 md:py-20"
-          id="what-is-easelbook"
-        >
-          <div className="mx-auto grid max-w-6xl gap-10 px-6 md:grid-cols-[.9fr_1.1fr] md:gap-16">
-            <div>
-              <Eyebrow>{t("The art business app")}</Eyebrow>
-              <h2 className="mt-4 font-display text-3xl text-white md:text-5xl">
-                {t("Projects, quotes, invoices and money — in one place.")}
-              </h2>
-              <p className="mt-5 text-[#e9e6f5]/75">
-                {t(
-                  "Easelbook handles the business and logistics of being an artist: what to charge, what the client owes, what you spent and what you kept. It is for painters, muralists and every artist who sells their work — and for the people who manage a studio's money.",
-                )}
-              </p>
-              <img
-                src={`${A}/easelbook-banner.webp`}
-                alt={t(
-                  "Easelbook — the studio business app for artists. Projects, quotes, invoices and money in one place.",
-                )}
-                width={1024}
-                height={500}
-                loading="lazy"
-                className="mt-8 w-full rounded-2xl"
-              />
-            </div>
-            <ul className="grid content-start gap-3 sm:grid-cols-2">
-              {appFeatureList.map((f) => (
-                <li
-                  key={f}
-                  className="flex gap-3 border border-white/10 bg-white/[0.03] p-4 text-sm text-[#e9e6f5]/85"
-                >
-                  <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#af93fb]" />
-                  {t(f)}
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
-
-        {/* Video */}
-        <section
-          className="border-y border-white/15 bg-[#131318] py-16 md:py-24"
           id="video"
+          className={band + " scroll-mt-24 border-t border-white/15"}
         >
-          <div className="mx-auto max-w-5xl px-6 text-center">
-            <Eyebrow>{t("Watch")}</Eyebrow>
-            <h2 className="mt-4 font-display text-3xl text-white md:text-5xl">
-              {t("Easelbook in one minute")}
-            </h2>
-            <p className="mx-auto mt-4 max-w-2xl text-[#e9e6f5]/70">
-              {t(
-                "How to open the app, sign up, upgrade to Pro, price a job, send an invoice, record payments and use the Community.",
-              )}
-            </p>
-            <div className="mt-10 overflow-hidden">
-              <video
-                controls
-                playsInline
-                preload="metadata"
-                poster={`${A}/walkthrough-poster.jpg`}
-                className="block aspect-video w-full bg-black"
-              >
-                <source
-                  src={`${A}/easelbook-walkthrough.mp4`}
-                  type="video/mp4"
-                />
-              </video>
-            </div>
-          </div>
+          <h2 className={sectionTitle}>{t("Learn it in minutes")}</h2>
+          <FirstLessons />
+          <Link className={action} to="/easelbook/learn">
+            {t("All tutorials")}
+          </Link>
         </section>
-
-        {/* Features */}
-        <section className="py-16 md:py-24">
-          <div className="mx-auto max-w-6xl px-6">
-            <Eyebrow>{t("What it does")}</Eyebrow>
-            <h2 className="mt-4 max-w-2xl font-display text-3xl text-white md:text-5xl">
-              {t("Everything between the brush and the bank.")}
-            </h2>
-            <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {features.map((f) => (
-                <article
-                  key={f.title}
-                  className="overflow-hidden border border-white/10 bg-white/[0.03]"
-                >
-                  <div className="h-56 overflow-hidden bg-gradient-to-b from-[#1d1a2b] to-[#0d0d12] px-10 pt-6">
-                    <img
-                      src={shot(f.img)}
-                      alt={t(f.title)}
-                      loading="lazy"
-                      width={720}
-                      height={1280}
-                      className="w-full rounded-t-2xl"
-                    />
-                  </div>
-                  <div className="p-6">
-                    <h3 className="font-display text-xl text-white">
-                      {t(f.title)}
-                    </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-[#e9e6f5]/70">
-                      {t(f.body)}
-                    </p>
-                  </div>
-                </article>
-              ))}
-            </div>
-            <p className="mt-8 text-sm text-[#e9e6f5]/70">
-              {t("Want to try the numbers first?")}{" "}
-              <Link
-                to="/tools/commission-price-calculator"
-                className="text-[#af93fb] underline underline-offset-4"
-              >
-                {t("Commission price calculator")}
-              </Link>
-              {" · "}
-              <Link
-                to="/tools/mural-price-calculator"
-                className="text-[#af93fb] underline underline-offset-4"
-              >
-                {t("Mural price calculator")}
-              </Link>
-              {" · "}
-              <Link
-                to="/tools"
-                hash="guides"
-                className="text-[#af93fb] underline underline-offset-4"
-              >
-                {t("Guides")}
-              </Link>
-            </p>
-            <p className="mt-8 flex items-center gap-2 text-sm text-[#e9e6f5]/60">
-              <WifiOff className="h-4 w-4 text-[#af93fb]" />
-              {t(
-                "Works offline for viewing and notes; payments and email need internet.",
-              )}
-            </p>
-          </div>
-        </section>
-
         {/* Download */}
         <section
           id="download"
@@ -970,39 +857,6 @@ function EaselbookBody() {
           </div>
         </section>
 
-        {/* How to use */}
-        <section className="py-16 md:py-24">
-          <div className="mx-auto max-w-6xl px-6">
-            <Eyebrow>{t("How to use it")}</Eyebrow>
-            <h2 className="mt-4 font-display text-3xl text-white md:text-5xl">
-              {t("From first tap to first payment")}
-            </h2>
-            <ol className="mt-14 space-y-16 md:space-y-24">
-              {steps.map((s, i) => (
-                <li
-                  key={s.title}
-                  className={`grid items-center gap-8 md:grid-cols-2 md:gap-16 ${i % 2 ? "md:[&>div:first-child]:order-2" : ""}`}
-                >
-                  <div className="mx-auto w-full max-w-[250px]">
-                    <Phone img={s.img} alt={t(s.title)} />
-                  </div>
-                  <div>
-                    <span className="font-display text-6xl text-[#af93fb]/30">
-                      {String(i + 1).padStart(2, "0")}
-                    </span>
-                    <h3 className="mt-2 font-display text-2xl text-white md:text-3xl">
-                      {t(s.title)}
-                    </h3>
-                    <p className="mt-3 max-w-md text-lg text-[#e9e6f5]/75">
-                      {t(s.body)}
-                    </p>
-                  </div>
-                </li>
-              ))}
-            </ol>
-          </div>
-        </section>
-
         {/* Plans and upgrading */}
         <section
           className="border-y border-white/15 bg-[#131318] py-16 md:py-24"
@@ -1014,7 +868,7 @@ function EaselbookBody() {
               {t("Free to start. Pro when you're ready.")}
             </h2>
             {LAUNCH_OPEN && (
-              <div className="mt-8 border border-[#af93fb] bg-[#af93fb]/10 p-6">
+              <div className="mt-8 rounded-3xl border border-[#af93fb] bg-[#af93fb]/10 p-6">
                 <p className="font-display text-xl text-white md:text-2xl">
                   {t(
                     "Launch offer: every Pro feature is free until 1 February 2027.",
@@ -1031,7 +885,7 @@ function EaselbookBody() {
               {plans.map((p) => (
                 <div
                   key={p.name}
-                  className={`border p-7 ${p.name === "Pro" ? "border-[#af93fb] bg-[#af93fb]/[0.07]" : "border-white/10 bg-white/[0.03]"}`}
+                  className={`rounded-3xl border p-7 ${p.name === "Pro" ? "border-[#af93fb] bg-[#af93fb]/[0.07]" : "border-white/10 bg-white/[0.03]"}`}
                 >
                   <h3 className="font-display text-2xl text-white">
                     {t(p.name)}
@@ -1039,7 +893,7 @@ function EaselbookBody() {
                   <p className="mt-3 font-display text-4xl text-[#af93fb]">
                     {p.price}
                   </p>
-                  <p className="mt-1 text-sm text-[#e9e6f5]/60">{t(p.note)}</p>
+                  <p className="mt-1 text-sm text-[#e9e6f5]/80">{t(p.note)}</p>
                   <ul className="mt-6 space-y-3">
                     {p.items.map((it) => (
                       <li key={it} className="flex gap-3 text-[#e9e6f5]/85">
@@ -1051,7 +905,7 @@ function EaselbookBody() {
                 </div>
               ))}
             </div>
-            <div className="mt-12 grid items-center gap-10 md:grid-cols-[1fr_260px]">
+            <div className="mt-12 max-w-3xl">
               <div>
                 <h3 className="font-display text-2xl text-white">
                   {t("How to upgrade to Pro")}
@@ -1066,19 +920,13 @@ function EaselbookBody() {
                 <ol className="mt-5 space-y-4">
                   {proSteps.map((s, i) => (
                     <li key={s} className="flex gap-4 text-[#e9e6f5]/85">
-                      <span className="grid h-8 w-8 shrink-0 place-items-center bg-[#af93fb] font-medium text-[#140e20]">
+                      <span className="grid rounded-full h-8 w-8 shrink-0 place-items-center bg-[#af93fb] font-medium text-[#140e20]">
                         {i + 1}
                       </span>
                       <span className="pt-1">{t(s)}</span>
                     </li>
                   ))}
                 </ol>
-              </div>
-              <div className="mx-auto w-full max-w-[240px]">
-                <Phone
-                  img="screens/pro-pay"
-                  alt={t("Paying for Easelbook Pro")}
-                />
               </div>
             </div>
           </div>
@@ -1093,7 +941,14 @@ function EaselbookBody() {
             </h2>
             <div className="mt-8 border-t border-white/10">
               {faqs.map((f) => (
-                <Faq key={f.q} q={t(f.q)} a={t(f.a)} />
+                <details key={f.q} className="border-b border-white/15">
+                  <summary className="cursor-pointer py-5 font-display text-lg text-white marker:text-[#af93fb]">
+                    {t(f.q)}
+                  </summary>
+                  <p className="pb-5 leading-relaxed text-[#c7c5d4]">
+                    {t(f.a)}
+                  </p>
+                </details>
               ))}
             </div>
           </div>
@@ -1102,7 +957,7 @@ function EaselbookBody() {
         {/* Closing call */}
         <section className="pb-20">
           <div className="mx-auto max-w-4xl px-6">
-            <div className="bg-gradient-to-br from-[#1d1a2b] to-[#0d0d12] p-10 text-center md:p-14">
+            <div className="rounded-3xl bg-[#191921] p-6 text-center md:p-14">
               <img
                 src={`${A}/icon.svg`}
                 alt=""
@@ -1121,7 +976,7 @@ function EaselbookBody() {
                 {...(mine.download
                   ? { download: "" }
                   : { target: "_blank", rel: "noopener" })}
-                className="mt-8 inline-flex items-center gap-2 bg-[#af93fb] px-7 py-3.5 font-semibold text-[#140e20] transition hover:bg-[#c4b1fc]"
+                className="mt-8 inline-flex rounded-full items-center gap-2 bg-[#af93fb] px-7 py-3.5 font-semibold text-[#140e20] transition hover:bg-[#c4b1fc]"
               >
                 <Download className="h-5 w-5" />
                 {mine.cta}

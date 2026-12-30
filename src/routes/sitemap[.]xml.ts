@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { tutorialPath, tutorials } from "@/lib/data/tutorials";
 import { guidePath, guides } from "@/lib/data/guides";
 import type {} from "@tanstack/react-start";
 import { disciplines } from "@/lib/gallery-data";
@@ -91,6 +92,12 @@ export const Route = createFileRoute("/sitemap.xml")({
           { path: "/contact", changefreq: "monthly", priority: "0.7" },
           { path: "/faq", changefreq: "monthly", priority: "0.6" },
           { path: "/easelbook", changefreq: "weekly", priority: "0.9" },
+          { path: "/easelbook/learn", changefreq: "weekly", priority: "0.8" },
+          ...tutorials.map(({ slug }) => ({
+            path: tutorialPath(slug),
+            changefreq: "monthly" as const,
+            priority: "0.7",
+          })),
           { path: "/tools", changefreq: "monthly", priority: "0.8" },
           {
             path: "/tools/commission-price-calculator",

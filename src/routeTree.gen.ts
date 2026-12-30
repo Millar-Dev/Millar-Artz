@@ -37,6 +37,7 @@ import { Route as ToolsRouteImport } from './routes/tools'
 import { Route as VerifyRouteImport } from './routes/verify'
 import { Route as AccountGoogleRouteImport } from './routes/account_.google'
 import { Route as AccountJoinRouteImport } from './routes/account_.join'
+import { Route as EaselbookLearnRouteImport } from './routes/easelbook_.learn'
 import { Route as GalleryIdRouteImport } from './routes/gallery_.$id'
 import { Route as GuidesSlugRouteImport } from './routes/guides_.$slug'
 import { Route as LearnSlugRouteImport } from './routes/learn_.$slug'
@@ -50,6 +51,7 @@ import { Route as StudioRoomsRouteImport } from './routes/studio_.rooms'
 import { Route as ToolsCommissionPriceCalculatorRouteImport } from './routes/tools_.commission-price-calculator'
 import { Route as ToolsMuralPriceCalculatorRouteImport } from './routes/tools_.mural-price-calculator'
 import { Route as AccountGoogleCallbackRouteImport } from './routes/account_.google_.callback'
+import { Route as EaselbookLearnSlugRouteImport } from './routes/easelbook_.learn_.$slug'
 import { Route as PortfolioProjectsSlugRouteImport } from './routes/portfolio_.projects.$slug'
 import { Route as StudioCertificateNumberRouteImport } from './routes/studio_.certificate.$number'
 
@@ -193,6 +195,11 @@ const AccountJoinRoute = AccountJoinRouteImport.update({
   path: '/account/join',
   getParentRoute: () => rootRouteImport,
 } as any)
+const EaselbookLearnRoute = EaselbookLearnRouteImport.update({
+  id: '/easelbook_/learn',
+  path: '/easelbook/learn',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const GalleryIdRoute = GalleryIdRouteImport.update({
   id: '/gallery_/$id',
   path: '/gallery/$id',
@@ -260,6 +267,11 @@ const AccountGoogleCallbackRoute = AccountGoogleCallbackRouteImport.update({
   path: '/account/google/callback',
   getParentRoute: () => rootRouteImport,
 } as any)
+const EaselbookLearnSlugRoute = EaselbookLearnSlugRouteImport.update({
+  id: '/easelbook_/learn_/$slug',
+  path: '/easelbook/learn/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PortfolioProjectsSlugRoute = PortfolioProjectsSlugRouteImport.update({
   id: '/portfolio_/projects/$slug',
   path: '/portfolio/projects/$slug',
@@ -300,6 +312,7 @@ export interface FileRoutesByFullPath {
   '/verify': typeof VerifyRoute
   '/account/google': typeof AccountGoogleRoute
   '/account/join': typeof AccountJoinRoute
+  '/easelbook/learn': typeof EaselbookLearnRoute
   '/gallery/$id': typeof GalleryIdRoute
   '/guides/$slug': typeof GuidesSlugRoute
   '/learn/$slug': typeof LearnSlugRoute
@@ -313,6 +326,7 @@ export interface FileRoutesByFullPath {
   '/tools/commission-price-calculator': typeof ToolsCommissionPriceCalculatorRoute
   '/tools/mural-price-calculator': typeof ToolsMuralPriceCalculatorRoute
   '/account/google/callback': typeof AccountGoogleCallbackRoute
+  '/easelbook/learn/$slug': typeof EaselbookLearnSlugRoute
   '/portfolio/projects/$slug': typeof PortfolioProjectsSlugRoute
   '/studio/certificate/$number': typeof StudioCertificateNumberRoute
 }
@@ -345,6 +359,7 @@ export interface FileRoutesByTo {
   '/verify': typeof VerifyRoute
   '/account/google': typeof AccountGoogleRoute
   '/account/join': typeof AccountJoinRoute
+  '/easelbook/learn': typeof EaselbookLearnRoute
   '/gallery/$id': typeof GalleryIdRoute
   '/guides/$slug': typeof GuidesSlugRoute
   '/learn/$slug': typeof LearnSlugRoute
@@ -358,6 +373,7 @@ export interface FileRoutesByTo {
   '/tools/commission-price-calculator': typeof ToolsCommissionPriceCalculatorRoute
   '/tools/mural-price-calculator': typeof ToolsMuralPriceCalculatorRoute
   '/account/google/callback': typeof AccountGoogleCallbackRoute
+  '/easelbook/learn/$slug': typeof EaselbookLearnSlugRoute
   '/portfolio/projects/$slug': typeof PortfolioProjectsSlugRoute
   '/studio/certificate/$number': typeof StudioCertificateNumberRoute
 }
@@ -391,6 +407,7 @@ export interface FileRoutesById {
   '/verify': typeof VerifyRoute
   '/account_/google': typeof AccountGoogleRoute
   '/account_/join': typeof AccountJoinRoute
+  '/easelbook_/learn': typeof EaselbookLearnRoute
   '/gallery_/$id': typeof GalleryIdRoute
   '/guides_/$slug': typeof GuidesSlugRoute
   '/learn_/$slug': typeof LearnSlugRoute
@@ -404,6 +421,7 @@ export interface FileRoutesById {
   '/tools_/commission-price-calculator': typeof ToolsCommissionPriceCalculatorRoute
   '/tools_/mural-price-calculator': typeof ToolsMuralPriceCalculatorRoute
   '/account_/google_/callback': typeof AccountGoogleCallbackRoute
+  '/easelbook_/learn_/$slug': typeof EaselbookLearnSlugRoute
   '/portfolio_/projects/$slug': typeof PortfolioProjectsSlugRoute
   '/studio_/certificate/$number': typeof StudioCertificateNumberRoute
 }
@@ -438,6 +456,7 @@ export interface FileRouteTypes {
     | '/verify'
     | '/account/google'
     | '/account/join'
+    | '/easelbook/learn'
     | '/gallery/$id'
     | '/guides/$slug'
     | '/learn/$slug'
@@ -451,6 +470,7 @@ export interface FileRouteTypes {
     | '/tools/commission-price-calculator'
     | '/tools/mural-price-calculator'
     | '/account/google/callback'
+    | '/easelbook/learn/$slug'
     | '/portfolio/projects/$slug'
     | '/studio/certificate/$number'
   fileRoutesByTo: FileRoutesByTo
@@ -483,6 +503,7 @@ export interface FileRouteTypes {
     | '/verify'
     | '/account/google'
     | '/account/join'
+    | '/easelbook/learn'
     | '/gallery/$id'
     | '/guides/$slug'
     | '/learn/$slug'
@@ -496,6 +517,7 @@ export interface FileRouteTypes {
     | '/tools/commission-price-calculator'
     | '/tools/mural-price-calculator'
     | '/account/google/callback'
+    | '/easelbook/learn/$slug'
     | '/portfolio/projects/$slug'
     | '/studio/certificate/$number'
   id:
@@ -528,6 +550,7 @@ export interface FileRouteTypes {
     | '/verify'
     | '/account_/google'
     | '/account_/join'
+    | '/easelbook_/learn'
     | '/gallery_/$id'
     | '/guides_/$slug'
     | '/learn_/$slug'
@@ -541,6 +564,7 @@ export interface FileRouteTypes {
     | '/tools_/commission-price-calculator'
     | '/tools_/mural-price-calculator'
     | '/account_/google_/callback'
+    | '/easelbook_/learn_/$slug'
     | '/portfolio_/projects/$slug'
     | '/studio_/certificate/$number'
   fileRoutesById: FileRoutesById
@@ -574,6 +598,7 @@ export interface RootRouteChildren {
   VerifyRoute: typeof VerifyRoute
   AccountGoogleRoute: typeof AccountGoogleRoute
   AccountJoinRoute: typeof AccountJoinRoute
+  EaselbookLearnRoute: typeof EaselbookLearnRoute
   GalleryIdRoute: typeof GalleryIdRoute
   GuidesSlugRoute: typeof GuidesSlugRoute
   LearnSlugRoute: typeof LearnSlugRoute
@@ -587,6 +612,7 @@ export interface RootRouteChildren {
   ToolsCommissionPriceCalculatorRoute: typeof ToolsCommissionPriceCalculatorRoute
   ToolsMuralPriceCalculatorRoute: typeof ToolsMuralPriceCalculatorRoute
   AccountGoogleCallbackRoute: typeof AccountGoogleCallbackRoute
+  EaselbookLearnSlugRoute: typeof EaselbookLearnSlugRoute
   PortfolioProjectsSlugRoute: typeof PortfolioProjectsSlugRoute
   StudioCertificateNumberRoute: typeof StudioCertificateNumberRoute
 }
@@ -789,6 +815,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AccountJoinRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/easelbook_/learn': {
+      id: '/easelbook_/learn'
+      path: '/easelbook/learn'
+      fullPath: '/easelbook/learn'
+      preLoaderRoute: typeof EaselbookLearnRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/gallery_/$id': {
       id: '/gallery_/$id'
       path: '/gallery/$id'
@@ -880,6 +913,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AccountGoogleCallbackRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/easelbook_/learn_/$slug': {
+      id: '/easelbook_/learn_/$slug'
+      path: '/easelbook/learn/$slug'
+      fullPath: '/easelbook/learn/$slug'
+      preLoaderRoute: typeof EaselbookLearnSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/portfolio_/projects/$slug': {
       id: '/portfolio_/projects/$slug'
       path: '/portfolio/projects/$slug'
@@ -926,6 +966,7 @@ const rootRouteChildren: RootRouteChildren = {
   VerifyRoute: VerifyRoute,
   AccountGoogleRoute: AccountGoogleRoute,
   AccountJoinRoute: AccountJoinRoute,
+  EaselbookLearnRoute: EaselbookLearnRoute,
   GalleryIdRoute: GalleryIdRoute,
   GuidesSlugRoute: GuidesSlugRoute,
   LearnSlugRoute: LearnSlugRoute,
@@ -939,6 +980,7 @@ const rootRouteChildren: RootRouteChildren = {
   ToolsCommissionPriceCalculatorRoute: ToolsCommissionPriceCalculatorRoute,
   ToolsMuralPriceCalculatorRoute: ToolsMuralPriceCalculatorRoute,
   AccountGoogleCallbackRoute: AccountGoogleCallbackRoute,
+  EaselbookLearnSlugRoute: EaselbookLearnSlugRoute,
   PortfolioProjectsSlugRoute: PortfolioProjectsSlugRoute,
   StudioCertificateNumberRoute: StudioCertificateNumberRoute,
 }
