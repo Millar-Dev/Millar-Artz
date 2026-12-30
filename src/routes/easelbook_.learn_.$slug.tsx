@@ -5,6 +5,7 @@ import {
   action,
   ink,
   quietLink,
+  sizesOf,
   sectionTitle,
   phone,
 } from "@/components/site/EaselbookLessons";
@@ -175,10 +176,10 @@ body:has(.lesson) :is(.site-ground > :not(main),nav,button,.print-hide){display:
                 {step.shot && (
                   <img
                     className={phone + " mx-auto"}
-                    src={picture(lang, step.shot)}
+                    {...sizesOf(picture(lang, step.shot), "320px")}
                     width={780}
                     height={1688}
-                    loading="lazy"
+                    loading={i ? "lazy" : "eager"}
                     decoding="async"
                     alt={step.alt?.[lang] ?? step.title[lang]}
                   />

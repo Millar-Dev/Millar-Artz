@@ -11,6 +11,12 @@ export const ink = "bg-[#0d0d12] text-[#e9e6f5] [overflow-wrap:anywhere]";
 export const sectionTitle = "font-display text-3xl text-white md:text-5xl";
 export const action =
   "inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#af93fb] px-6 py-3 text-center font-semibold text-[#140e20] hover:bg-[#c4b1fc]";
+/** Every picture exists 780 and 480 wide; the browser takes what it needs. */
+export const sizesOf = (src: string, sizes: string) => ({
+  src,
+  srcSet: `${src.replace(".webp", "-480.webp")} 480w, ${src} 780w`,
+  sizes,
+});
 export const quietLink =
   "inline-flex min-h-11 items-center font-semibold text-[#c9b6ff] hover:underline";
 export const phone =

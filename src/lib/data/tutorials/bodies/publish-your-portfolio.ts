@@ -44,8 +44,8 @@ export default {
     {
       title: { en: "Publish it", sw: "Uchapishe" },
       body: {
-        en: "Tap “Publish” at the top, then “Publish the portfolio”. Now your page has its own address.",
-        sw: "Gusa “Chapisha” juu, kisha “Chapisha ukurasa”. Sasa ukurasa wako una anwani yake.",
+        en: "The first time, open your profile. Under “Your public artist page” tap “Set it up”, choose the address, switch on “Page is public” and save.\nThen go back to your design and tap “Publish” at the top, then “Publish the portfolio”. Now your page has its own address.",
+        sw: "Mara ya kwanza, fungua wasifu wako. Chini ya “Ukurasa wako wa msanii” gusa “Uandae”, chagua anwani, washa “Ukurasa uko wazi kwa umma” na uhifadhi.\nKisha rudi kwenye muundo wako, gusa “Chapisha” juu, halafu “Chapisha ukurasa”. Sasa ukurasa wako una anwani yake.",
       },
     },
     {

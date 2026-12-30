@@ -5,6 +5,7 @@ import {
   ink,
   phone,
   quietLink,
+  sizesOf,
   sectionTitle,
 } from "@/components/site/EaselbookLessons";
 import { createFileRoute, Link } from "@tanstack/react-router";
@@ -107,12 +108,6 @@ const visitor = createServerFn({ method: "GET" }).handler(
 const ShotsContext = createContext<Shots>("tzs");
 
 /** The Kiswahili pictures are in shillings. */
-/** Every picture exists 780 and 480 wide; the browser takes what it needs. */
-const sizesOf = (src: string, sizes: string) => ({
-  src,
-  srcSet: `${src.replace(".webp", "-480.webp")} 480w, ${src} 780w`,
-  sizes,
-});
 const folderOf = (lang: string, shots: Shots) => (lang === "sw" ? "sw" : shots);
 function useShot() {
   const currency = useContext(ShotsContext);
@@ -386,13 +381,17 @@ function Looks() {
             <p className="mt-4">{t("See each look:")}</p>
             <ul className="flex flex-wrap gap-x-5">
               {looks.map(([id, label]) => (
-                <li key={id}>
-                  <a
-                    className={quietLink}
-                    href={`${A}/looks/${lang === "sw" ? "sw" : "en"}/${id}-light.webp`}
-                  >
-                    {label}
-                  </a>
+                <li key={id} className="flex items-center gap-3">
+                  {label}
+                  {["light", "dark"].map((mode) => (
+                    <a
+                      key={mode}
+                      className={quietLink}
+                      href={`${A}/looks/${lang === "sw" ? "sw" : "en"}/${id}-${mode}.webp`}
+                    >
+                      {t(mode === "dark" ? "Dark" : "Light")}
+                    </a>
+                  ))}
                 </li>
               ))}
             </ul>
@@ -486,7 +485,7 @@ const faqs = [
   },
   {
     q: "How do I price a painting, commission or mural?",
-    a: "Open Price a Piece and choose Artwork or Mural. For a painting, enter your materials, hours and how hard it is; for a mural, the walls, days, team rates and materials. Easelbook shows your cost, your margin and the price to quote, and saves it as a quote for your client.",
+    a: "Tap Price artwork on Home and choose Artwork or Mural. For a painting, enter your materials, hours and how hard it is; for a mural, the walls, days, team rates and materials. Easelbook shows your cost, your margin and the price to quote, and saves it as a quote for your client.",
   },
   {
     q: "Can I send invoices and track payments?",
@@ -1008,7 +1007,7 @@ function EaselbookBody() {
                     {t(f.q)}
                   </summary>
                   <p className="pb-5 leading-relaxed text-[#c7c5d4]">
-                    {t(f.a)}
+                    {t(answerOf(f, launch))}
                   </p>
                 </details>
               ))}
