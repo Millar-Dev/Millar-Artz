@@ -17,15 +17,19 @@ export default {
         sw: "Pakua inayofaa kifaa chako",
       },
       body: {
-        en: "Open the Easelbook download page on this website. It recognises your device and shows the right button. On Android you get a file called Easelbook.apk, on a computer an installer.",
-        sw: "Fungua ukurasa wa kupakua Easelbook kwenye tovuti hii. Unatambua kifaa chako na kuonyesha kitufe sahihi. Kwenye Android unapata faili liitwalo Easelbook.apk, kwenye kompyuta faili la kusakinisha.",
+        en: "Open the Easelbook download page on this website. Your own device comes first in the list. On Android, tap “Download for Android”: you get a file called Easelbook.apk. On a computer you get an installer.",
+        sw: "Fungua ukurasa wa kupakua Easelbook kwenye tovuti hii. Kifaa chako kinaonyeshwa kwanza kwenye orodha. Kwenye Android, gusa “Pakua kwa Android”: unapata faili liitwalo Easelbook.apk. Kwenye kompyuta unapata faili la kusakinisha.",
+      },
+      link: {
+        label: { en: "Go to the downloads", sw: "Nenda kwenye upakuaji" },
+        to: "download",
       },
     },
     {
       title: { en: "Install it", sw: "Isakinishe" },
       body: {
-        en: "Android: open Easelbook.apk from your notifications or the Files app. If your phone asks, allow installs from your browser, then tap Install.\niPhone or iPad: open the page in Safari, tap the Share button, then Add to Home Screen.",
-        sw: "Android: fungua Easelbook.apk kutoka kwenye arifa au programu ya Files. Simu ikiuliza, ruhusu usakinishaji kutoka kwenye kivinjari chako, kisha gusa Install.\niPhone au iPad: fungua ukurasa kwenye Safari, gusa kitufe cha kushiriki, kisha Add to Home Screen.",
+        en: "Android: open Easelbook.apk from your notifications or the Files app. If your phone asks, allow installs from your browser, then tap Install.\niPhone or iPad: use Safari. Tap “Open in Safari” on the download page. When Easelbook itself opens, tap Safari's Share button, then Add to Home Screen.",
+        sw: "Android: fungua Easelbook.apk kutoka kwenye arifa au programu ya Files. Simu ikiuliza, ruhusu usakinishaji kutoka kwenye kivinjari chako, kisha gusa Install.\niPhone au iPad: tumia Safari. Gusa “Fungua kwenye Safari” kwenye ukurasa wa kupakua. Easelbook yenyewe ikifunguka, gusa kitufe cha kushiriki cha Safari, kisha Add to Home Screen.",
       },
     },
     {

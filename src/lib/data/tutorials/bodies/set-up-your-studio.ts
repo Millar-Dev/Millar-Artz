@@ -8,10 +8,13 @@ export default {
   },
   steps: [
     {
-      title: { en: "Open Settings", sw: "Fungua Mipangilio" },
+      title: {
+        en: "Open Settings and pick your language",
+        sw: "Fungua Mipangilio na uchague lugha",
+      },
       body: {
-        en: "Tap “More” at the bottom right, then “Settings” near the end of the list.",
-        sw: "Gusa “Zaidi” chini kulia, kisha “Mipangilio” karibu na mwisho wa orodha.",
+        en: "Tap “More” at the bottom right, then “Settings” near the end of the list. To change the language, tap “Language” there first and choose English or Kiswahili. Everything on this page is then easier to find.",
+        sw: "Gusa “Zaidi” (More) chini kulia, kisha “Mipangilio” (Settings) karibu na mwisho wa orodha. Kama programu iko kwa Kiingereza, gusa kwanza Language hapo na uchague Kiswahili.",
       },
     },
     {
@@ -51,13 +54,6 @@ export default {
         sw: "Ukurasa wa kujaribu mwonekano kabla ya kuutumia",
       },
     },
-    {
-      title: { en: "Pick your language", sw: "Chagua lugha" },
-      body: {
-        en: "Tap “Language” and choose English or Kiswahili.",
-        sw: "Gusa “Lugha” na uchague English au Kiswahili.",
-      },
-    },
   ],
   result: {
     en: "Easelbook in your colours and your language, with your studio's name on your invoices.",
@@ -82,7 +78,7 @@ export default {
       },
       a: {
         en: "No. Invoices and quotes you already made keep their own currency.",
-        sw: "Hapana. Ankara na nukuu ulizokwisha tengeneza zinabaki na sarafu yake.",
+        sw: "Hapana. Ankara na nukuu ulizokwisha kutengeneza zinabaki na sarafu zake.",
       },
     },
   ],

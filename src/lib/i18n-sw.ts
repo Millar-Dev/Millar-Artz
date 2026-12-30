@@ -14,7 +14,8 @@ export const sw: Record<string, string> = {
   "Invoices, payments and mural quotes": "Ankara, malipo na nukuu za kazi za ukutani",
   "Likely finish dates in the planner": "Tarehe zinazokadiriwa za kumaliza kwenye kipangia kazi",
   "All ten looks": "Mionekano yote kumi",
-  "Right now, completely: every Pro feature is free for everyone until 1 February 2027, and everyone who joins before then keeps Pro at half price for good - TZS 10,000 a month. After the launch the free plan stays free: it covers pricing, clients, income, expenses and reports, up to 10 projects, Spark, the planner and the community. Pro adds invoices and payments, mural quotes, email, a public portfolio page, unlimited projects and every look.": "Kwa sasa, bure kabisa: kila kipengele cha Pro ni bure kwa kila mtu hadi 1 Februari 2027, na kila anayejiunga kabla ya hapo anabaki na Pro kwa nusu bei daima - TZS 10,000 kwa mwezi. Baada ya uzinduzi mpango wa bure unabaki bure: una kupanga bei, wateja, mapato, matumizi na ripoti, hadi miradi 10, Cheche (Spark), kipangia kazi na jumuiya. Pro inaongeza ankara na malipo, nukuu za kazi za ukutani, barua pepe, ukurasa wa umma wa kazi zako, miradi bila kikomo na mionekano yote.",
+  "Right now, completely: every Pro feature is free for everyone until the end of 1 February 2027 (Tanzania time), and everyone who joins by then keeps Pro at 60% off for good - TZS 10,000 a month. After the launch the free plan stays free: it covers pricing, clients, income, expenses and reports, up to 10 projects, Spark, the planner and the community. Pro adds invoices and payments, mural quotes, email, a public portfolio page, unlimited projects and every look.": "Kwa sasa, bure kabisa: kila kipengele cha Pro ni bure kwa kila mtu hadi mwisho wa 1 Februari 2027 (saa za Tanzania), na kila anayejiunga kufikia hapo anabaki na Pro kwa punguzo la asilimia 60 daima - TZS 10,000 kwa mwezi. Baada ya uzinduzi mpango wa bure unabaki bure: una kupanga bei, wateja, mapato, matumizi na ripoti, hadi miradi 10, Cheche (Spark), kipangia kazi na jumuiya. Pro inaongeza ankara na malipo, nukuu za kazi za ukutani, barua pepe, ukurasa wa umma wa kazi zako, miradi bila kikomo na mionekano yote.",
+  "Everyone who joined by 1 February 2027 keeps Pro at 60% off for good - TZS 10,000 a month. The free plan stays free: it covers pricing, clients, income, expenses and reports, up to 10 projects, Spark, the planner and the community. Pro adds invoices and payments, mural quotes, email, a public portfolio page, unlimited projects and every look.": "Kila aliyejiunga kufikia 1 Februari 2027 anabaki na Pro kwa punguzo la asilimia 60 daima - TZS 10,000 kwa mwezi. Mpango wa bure unabaki bure: una kupanga bei, wateja, mapato, matumizi na ripoti, hadi miradi 10, Cheche (Spark), kipangia kazi na jumuiya. Pro inaongeza ankara na malipo, nukuu za kazi za ukutani, barua pepe, ukurasa wa umma wa kazi zako, miradi bila kikomo na mionekano yote.",
   "Yes. Reports show what you invoiced, what you spent, your profit and your profit margin for a month, a year or any dates you choose. Tap a figure to see what it is made of, and export the report as a PDF.": "Ndiyo. Ripoti zinaonyesha ulichotoza, ulichotumia, faida yako na kiwango cha faida kwa mwezi, mwaka au tarehe zozote utakazochagua. Gusa takwimu kuona imetokana na nini, na utoe ripoti kama PDF.",
   "Yes. Write an invoice or turn a quote into one, share it as a PDF, on WhatsApp or by email, and record each payment as it arrives: a deposit, an instalment or the balance. Easelbook shows what is paid, what is late and what is still owed.": "Ndiyo. Andika ankara au geuza nukuu kuwa ankara, itume kama PDF, kwa WhatsApp au barua pepe, na urekodi kila malipo yanapofika: malipo ya awali, awamu au salio. Easelbook inaonyesha kilicholipwa, kilichochelewa na kinachodaiwa.",
   "Tap More and choose Pro.": "Gusa Zaidi na uchague Pro.",
@@ -958,8 +959,8 @@ export const sw: Record<string, string> = {
   "Installs from Safari — no App Store needed":
     "Inasakinishwa kupitia Safari — hakuna haja ya App Store",
   "Open in Safari": "Fungua kwenye Safari",
-  "Open this page in Safari and tap Open in Safari.":
-    "Fungua ukurasa huu kwenye Safari na gusa Fungua kwenye Safari.",
+  "Open this page in Safari and tap Open in Safari. Easelbook itself opens.": "Fungua ukurasa huu kwenye Safari na gusa Fungua kwenye Safari. Easelbook yenyewe itafunguka.",
+  "See each look:": "Tazama kila mwonekano:",
   "Tap the Share button, then Add to Home Screen.":
     "Gusa kitufe cha Share, kisha Add to Home Screen.",
   "Tap Add. Easelbook appears on your home screen like any app.":
@@ -1017,7 +1018,6 @@ export const sw: Record<string, string> = {
   Plans: "Mipango",
   "Free to start. Pro when you're ready.": "Bure kuanza. Pro ukiwa tayari.",
   "For every artist": "Kwa kila msanii",
-  "per month · or TZS 200,000 per year": "kwa mwezi · au TZS 200,000 kwa mwaka",
   "Pricing calculator for paintings and murals":
     "Kikokotoo cha bei kwa michoro na mural",
   "Clients, income and expenses": "Wateja, mapato na matumizi",
@@ -1032,8 +1032,6 @@ export const sw: Record<string, string> = {
   "Unlimited community": "Jumuiya bila kikomo",
   "How to upgrade to Pro": "Jinsi ya kupanda hadi Pro",
   "Open the menu and tap Pro.": "Fungua menyu na gusa Pro.",
-  "Choose Monthly (TZS 20,000) or Yearly (TZS 200,000 — two months free).":
-    "Chagua Kila mwezi (TZS 20,000) au Kila mwaka (TZS 200,000 — miezi miwili bure).",
   "Pay to Equity Lipa Namba 80025069 (MILLER S. K.) from M-Pesa, Mixx by Yas, Airtel Money, HaloPesa or your bank app.":
     "Lipa kwa Equity Lipa Namba 80025069 (MILLER S. K.) kupitia M-Pesa, Mixx by Yas, Airtel Money, HaloPesa au programu ya benki yako.",
   "Type the transaction reference from your payment SMS and tap I've paid. Pro turns on once the payment is checked — usually within a few hours.":
@@ -1069,11 +1067,10 @@ export const sw: Record<string, string> = {
     "Bure kwa kila msanii. Isakinishe kwa dakika moja.",
   // Launch offer
   "Until 1 February 2027 Pro is free for everyone - there's nothing to pay. After that:": "Hadi 1 Februari 2027 Pro ni bure kwa kila mtu - hakuna cha kulipa. Baada ya hapo:",
-  "Choose Monthly or Yearly. Founding artists (joined before 1 February 2027) pay TZS 10,000 a month or 100,000 a year; everyone else TZS 20,000 or 200,000.": "Chagua Kila mwezi au Kila mwaka. Wasanii waanzilishi (waliojiunga kabla ya 1 Februari 2027) wanalipa TZS 10,000 kwa mwezi au 100,000 kwa mwaka; wengine TZS 20,000 au 200,000.",
-  "per month · or TZS 200,000 per year · founding artists pay half": "kwa mwezi · au TZS 200,000 kwa mwaka · wasanii waanzilishi wanalipa nusu",
+  "Choose Monthly or Yearly. Founding artists (joined by 1 February 2027) pay TZS 10,000 a month or 100,000 a year; everyone else TZS 25,000 or 250,000.": "Chagua Kila mwezi au Kila mwaka. Wasanii waanzilishi (waliojiunga hadi 1 Februari 2027) wanalipa TZS 10,000 kwa mwezi au 100,000 kwa mwaka; wengine TZS 25,000 au 250,000.",
+  "per month · or TZS 250,000 per year · founding artists pay 60% less": "kwa mwezi · au TZS 250,000 kwa mwaka · wasanii waanzilishi wanalipa asilimia 60 pungufu",
   "Launch offer: every Pro feature is free until 1 February 2027.": "Ofa ya uzinduzi: huduma zote za Pro ni bure hadi 1 Februari 2027.",
-  "Join before then and you're a founding artist: Pro stays half price for you, for good - TZS 10,000 a month or 100,000 a year.": "Jiunge kabla ya hapo uwe msanii mwanzilishi: Pro itabaki nusu bei kwako daima - TZS 10,000 kwa mwezi au 100,000 kwa mwaka.",
-  "Right now, completely: every Pro feature is free for everyone until 1 February 2027, and everyone who joins before then keeps Pro at half price for good - TZS 10,000 a month. After the launch the free plan stays free: it covers pricing, clients, income and expenses, up to 10 projects and up to 10 community posts and comments. Pro adds invoices, mural quotes, email, a portfolio page and unlimited projects and community.": "Kwa sasa, kabisa: huduma zote za Pro ni bure kwa kila mtu hadi 1 Februari 2027, na kila anayejiunga kabla ya hapo anabaki na Pro kwa nusu bei daima - TZS 10,000 kwa mwezi. Baada ya uzinduzi mpango wa bure unabaki bure: unajumuisha upangaji bei, wateja, mapato na matumizi, hadi miradi 10 na hadi machapisho na maoni 10 kwenye jumuiya. Pro inaongeza ankara, nukuu za mural, barua pepe, ukurasa wa portfolio na miradi na jumuiya bila kikomo.",
+  "Join by then and you're a founding artist: Pro stays 60% off for you, for good - TZS 10,000 a month or 100,000 a year.": "Jiunge kufikia hapo uwe msanii mwanzilishi: utapata Pro kwa punguzo la asilimia 60 daima - TZS 10,000 kwa mwezi au 100,000 kwa mwaka.",
   "Easelbook app for artists": "Programu ya Easelbook kwa wasanii",
   "Easelbook — Art Business App for Artists: Price, Invoice & Get Paid | Free Download": "Easelbook — Programu ya Biashara ya Sanaa kwa Wasanii: Panga Bei, Toa Ankara na Ulipwe | Pakua Bure",
   "Easelbook is the studio business app for artists: price commissions and murals, send quotes and invoices, track payments, expenses and profit. Free download for Android, iPhone, Windows, Mac and the web.": "Easelbook ni programu ya biashara ya studio kwa wasanii: panga bei za kazi za kuagizwa na mural, tuma nukuu na ankara, fuatilia malipo, matumizi na faida. Pakua bure kwa Android, iPhone, Windows, Mac na kivinjari.",
@@ -1103,7 +1100,7 @@ export const sw: Record<string, string> = {
   "Where can I download Easelbook?": "Ninaweza kupakua Easelbook wapi?",
   "Right here on this page. There are downloads for Android, Windows and Mac, iPhone users add it from Safari, and the web app opens in any browser. One account works on all of them.": "Hapa hapa kwenye ukurasa huu. Kuna vipakuliwa vya Android, Windows na Mac, watumiaji wa iPhone wanaiongeza kupitia Safari, na programu ya wavuti inafunguka kwenye kivinjari chochote. Akaunti moja inafanya kazi kwenye vyote.",
   "How do I price a painting, commission or mural?": "Ninapangaje bei ya mchoro, kazi ya kuagizwa au mural?",
-  "Open Price a Piece and choose Artwork or Mural. For a painting, enter the size, hours and materials; for a mural, the walls, days, team rates and materials. Easelbook shows your cost, your margin and the price to quote, and saves it as a quote for your client.": "Fungua Price a Piece na uchague Artwork au Mural. Kwa mchoro, weka ukubwa, saa na vifaa; kwa mural, kuta, siku, viwango vya timu na vifaa. Easelbook inaonyesha gharama yako, faida yako na bei ya kunukuu, na kuihifadhi kama nukuu kwa mteja wako.",
+  "Open Price a Piece and choose Artwork or Mural. For a painting, enter your materials, hours and how hard it is; for a mural, the walls, days, team rates and materials. Easelbook shows your cost, your margin and the price to quote, and saves it as a quote for your client.": "Fungua Price a Piece na uchague Artwork au Mural. Kwa mchoro, jaza vifaa, saa na ugumu wa kazi; kwa mural, kuta, siku, viwango vya timu na vifaa. Easelbook inaonyesha gharama yako, faida yako na bei ya kunukuu, na kuihifadhi kama nukuu kwa mteja wako.",
   "Can I send invoices and track payments?": "Ninaweza kutuma ankara na kufuatilia malipo?",
   "Yes. Turn a quote into an invoice with a deposit and instalments, share it as a PDF, on WhatsApp or by email, and record each payment as it arrives. Your invoices are sorted into invoiced, pending, collected and drafts, for artworks and murals separately.": "Ndiyo. Geuza nukuu kuwa ankara yenye malipo ya awali na awamu, itume kama PDF, kwa WhatsApp au barua pepe, na rekodi kila malipo yanapoingia. Ankara zako zinapangwa kama zilizotolewa, zinazosubiri, zilizokusanywa na rasimu, kwa michoro na mural kando.",
   "Does Easelbook show my profit?": "Je, Easelbook inaonyesha faida yangu?",

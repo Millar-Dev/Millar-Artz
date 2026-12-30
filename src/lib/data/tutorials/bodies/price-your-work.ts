@@ -14,8 +14,8 @@ export default {
     {
       title: { en: "Open the calculator", sw: "Fungua kikokotoo" },
       body: {
-        en: "Tap the plus button, then “Price artwork”. At the top choose “Artwork”, “Mural”, or “By time” for work paid by the hour.",
-        sw: "Gusa kitufe cha kujumlisha, kisha “Panga bei ya kazi”. Juu chagua “Kazi za sanaa”, “Ukutani”, au “Kwa muda” kwa kazi inayolipwa kwa saa.",
+        en: "Tap the plus button, then “Price artwork”. Keep “Artwork” chosen at the top. For a wall choose “Mural”, and for work paid by the hour “By time”: those two ask their own questions.",
+        sw: "Gusa kitufe cha kujumlisha, kisha “Panga bei ya kazi”. Acha “Kazi za sanaa” ikiwa imechaguliwa juu. Kwa ukuta chagua “Ukutani”, na kwa kazi inayolipwa kwa saa “Kwa muda”: hizo mbili zina maswali yake.",
       },
     },
     {
@@ -50,8 +50,8 @@ export default {
     {
       title: { en: "Use the price", sw: "Tumia bei" },
       body: {
-        en: "You get three prices: the lowest you should accept, the recommended one, and a premium one. Tap “Save as quotation” to send it to a client, or “Create project with this price”.",
-        sw: "Unapata bei tatu: ya chini unayopaswa kukubali, inayopendekezwa, na ya juu. Gusa “Hifadhi kama nukuu ya bei” ili umtumie mteja, au “Unda mradi wenye bei hii”.",
+        en: "You get three prices: the lowest you should accept, the recommended one, and a premium one. To send it to a client, tap “Save as quotation”, fill in the client, save it and share it. Or tap “Create project with this price”.",
+        sw: "Unapata bei tatu: ya chini unayopaswa kukubali, inayopendekezwa, na ya juu. Ili kumtumia mteja, gusa “Hifadhi kama nukuu ya bei”, jaza mteja, ihifadhi na uishiriki. Au gusa “Unda mradi wenye bei hii”.",
       },
       shot: "price-result",
       alt: {
@@ -72,8 +72,8 @@ export default {
     {
       q: { en: "The price looks too high", sw: "Bei inaonekana kubwa mno" },
       a: {
-        en: "Check the hours first, then the difficulty. Never go below “Minimum price”: under it you work at a loss.",
-        sw: "Angalia saa kwanza, kisha ugumu. Usishuke chini ya “Bei ya chini”: ukishuka unafanya kazi kwa hasara.",
+        en: "Check the hours first, then the difficulty. Under the prices you see your production cost. If you charge less than that, you pay to make the work yourself.",
+        sw: "Angalia saa kwanza, kisha ugumu. Chini ya bei unaona gharama ya uzalishaji. Ukitoza chini ya hapo, unalipia kazi mwenyewe.",
       },
     },
     {

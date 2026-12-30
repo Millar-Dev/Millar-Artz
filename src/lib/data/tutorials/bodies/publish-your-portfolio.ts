@@ -10,8 +10,8 @@ export default {
     {
       title: { en: "Add your best works", sw: "Ongeza kazi zako bora" },
       body: {
-        en: "Tap “More”, “Portfolio”, then “Add a work”. Pick pictures from your phone or from your projects. The first one you pick is shown first.",
-        sw: "Gusa “Zaidi”, “Kazi zangu”, kisha “Ongeza kazi”. Chagua picha kutoka kwenye simu yako au miradi yako. Ya kwanza kuchagua ndiyo inayoonyeshwa kwanza.",
+        en: "Tap “More”, “Portfolio”, then “Add a work”. Pick pictures from your phone or from your projects, then tap “Go on with 1 picture”. Give the work a title.\nThe first picture you pick is shown first.",
+        sw: "Gusa “Zaidi”, “Kazi zangu”, kisha “Ongeza kazi”. Chagua picha kutoka kwenye simu yako au miradi yako, kisha gusa “Endelea na picha 1”. Ipe kazi jina.\nPicha ya kwanza kuchagua ndiyo inayoonyeshwa kwanza.",
       },
       shot: "portfolio-add",
       alt: {
@@ -20,10 +20,13 @@ export default {
       },
     },
     {
-      title: { en: "Choose which are public", sw: "Chagua zipi zionekane" },
+      title: {
+        en: "Choose if it is public, and save",
+        sw: "Chagua kama itaonekana, na uhifadhi",
+      },
       body: {
-        en: "Leave “Show on my public page” on for the works visitors may see. A private work never appears on your page.",
-        sw: "Acha “Ionyeshe kwenye ukurasa wangu wa umma” ikiwa imewashwa kwa kazi ambazo wageni wanaweza kuziona. Kazi ya faragha haionekani kamwe kwenye ukurasa wako.",
+        en: "Leave “Show on my public page” on if visitors may see it, then tap “Add to portfolio”. A private work never appears on your page. Do the same for your other works.",
+        sw: "Acha “Ionyeshe kwenye ukurasa wangu wa umma” ikiwa imewashwa kama wageni wanaruhusiwa kuiona, kisha gusa “Ongeza kwenye kazi zangu”. Kazi ya faragha haionekani kamwe kwenye ukurasa wako. Fanya vivyo hivyo kwa kazi zako nyingine.",
       },
     },
     {

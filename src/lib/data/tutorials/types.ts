@@ -18,6 +18,8 @@ export type TutorialStep = {
   shot?: string;
   /** What the picture shows, for people who can't see it. */
   alt?: Bi;
+  /** A button under the words, to a part of the download page. */
+  link?: { label: Bi; to: string };
 };
 
 /** What the hub and the download page need: small, loaded with the page. */
@@ -47,5 +49,6 @@ export type TutorialBody = {
   trouble: { q: Bi; a: Bi }[];
   /** The page of the app it is about, e.g. "/projects". */
   open: string;
-  next: string;
+  /** Together one path through all of them; the last one has none. */
+  next?: string;
 };

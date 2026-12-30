@@ -88,5 +88,5 @@ export default {
     },
   ],
   open: "/projects?view=murals",
-  next: "share-progress-with-a-client",
+  next: "write-and-search-your-journal",
 } satisfies TutorialBody;

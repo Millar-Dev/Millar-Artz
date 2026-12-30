@@ -6,7 +6,7 @@
 
 Easelbook is a free-to-start studio business app for artists, made by MillerArtz. It handles the business and logistics of selling art:
 
-- Pricing calculator for paintings, commissions and murals (size, hours, materials; walls, days, team rates)
+- Pricing calculator for paintings, commissions and murals (materials, hours, difficulty; walls, days, team rates)
 - Quotes that turn into invoices with deposits and instalments, shared as PDF, on WhatsApp or by email
 - Payment tracking (invoiced, pending, collected, drafts), income and expenses
 - Reports and analytics: revenue, expenses, net profit, profit margin, exportable as PDF

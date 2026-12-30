@@ -88,20 +88,31 @@ function detectDevice(): Device {
  * wins once the page is live.
  */
 type Shots = "tzs" | "usd";
+const LAUNCH_ENDS = Date.parse("2027-02-01T23:59:59+03:00");
 
-const visitorShots = createServerFn({ method: "GET" }).handler(
-  async (): Promise<Shots> => {
+const visitor = createServerFn({ method: "GET" }).handler(
+  async (): Promise<{ shots: Shots; launch: boolean }> => {
     const country = (
       getRequestHeader("x-vercel-ip-country") ?? ""
     ).toUpperCase();
     // Unknown (local preview, privacy relays): the studio's home currency.
-    return country === "" || country === "TZ" ? "tzs" : "usd";
+    return {
+      shots: country === "" || country === "TZ" ? "tzs" : "usd",
+      // Asked at each visit, so page, questions and Google say the same.
+      launch: Date.now() <= LAUNCH_ENDS,
+    };
   },
 );
 
 const ShotsContext = createContext<Shots>("tzs");
 
 /** The Kiswahili pictures are in shillings. */
+/** Every picture exists 780 and 480 wide; the browser takes what it needs. */
+const sizesOf = (src: string, sizes: string) => ({
+  src,
+  srcSet: `${src.replace(".webp", "-480.webp")} 480w, ${src} 780w`,
+  sizes,
+});
 const folderOf = (lang: string, shots: Shots) => (lang === "sw" ? "sw" : shots);
 function useShot() {
   const currency = useContext(ShotsContext);
@@ -110,7 +121,7 @@ function useShot() {
     `${A}/shots/${folderOf(lang, currency)}/${name}.webp`;
 }
 export const Route = createFileRoute("/easelbook")({
-  loader: async () => ({ shots: await visitorShots() }),
+  loader: () => visitor(),
   head: ({ matches, loaderData }) => {
     const lang = langOf(matches);
     const t = translator(lang);
@@ -192,13 +203,13 @@ export const Route = createFileRoute("/easelbook")({
             {
               "@type": "Offer",
               name: "Pro (monthly)",
-              price: "20000",
+              price: "25000",
               priceCurrency: "TZS",
             },
             {
               "@type": "Offer",
               name: "Pro (yearly)",
-              price: "200000",
+              price: "250000",
               priceCurrency: "TZS",
             },
           ],
@@ -221,7 +232,14 @@ export const Route = createFileRoute("/easelbook")({
             },
           ],
         }),
-        jsonLd(faqGraph(faqs.map((f) => ({ q: t(f.q), a: t(f.a) })))),
+        jsonLd(
+          faqGraph(
+            faqs.map((f) => ({
+              q: t(f.q),
+              a: t(answerOf(f, loaderData?.launch ?? false)),
+            })),
+          ),
+        ),
       ],
     };
   },
@@ -300,7 +318,11 @@ const looks = [
 const band = "mx-auto max-w-6xl px-5 py-16 md:py-24";
 function Looks() {
   const t = useT();
+  const lang = useLang();
   const [selected, select] = useState(1);
+  // Until the page is alive the choices would do nothing.
+  const [ready, setReady] = useState(false);
+  useEffect(() => setReady(true), []);
   const [dark, setDark] = useState(false);
   const [key, name, , line] = looks[selected];
   const mode = dark ? "Dark" : "Light";
@@ -329,6 +351,7 @@ function Looks() {
                   className="peer sr-only"
                   type="radio"
                   name="look"
+                  disabled={!ready}
                   checked={selected === i}
                   onChange={() => select(i)}
                 />
@@ -347,6 +370,7 @@ function Looks() {
             role="switch"
             aria-label={t("Dark")}
             aria-checked={dark}
+            disabled={!ready}
             onClick={() => setDark(!dark)}
             className="flex min-h-12 items-center gap-3 font-semibold"
           >
@@ -358,11 +382,29 @@ function Looks() {
             </span>
             {t("Dark")}
           </button>
+          <noscript>
+            <p className="mt-4">{t("See each look:")}</p>
+            <ul className="flex flex-wrap gap-x-5">
+              {looks.map(([id, label]) => (
+                <li key={id}>
+                  <a
+                    className={quietLink}
+                    href={`${A}/looks/${lang === "sw" ? "sw" : "en"}/${id}-light.webp`}
+                  >
+                    {label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </noscript>
         </div>
         <figure className="text-center">
           <img
             key={key + mode}
-            src={`${A}/looks/${key}-${mode.toLowerCase()}.webp`}
+            {...sizesOf(
+              `${A}/looks/${lang === "sw" ? "sw" : "en"}/${key}-${mode.toLowerCase()}.webp`,
+              "300px",
+            )}
             width={780}
             height={1688}
             loading="lazy"
@@ -388,11 +430,10 @@ function Looks() {
     </section>
   );
 }
-const LAUNCH_OPEN = Date.now() <= Date.parse("2027-02-01T23:59:59+03:00");
 
 const proSteps = [
   "Tap More and choose Pro.",
-  "Choose Monthly or Yearly. Founding artists (joined before 1 February 2027) pay TZS 10,000 a month or 100,000 a year; everyone else TZS 20,000 or 200,000.",
+  "Choose Monthly or Yearly. Founding artists (joined by 1 February 2027) pay TZS 10,000 a month or 100,000 a year; everyone else TZS 25,000 or 250,000.",
   "Pay to Equity Lipa Namba 80025069 (MILLER S. K.) from M-Pesa, Mixx by Yas, Airtel Money, HaloPesa or your bank app.",
   "Type the transaction reference from your payment SMS and tap I've paid. Pro turns on once the payment is checked — usually within a few hours.",
 ];
@@ -413,8 +454,8 @@ const plans = [
   },
   {
     name: "Pro",
-    price: "TZS 20,000",
-    note: "per month · or TZS 200,000 per year · founding artists pay half",
+    price: "TZS 25,000",
+    note: "per month · or TZS 250,000 per year · founding artists pay 60% less",
     items: [
       "Everything in Free",
       "Invoices, payments and mural quotes",
@@ -427,6 +468,8 @@ const plans = [
   },
 ];
 
+const answerOf = (f: { a: string; later?: string }, launch: boolean) =>
+  launch ? f.a : (f.later ?? f.a);
 const faqs = [
   { q: "Can my client see the progress?", a: features[3][2] },
   {
@@ -443,7 +486,7 @@ const faqs = [
   },
   {
     q: "How do I price a painting, commission or mural?",
-    a: "Open Price a Piece and choose Artwork or Mural. For a painting, enter the size, hours and materials; for a mural, the walls, days, team rates and materials. Easelbook shows your cost, your margin and the price to quote, and saves it as a quote for your client.",
+    a: "Open Price a Piece and choose Artwork or Mural. For a painting, enter your materials, hours and how hard it is; for a mural, the walls, days, team rates and materials. Easelbook shows your cost, your margin and the price to quote, and saves it as a quote for your client.",
   },
   {
     q: "Can I send invoices and track payments?",
@@ -459,7 +502,9 @@ const faqs = [
   },
   {
     q: "Is Easelbook free?",
-    a: "Right now, completely: every Pro feature is free for everyone until 1 February 2027, and everyone who joins before then keeps Pro at half price for good - TZS 10,000 a month. After the launch the free plan stays free: it covers pricing, clients, income, expenses and reports, up to 10 projects, Spark, the planner and the community. Pro adds invoices and payments, mural quotes, email, a public portfolio page, unlimited projects and every look.",
+    a: "Right now, completely: every Pro feature is free for everyone until the end of 1 February 2027 (Tanzania time), and everyone who joins by then keeps Pro at 60% off for good - TZS 10,000 a month. After the launch the free plan stays free: it covers pricing, clients, income, expenses and reports, up to 10 projects, Spark, the planner and the community. Pro adds invoices and payments, mural quotes, email, a public portfolio page, unlimited projects and every look.",
+    later:
+      "Everyone who joined by 1 February 2027 keeps Pro at 60% off for good - TZS 10,000 a month. The free plan stays free: it covers pricing, clients, income, expenses and reports, up to 10 projects, Spark, the planner and the community. Pro adds invoices and payments, mural quotes, email, a public portfolio page, unlimited projects and every look.",
   },
   {
     q: "Does it work without internet?",
@@ -556,7 +601,9 @@ function useOptions(): Option[] {
           href: `${GET}/iphone?from=millerartz`,
           cta: t("Open in Safari"),
           steps: [
-            t("Open this page in Safari and tap Open in Safari."),
+            t(
+              "Open this page in Safari and tap Open in Safari. Easelbook itself opens.",
+            ),
             t("Tap the Share button, then Add to Home Screen."),
             t("Tap Add. Easelbook appears on your home screen like any app."),
           ],
@@ -608,7 +655,15 @@ function useOptions(): Option[] {
   ];
 }
 
-function OptionCard({ o, primary }: { o: Option; primary: boolean }) {
+function OptionCard({
+  o,
+  primary,
+  yours,
+}: {
+  o: Option;
+  primary: boolean;
+  yours: boolean;
+}) {
   const t = useT();
   return (
     <div
@@ -625,7 +680,7 @@ function OptionCard({ o, primary }: { o: Option; primary: boolean }) {
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-2">
             <h3 className="font-display text-lg text-white">{o.name}</h3>
-            {primary && (
+            {yours && (
               <span className="rounded-full bg-[#af93fb] px-2 py-0.5 text-sm font-medium text-[#140e20]">
                 {t("Your device")}
               </span>
@@ -689,9 +744,10 @@ function EaselbookPage() {
 
 function EaselbookBody() {
   const t = useT();
+  const { launch } = Route.useLoaderData();
   const shot = useShot();
   const options = useOptions();
-  const [device, setDevice] = useState<Device>("other");
+  const [device, setDevice] = useState<Device>();
   useEffect(() => setDevice(detectDevice()), []);
   const mine =
     options.find((o) => o.id === device) ??
@@ -752,7 +808,7 @@ function EaselbookBody() {
                 phone +
                 " absolute right-3 top-10 hidden w-[52%] rotate-6 md:block"
               }
-              src={shot("invoices")}
+              {...sizesOf(shot("invoices"), "200px")}
               alt={t("Invoices")}
               width={780}
               height={1688}
@@ -763,11 +819,12 @@ function EaselbookBody() {
               className={
                 phone + " relative mx-auto md:ml-4 md:w-[62%] md:-rotate-3"
               }
-              src={shot("home")}
+              {...sizesOf(shot("home"), "(min-width: 768px) 240px, 320px")}
               alt={t("Easelbook home screen")}
               width={780}
               height={1688}
-              loading="lazy"
+              loading="eager"
+              fetchPriority="high"
               decoding="async"
             />
           </div>
@@ -792,7 +849,7 @@ function EaselbookBody() {
                   <div className="h-full w-56 overflow-hidden rounded-t-[1.7rem] border-[6px] border-b-0 border-[#0d0d12] bg-[#0d0d12] shadow-2xl">
                     <img
                       className="h-auto w-full"
-                      src={shot(id)}
+                      {...sizesOf(shot(id), "212px")}
                       alt={"Easelbook · " + t(title)}
                       width={780}
                       height={1688}
@@ -851,7 +908,12 @@ function EaselbookBody() {
             </p>
             <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
               {ordered.map((o) => (
-                <OptionCard key={o.id} o={o} primary={o === mine} />
+                <OptionCard
+                  key={o.id}
+                  o={o}
+                  primary={o === mine}
+                  yours={o.id === device}
+                />
               ))}
             </div>
           </div>
@@ -867,7 +929,7 @@ function EaselbookBody() {
             <h2 className="mt-4 font-display text-3xl text-white md:text-5xl">
               {t("Free to start. Pro when you're ready.")}
             </h2>
-            {LAUNCH_OPEN && (
+            {launch && (
               <div className="mt-8 rounded-3xl border border-[#af93fb] bg-[#af93fb]/10 p-6">
                 <p className="font-display text-xl text-white md:text-2xl">
                   {t(
@@ -876,7 +938,7 @@ function EaselbookBody() {
                 </p>
                 <p className="mt-2 text-[#e9e6f5]/80">
                   {t(
-                    "Join before then and you're a founding artist: Pro stays half price for you, for good - TZS 10,000 a month or 100,000 a year.",
+                    "Join by then and you're a founding artist: Pro stays 60% off for you, for good - TZS 10,000 a month or 100,000 a year.",
                   )}
                 </p>
               </div>
@@ -910,7 +972,7 @@ function EaselbookBody() {
                 <h3 className="font-display text-2xl text-white">
                   {t("How to upgrade to Pro")}
                 </h3>
-                {LAUNCH_OPEN && (
+                {launch && (
                   <p className="mt-3 text-[#e9e6f5]/75">
                     {t(
                       "Until 1 February 2027 Pro is free for everyone - there's nothing to pay. After that:",

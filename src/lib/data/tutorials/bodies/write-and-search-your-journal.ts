@@ -63,5 +63,5 @@ export default {
     },
   ],
   open: "/journal",
-  next: "keep-your-clients",
+  next: "work-offline-and-back-up",
 } satisfies TutorialBody;

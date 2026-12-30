@@ -83,5 +83,4 @@ export default {
     },
   ],
   open: "/settings/backup",
-  next: "create-a-project",
 } satisfies TutorialBody;

@@ -103,7 +103,7 @@ function Lesson() {
   const { card, body } = Route.useLoaderData();
   const lang = useLang(),
     t = useT(),
-    next = tutorialBySlug(body.next);
+    next = body.next ? tutorialBySlug(body.next) : undefined;
   const chip = "rounded-3xl bg-[#242230] px-4 py-2 text-sm text-[#e4daff]";
   return (
     <Layout>
@@ -162,6 +162,15 @@ body:has(.lesson) :is(.site-ground > :not(main),nav,button,.print-hide){display:
                   <p className="mt-4 max-w-prose whitespace-pre-line text-lg leading-relaxed">
                     {labels(step.body[lang])}
                   </p>
+                  {step.link && (
+                    <Link
+                      to="/easelbook"
+                      hash={step.link.to}
+                      className={quietLink + " mt-2"}
+                    >
+                      {step.link.label[lang]}
+                    </Link>
+                  )}
                 </div>
                 {step.shot && (
                   <img

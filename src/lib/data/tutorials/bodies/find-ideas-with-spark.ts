@@ -86,5 +86,5 @@ export default {
     },
   ],
   open: "/spark",
-  next: "write-and-search-your-journal",
+  next: "run-a-mural",
 } satisfies TutorialBody;

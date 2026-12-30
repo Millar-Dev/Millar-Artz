@@ -14,8 +14,8 @@ export default {
     {
       title: { en: "Open the project's menu", sw: "Fungua menyu ya mradi" },
       body: {
-        en: "Open the project, tap the three dots at the top right and choose “Share with client”. On a mural the button stands at the top.",
-        sw: "Fungua mradi, gusa nukta tatu juu kulia na uchague “Shiriki na mteja”. Kwenye mchoro wa ukutani kitufe kiko juu.",
+        en: "Open the project, tap the three dots at the top right and choose “Share with client”. On a mural the button stands at the top.\nWant a yes from the client? First add what they should approve, for example the sketch, under Client approvals on the project.",
+        sw: "Fungua mradi, gusa nukta tatu juu kulia na uchague “Shiriki na mteja”. Kwenye mchoro wa ukutani kitufe kiko juu.\nUnataka mteja akubali kitu? Kwanza ongeza anachopaswa kuidhinisha, kwa mfano mchoro wa awali, chini ya Idhini za mteja kwenye mradi.",
       },
     },
     {
@@ -43,8 +43,8 @@ export default {
     {
       title: { en: "Read the answer", sw: "Soma jibu" },
       body: {
-        en: "The client opens the link in any browser, with no account, and taps “Approve” or “Ask for a change”. You get a notice, and the answer stands on the project.",
-        sw: "Mteja anafungua kiungo kwenye kivinjari chochote, bila akaunti, na kugusa “Kubali” au “Omba mabadiliko”. Unapata taarifa, na jibu linaonekana kwenye mradi.",
+        en: "The client opens the link in any browser, with no account. If you asked a question, they tap “Approve” or “Ask for a change”. You get a notice, and the answer stands on the project.",
+        sw: "Mteja anafungua kiungo kwenye kivinjari chochote, bila akaunti. Kama uliuliza swali, anagusa “Kubali” au “Omba mabadiliko”. Unapata taarifa, na jibu linaonekana kwenye mradi.",
       },
       shot: "client-view",
       alt: {
@@ -58,8 +58,8 @@ export default {
     sw: "Kiungo kwenye orodha ya mradi, na kama kimefunguliwa na mteja amejibu nini.",
   },
   tip: {
-    en: "Approval points are your own. Add them on the project under Client approvals, for example the sketch or the colours.",
-    sw: "Hatua za idhini ni zako mwenyewe. Ziongeze kwenye mradi chini ya Idhini za mteja, kwa mfano mchoro wa awali au rangi.",
+    en: "You can ask one question per link. When the sketch is approved, send a new link for the colours.",
+    sw: "Unaweza kuuliza swali moja kwa kila kiungo. Mchoro wa awali ukikubaliwa, tuma kiungo kipya kwa ajili ya rangi.",
   },
   trouble: [
     {
