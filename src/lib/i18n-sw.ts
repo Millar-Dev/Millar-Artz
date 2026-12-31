@@ -47,10 +47,12 @@ export const sw: Record<string, string> = {
   "Read it with pictures, or watch the short film.":
     "Soma pamoja na picha, au tazama video fupi.",
   "Play the video": "Cheza video",
+  "The video couldn't load. Try again, or follow the steps below.":
+    "Video haikuweza kupakiwa. Jaribu tena, au fuata hatua zilizo hapa chini.",
   "The same steps in a short film. No sound: the words are on the picture.":
-    "Hatua zilezile kwenye video fupi. Haina sauti: maneno yako kwenye picha.",
+    "Hatua zilezile kwenye video fupi. Haina sauti: maandishi yanaonekana kwenye picha.",
   "The paintings and murals are by Miller S.K. The clients and amounts are examples.":
-    "Michoro na michoro ya ukutani ni ya Miller S.K. Wateja na kiasi cha fedha ni mifano.",
+    "Kazi za uchoraji na michoro ya ukutani ni za Miller S.K. Wateja na kiasi cha fedha ni mifano.",
   "Next tutorial": "Somo linalofuata",
   "All tutorials": "Mafunzo yote",
   "See the tutorials": "Angalia mafunzo",

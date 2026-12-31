@@ -7,8 +7,8 @@ export default {
     sw: "tuma faili za kazi iliyokamilika, mteja kupakua kazi, kiungo cha kupakua",
   },
   before: {
-    en: "Internet, a project or mural with at least one picture, and the file on your phone",
-    sw: "Intaneti, mradi au mchoro wa ukutani wenye angalau picha moja, na faili kwenye simu yako",
+    en: "Internet, a project or a mural, and the file on your phone",
+    sw: "Intaneti, mradi au mchoro wa ukutani, na faili kwenye simu yako",
   },
   steps: [
     {
@@ -47,7 +47,7 @@ export default {
       },
     },
     {
-      title: { en: "Your client downloads them", sw: "Mteja anazipakua" },
+      title: { en: "Your client downloads them", sw: "Mteja anapakua faili" },
       body: {
         en: "The client opens the link in any browser, with no account, and taps “Download”. The file arrives exactly as you added it. On your project you can see when a download was started.",
         sw: "Mteja anafungua kiungo kwenye kivinjari chochote, bila akaunti, na anagusa “Pakua”. Faili inafika kama ulivyoiweka. Kwenye mradi wako unaweza kuona upakuaji ulianza lini.",
@@ -61,11 +61,11 @@ export default {
   ],
   result: {
     en: "The link listed on the project, with each file and whether its download was started.",
-    sw: "Kiungo kwenye orodha ya mradi, na kila faili na kama upakuaji wake umeanza.",
+    sw: "Kwenye mradi utaona kiungo, kila faili na kama upakuaji wake umeanza.",
   },
   tip: {
-    en: "If money is still owed, Easelbook tells you before you make the link. You decide whether to send the files now or after the payment.",
-    sw: "Kama bado kuna salio, Easelbook inakuambia kabla hujatengeneza kiungo. Wewe unaamua kutuma faili sasa au baada ya malipo.",
+    en: "Easelbook looks at the invoices and payments you recorded. If money is still owed, or it can't check, it tells you before you make the link. You decide whether to send the files now or after the payment.",
+    sw: "Easelbook hukagua ankara na malipo uliyorekodi. Kama bado kuna salio, au haiwezi kukagua, inakuambia kabla hujatengeneza kiungo. Wewe unaamua kutuma faili sasa au baada ya malipo.",
   },
   trouble: [
     {

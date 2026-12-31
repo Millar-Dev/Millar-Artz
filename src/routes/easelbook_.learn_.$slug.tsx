@@ -79,7 +79,7 @@ export const Route = createFileRoute("/easelbook_/learn_/$slug")({
                 description,
                 inLanguage: lang,
                 duration: `PT${film[0]}S`,
-                uploadDate: "2026-12-31T12:00:00+03:00",
+                uploadDate: `${film[2]}T12:00:00+03:00`,
                 contentUrl: absoluteUrl(filmFile(lang, card.slug, "mp4")),
                 thumbnailUrl: absoluteUrl(filmFile(lang, card.slug, "webp")),
               }),
@@ -164,7 +164,11 @@ body:has(.lesson) :is(.site-ground > :not(main),nav,button,.print-hide){display:
               </span>
             )}
           </div>
-          <LessonFilm slug={card.slug} title={card.title[lang]} />
+          <LessonFilm
+            key={lang + card.slug}
+            slug={card.slug}
+            title={card.title[lang]}
+          />
           <ol>
             {body.steps.map((step, i) => (
               <li

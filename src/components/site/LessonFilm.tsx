@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { films } from "@/lib/data/tutorials/films";
 import { useLang, useT } from "@/lib/i18n";
 
@@ -13,9 +13,29 @@ export function LessonFilm({ slug, title }: { slug: string; title: string }) {
     t = useT(),
     film = useRef<HTMLVideoElement>(null);
   const [begun, setBegun] = useState(false);
+  const [failed, setFailed] = useState(false);
+  // The browser's own controls take over from the button, and so does the keyboard.
+  useEffect(() => {
+    if (begun) film.current?.focus();
+  }, [begun]);
   const known = films[slug]?.[lang];
   if (!known) return null;
   const [seconds, size] = known;
+  const lost = () => {
+    setBegun(false);
+    setFailed(true);
+  };
+  function play() {
+    const video = film.current;
+    if (!video) return;
+    setFailed(false);
+    setBegun(true);
+    // Its address comes only now: a browser may fetch what it is only told not to.
+    video.src = filmFile(lang, slug, "mp4");
+    video.play().catch((e: Error) => {
+      if (e.name !== "AbortError") lost(); // paused or left at once: nothing is wrong
+    });
+  }
   return (
     <section
       aria-label={t("Watch it")}
@@ -23,10 +43,9 @@ export function LessonFilm({ slug, title }: { slug: string; title: string }) {
     >
       <div className="relative mx-auto w-full max-w-[17rem] overflow-hidden rounded-[1.6rem] bg-[#15111f] shadow-2xl ring-1 ring-white/15">
         <video
-          key={lang + slug}
           ref={film}
+          tabIndex={-1}
           className="block aspect-[9/16] w-full"
-          src={filmFile(lang, slug, "mp4")}
           poster={filmFile(lang, slug, "webp")}
           width={1080}
           height={1920}
@@ -34,16 +53,12 @@ export function LessonFilm({ slug, title }: { slug: string; title: string }) {
           playsInline
           preload="none"
           aria-label={title}
-          onPlay={() => setBegun(true)}
+          onError={() => begun && lost()}
         />
         {!begun && (
           <button
             type="button"
-            onClick={() => {
-              setBegun(true);
-              void film.current?.play();
-              film.current?.focus();
-            }}
+            onClick={play}
             className="group absolute inset-0 grid cursor-pointer place-items-center focus-visible:outline-3 focus-visible:-outline-offset-4 focus-visible:outline-[#af93fb]"
             aria-label={`${t("Play the video")}: ${title}`}
           >
@@ -69,6 +84,10 @@ export function LessonFilm({ slug, title }: { slug: string; title: string }) {
         </p>
         <p className="mt-3 text-[#c7c5d4]">
           {clock(seconds)} · {size.toFixed(1)} MB
+        </p>
+        <p role="status" className="mt-3 text-[#ffc9b8] empty:hidden">
+          {failed &&
+            t("The video couldn't load. Try again, or follow the steps below.")}
         </p>
       </div>
     </section>
