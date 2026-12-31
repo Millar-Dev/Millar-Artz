@@ -44,7 +44,7 @@ export function LessonFilm({ slug, title }: { slug: string; title: string }) {
       <div className="relative mx-auto w-full max-w-[17rem] overflow-hidden rounded-[1.6rem] bg-[#15111f] shadow-2xl ring-1 ring-white/15">
         <video
           ref={film}
-          tabIndex={-1}
+          tabIndex={begun ? 0 : -1}
           className="block aspect-[9/16] w-full"
           poster={filmFile(lang, slug, "webp")}
           width={1080}
