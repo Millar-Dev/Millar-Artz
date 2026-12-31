@@ -91,6 +91,11 @@ export const sw: Record<string, string> = {
   "Works offline": "Hufanya kazi bila intaneti",
   "Backup and Recently deleted": "Nakala rudufu na Vilivyofutwa karibuni",
   "Explore six new looks": "Jaribu mionekano sita mipya",
+  "Creative Spectrum": "Rangi za Ubunifu",
+  "Studio Minimal": "Studio Sahili",
+  "Modern Professional": "Kisasa cha Kitaalamu",
+  "Gallery Luxe": "Matunzio ya Kifahari",
+  "Soft Contemporary": "Kisasa Laini",
   "Your artwork first, the money close by":
     "Kazi zako kwanza, taarifa za fedha karibu",
   "Every thing on its own colour": "Kila kitu kina rangi yake",

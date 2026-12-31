@@ -352,7 +352,7 @@ function Looks() {
                 />
                 <span className="hidden size-4 shrink-0 rounded-full border border-[#af93fb] peer-checked:border-4 peer-checked:bg-white md:block" />
                 <span className="grid grow md:flex md:items-center">
-                  <strong>{label}</strong>
+                  <strong>{t(label)}</strong>
                   <span className="text-sm text-[#cfbeff] md:ml-auto">
                     {t(plan)}
                   </span>
@@ -382,7 +382,7 @@ function Looks() {
             <ul className="flex flex-wrap gap-x-5">
               {looks.map(([id, label]) => (
                 <li key={id} className="flex items-center gap-3">
-                  {label}
+                  {t(label)}
                   {["light", "dark"].map((mode) => (
                     <a
                       key={mode}
@@ -411,7 +411,7 @@ function Looks() {
             className={
               phone + " mx-auto motion-safe:animate-[fade-in_220ms_ease-out]"
             }
-            alt={name + " · " + t(mode)}
+            alt={t(name) + " · " + t(mode)}
           />
           <figcaption aria-live="polite" className="mt-5 grid text-[#d5c9fa]">
             {looks.map(([id, , , caption]) => (

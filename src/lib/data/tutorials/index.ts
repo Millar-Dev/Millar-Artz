@@ -72,14 +72,14 @@ export const tutorials: TutorialCard[] = [
     slug: "set-up-your-studio",
     cover: ["appearance", 3],
     group: "start",
-    minutes: 4,
+    minutes: 5,
     title: {
       en: "Set up your studio and choose its look",
       sw: "Andaa studio yako na uchague mwonekano",
     },
     goal: {
-      en: "Your name, currency, language and colours are right.",
-      sw: "Jina, sarafu, lugha na rangi zako ziko sawa.",
+      en: "Your name, picture, currency, language and colours are right.",
+      sw: "Jina, picha, sarafu, lugha na rangi zako ziko sawa.",
     },
   },
   {

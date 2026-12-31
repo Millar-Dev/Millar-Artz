@@ -1,7 +1,7 @@
 import type { TutorialBody } from "../types";
 
 export default {
-  updated: "2026-12-30",
+  updated: "2026-12-31",
   keywords: {
     en: "Easelbook settings, change appearance, dark mode, currency, Kiswahili",
     sw: "mipangilio ya Easelbook, badilisha mwonekano, hali ya usiku, sarafu, Kiswahili",
@@ -45,13 +45,28 @@ export default {
     {
       title: { en: "Choose a look", sw: "Chagua mwonekano" },
       body: {
-        en: "At the top, tap “Change appearance”. Tap a look to try it: Easelbook Studio, Studio Minimal and Creative Spectrum are free. Choose “Day”, “Night” or “Auto”, pick a Home layout, then tap “Apply”. Nothing changes until you do.",
-        sw: "Juu, gusa “Badilisha mwonekano”. Gusa mwonekano kuujaribu: Easelbook Studio, Studio Minimal na Creative Spectrum ni bure. Chagua “Mchana”, “Usiku” au “Kifaa”, chagua mpangilio wa Mwanzo, kisha gusa “Tumia”. Hakuna kinachobadilika hadi ufanye hivyo.",
+        en: "At the top, tap “Change appearance”. Tap a look to try it: Easelbook Studio, Studio Minimal and Creative Spectrum are free. Choose “Day”, “Night” or “Auto”, pick a Home layout, then tap “Use this appearance”. Nothing changes until you do.",
+        sw: "Juu, gusa “Badilisha mwonekano”. Gusa mwonekano kuujaribu: Easelbook Studio, Studio Sahili na Rangi za Ubunifu ni bure. Chagua “Mchana”, “Usiku” au “Kifaa”, chagua mpangilio wa Mwanzo, kisha gusa “Tumia mwonekano huu”. Hakuna kinachobadilika hadi ufanye hivyo.",
       },
       shot: "appearance",
       alt: {
         en: "The page where you try a look before you use it",
         sw: "Ukurasa wa kujaribu mwonekano kabla ya kuutumia",
+      },
+    },
+    {
+      title: {
+        en: "Put your own picture or logo at the top",
+        sw: "Weka picha au nembo yako juu",
+      },
+      body: {
+        en: "On “Home”, tap the small picture at the top: a little person until you have put one there. That opens your profile. Tap “Edit profile”, then “Add a photo”, and choose a painting, your logo or a photo of yourself. Move it into place, tap “Use photo”, then “Save”. It now stands at the top of Home and of most other pages. If you already had one, the button says “Change photo”.",
+        sw: "Kwenye “Nyumbani”, gusa picha ndogo iliyo juu: alama ya mtu kama bado hujaweka picha. Wasifu wako unafunguka. Gusa “Hariri wasifu”, kisha “Weka picha”, na uchague mchoro, nembo yako au picha yako mwenyewe. Iweke sawa, gusa “Tumia picha”, kisha “Hifadhi”. Sasa iko juu ya Nyumbani na kurasa nyingine nyingi. Kama ulikuwa nayo tayari, kitufe kinasema “Badilisha picha”.",
+      },
+      shot: "profile-picture",
+      alt: {
+        en: "The page for your profile, with a painting of a woman in a head wrap as the picture",
+        sw: "Ukurasa wa wasifu wako, wenye mchoro wa mwanamke aliyevaa kilemba kama picha",
       },
     },
   ],
@@ -68,7 +83,7 @@ export default {
       q: { en: "A look says Pro", sw: "Mwonekano unaonyesha Pro" },
       a: {
         en: "Modern Professional, Gallery Luxe and Soft Contemporary are part of Pro. You can still try them on this page before you decide.",
-        sw: "Modern Professional, Gallery Luxe na Soft Contemporary ni sehemu ya Pro. Bado unaweza kuzijaribu kwenye ukurasa huu kabla ya kuamua.",
+        sw: "Kisasa cha Kitaalamu, Matunzio ya Kifahari na Kisasa Laini ni sehemu ya Pro. Bado unaweza kuijaribu kwenye ukurasa huu kabla ya kuamua.",
       },
     },
     {
