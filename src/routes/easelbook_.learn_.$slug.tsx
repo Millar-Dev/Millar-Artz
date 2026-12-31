@@ -9,6 +9,8 @@ import {
   sectionTitle,
   phone,
 } from "@/components/site/EaselbookLessons";
+import { LessonFilm, filmFile } from "@/components/site/LessonFilm";
+import { films } from "@/lib/data/tutorials/films";
 import {
   tutorialBySlug,
   tutorialPath,
@@ -36,6 +38,7 @@ export const Route = createFileRoute("/easelbook_/learn_/$slug")({
     const name = card.title[lang],
       description = card.goal[lang];
     const url = (p: string) => absoluteUrl(localizePath(p, lang));
+    const film = films[card.slug]?.[lang];
     return {
       meta: [
         { name: "keywords", content: body.keywords[lang] },
@@ -67,6 +70,21 @@ export const Route = createFileRoute("/easelbook_/learn_/$slug")({
             ...(s.shot ? { image: absoluteUrl(picture(lang, s.shot)) } : {}),
           })),
         }),
+        ...(film
+          ? [
+              jsonLd({
+                "@context": "https://schema.org",
+                "@type": "VideoObject",
+                name,
+                description,
+                inLanguage: lang,
+                duration: `PT${film[0]}S`,
+                uploadDate: "2026-12-31T12:00:00+03:00",
+                contentUrl: absoluteUrl(filmFile(lang, card.slug, "mp4")),
+                thumbnailUrl: absoluteUrl(filmFile(lang, card.slug, "webp")),
+              }),
+            ]
+          : []),
         jsonLd({
           "@context": "https://schema.org",
           "@type": "BreadcrumbList",
@@ -146,6 +164,7 @@ body:has(.lesson) :is(.site-ground > :not(main),nav,button,.print-hide){display:
               </span>
             )}
           </div>
+          <LessonFilm slug={card.slug} title={card.title[lang]} />
           <ol>
             {body.steps.map((step, i) => (
               <li
@@ -213,6 +232,11 @@ body:has(.lesson) :is(.site-ground > :not(main),nav,button,.print-hide){display:
               ))}
             </section>
           )}
+          <p className="mt-10 text-sm text-[#c7c5d4]">
+            {t(
+              "The paintings and murals are by Miller S.K. The clients and amounts are examples.",
+            )}
+          </p>
           <div className="print-hide">
             <div className="my-14 text-center">
               <a

@@ -46,7 +46,8 @@ function Learn() {
             {t("Learn Easelbook")}
           </h1>
           <p className="text-xl text-[#c7c5d4]">
-            {t("What do you want to do?")}
+            {t("What do you want to do?")}{" "}
+            {t("Read it with pictures, or watch the short film.")}
           </p>
           <section className="mt-10">
             <h2 className="font-display text-3xl">

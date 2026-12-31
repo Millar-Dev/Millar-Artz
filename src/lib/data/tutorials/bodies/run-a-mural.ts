@@ -26,8 +26,8 @@ export default {
     {
       title: { en: "Add every wall", sw: "Ongeza kila ukuta" },
       body: {
-        en: "Open the mural and tap “Add a wall”. Give it a name, a width and a height. A bigger wall counts for more, so the progress is honest.",
-        sw: "Fungua mchoro na uguse “Ongeza ukuta”. Weka jina, upana na urefu. Ukuta mkubwa una uzito zaidi, hivyo maendeleo ni ya kweli.",
+        en: "Open the mural. It starts with one wall: tap it and give it a name, a width and a height. Use “Add a wall” for every other wall. A bigger wall counts for more, so the progress is honest.",
+        sw: "Fungua mchoro. Huanza na ukuta mmoja: uguse, kisha weka jina, upana na urefu. Tumia “Ongeza ukuta” kwa kila ukuta mwingine. Ukuta mkubwa una uzito zaidi, hivyo maendeleo ni ya kweli.",
       },
     },
     {

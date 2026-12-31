@@ -5,6 +5,7 @@ import {
   type TutorialCard,
   type TutorialGroup,
 } from "@/lib/data/tutorials";
+import { films } from "@/lib/data/tutorials/films";
 import { useLang, useT } from "@/lib/i18n";
 
 export const ink = "bg-[#0d0d12] text-[#e9e6f5] [overflow-wrap:anywhere]";
@@ -79,6 +80,14 @@ export function LessonCard({
         <span className={`flex flex-wrap items-center gap-2.5 text-sm ${text}`}>
           {number && <strong className="text-lg tabular-nums">{number}</strong>}
           {card.minutes} {t("min")}
+          {films[card.slug] && (
+            <span className="inline-flex items-center gap-1.5">
+              <svg viewBox="0 0 24 24" className="size-3.5" aria-hidden>
+                <path d="M6 4v16l14-8z" fill="currentColor" />
+              </svg>
+              {t("Video")}
+            </span>
+          )}
           {card.pro && (
             <strong className="rounded-full bg-[#41335e] px-2.5 py-0.5 text-white">
               Pro

@@ -103,7 +103,7 @@ export const tutorials: TutorialCard[] = [
     minutes: 3,
     title: {
       en: "Create your first project",
-      sw: "Tengeneza mradi wako wa kwanza",
+      sw: "Unda mradi wako wa kwanza",
     },
     goal: {
       en: "Your artwork is in Easelbook, with its photo and progress.",
@@ -230,6 +230,20 @@ export const tutorials: TutorialCard[] = [
     goal: {
       en: "Your client sees the work and can approve it, with no account.",
       sw: "Mteja anaona kazi na anaweza kuikubali, bila akaunti.",
+    },
+  },
+  {
+    slug: "send-finished-files",
+    cover: ["client-files", 0],
+    group: "clients",
+    minutes: 3,
+    title: {
+      en: "Send the finished files",
+      sw: "Tuma faili za kazi iliyokamilika",
+    },
+    goal: {
+      en: "Your client downloads the original files from their private link.",
+      sw: "Mteja anapakua faili za asili kutoka kwenye kiungo chake cha faragha.",
     },
   },
   {

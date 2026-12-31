@@ -35,6 +35,7 @@ Kiswahili: https://www.millerartz.com/sw/easelbook/learn
 - Record expenses and see your profit: https://www.millerartz.com/easelbook/learn/expenses-and-reports
 - Keep your clients in one place: https://www.millerartz.com/easelbook/learn/keep-your-clients
 - Share progress with a private link: https://www.millerartz.com/easelbook/learn/share-progress-with-a-client
+- Send the finished files: https://www.millerartz.com/easelbook/learn/send-finished-files
 - Publish your portfolio page: https://www.millerartz.com/easelbook/learn/publish-your-portfolio
 
 ## The studio

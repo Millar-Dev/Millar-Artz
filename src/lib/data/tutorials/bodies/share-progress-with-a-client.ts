@@ -84,5 +84,5 @@ export default {
     },
   ],
   open: "/projects",
-  next: "publish-your-portfolio",
+  next: "send-finished-files",
 } satisfies TutorialBody;
